@@ -42,6 +42,11 @@
 			<email>japarejo@us.es</email>
 			<url>https://github.com/japarejo</url>
 		</developer>
+		<developer>
+			<name>Carruival</name>
+			<email>carruival@alum.us.es</email>
+			<url>https://github.com/Carruival</url>
+		</developer>
 	</developers>
 
 	<dependencies>
