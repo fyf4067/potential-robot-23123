@@ -57,6 +57,11 @@
 			<email>carruival@alum.us.es</email>
 			<url>https://github.com/Carruival</url>
 		</developer>
+		<developer>
+			<name>mardomlop11</name>
+			<email>mariodlinforlaffona@gmail.com</email>
+			<url>https://github.com/mardomlop11</url>
+		</developer>
 	</developers>
 
 	<dependencies>
