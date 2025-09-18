@@ -62,6 +62,11 @@
 			<email>mariodlinforlaffona@gmail.com</email>
 			<url>https://github.com/mardomlop11</url>
 		</developer>
+        <developer>
+			<name>fyf4067</name>
+			<email>gecristodorescu@gmail.com</email>
+			<url>https://github.com/fyf4067</url>
+		</developer>
 	</developers>
 
 	<dependencies>
