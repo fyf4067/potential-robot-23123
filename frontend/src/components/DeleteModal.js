@@ -1,5 +1,5 @@
 import React from 'react';
-import './DeleteModal.css';
+import './formGenerator/css/DeleteModal.css';
 
 export default function DeleteModal({ isVisible, onCancel, onConfirm, children }) {
   if (!isVisible) return null;

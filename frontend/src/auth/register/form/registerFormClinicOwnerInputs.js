@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { formValidators } from "../../../validators/formValidators";
 
 export const registerFormClinicOwnerInputs = [

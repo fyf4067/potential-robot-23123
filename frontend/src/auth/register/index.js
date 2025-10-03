@@ -5,12 +5,16 @@ import FormGenerator from "../../components/formGenerator/formGenerator";
 import { registerFormOwnerInputs } from "./form/registerFormOwnerInputs";
 import { registerFormVetInputs } from "./form/registerFormVetInputs";
 import { registerFormClinicOwnerInputs } from "./form/registerFormClinicOwnerInputs";
+
 import { useEffect, useRef, useState } from "react";
+import ErrorModal from "../../components/ErrorModal";
 
 export default function Register() {
   let [type, setType] = useState(null);
   let [authority, setAuthority] = useState(null);
   let [clinics, setClinics] = useState([]);
+  const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const registerFormRef = useRef();
 
@@ -23,8 +27,7 @@ export default function Register() {
   }
 
   function handleSubmit({ values }) {
-
-    if(!registerFormRef.current.validate()) return;
+    if (!registerFormRef.current.validate()) return;
 
     const request = values;
     request["authority"] = authority;
@@ -41,7 +44,6 @@ export default function Register() {
             username: request.username,
             password: request.password,
           };
-
           fetch("/api/v1/auth/signin", {
             headers: { "Content-Type": "application/json" },
             method: "POST",
@@ -57,27 +59,38 @@ export default function Register() {
               }
             })
             .then(function (data) {
-              if (state !== "200") alert(data.message);
-              else {
+              if (state !== "200") {
+                setError(true);
+                setErrorMessage(data.message || "Error al iniciar sesión");
+              } else {
                 tokenService.setUser(data);
                 tokenService.updateLocalAccessToken(data.token);
                 window.location.href = "/dashboard";
               }
             })
             .catch((message) => {
-              alert(message);
+              setError(true);
+              setErrorMessage(message || "Error al iniciar sesión");
             });
+        } else if (response.status === 400) {
+          // Usuario ya registrado u otro error de registro
+          return response.json().then((data) => {
+            setError(true);
+            setErrorMessage(data.message || "El usuario ya está registrado.");
+          });
         }
       })
       .catch((message) => {
-        alert(message);
+        setError(true);
+        setErrorMessage(message || "Error en el registro");
       });
-  }  
+  }
 
   if (type) {
     return (
       <div className="auth-page-container">
         <h1>Register</h1>
+        <ErrorModal isVisible={error} message={errorMessage} onClose={() => setError(false)} />
         <div className="auth-form-container">
           <FormGenerator
             ref={registerFormRef}
@@ -99,6 +112,7 @@ export default function Register() {
       <div className="auth-page-container">
         <div className="auth-form-container">
           <h1>Register</h1>
+          <ErrorModal isVisible={error} message={errorMessage} onClose={() => setError(false)} />
           <h2 className="text-center text-md">
             What type of user will you be?
           </h2>
