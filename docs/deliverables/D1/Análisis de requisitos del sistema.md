@@ -98,20 +98,309 @@ Dado un sistema en el que el usuario de nombre “Sherma” está logueado e int
 <br><b>H3-Escenario 4:</b> Edición fallida de cuenta del usuario porque la contraseña no cumple los requisitos:
 Dado un sistema en el que el usuario está logueado e intenta cambiar su contraseña a otra que no cumple los requisitos mínimos (4-20 caracteres y, al menos una letra minúscula y un número), la acción se bloqueará y no se llevará a cabo la operación.
 
+#### Historia 4
+![Mockup](../img/)
+| H4         | Creación de partida            |
+|------------|--------------------------------------|
+| Como:      | jugador registrado.                |
+| Quiero:    | Poder crear una partida.               |
+| Para:      | Otros jugadores puedan unirse y jugar con ellos.|
+| Prioridad: | alta                                 |
+
+<br><b>H4-Escenario 1:</b> Creación correcta de partida:
+Dado un sistema con un usuario registrado y logueado, si dicho usuario intenta crear una partida, se abre el panel para configurarla correctamente y se selecciona el número de jugadores (2-5), la modalidad, y la privacidad (una partida privada no sale en el listado de partidas públicas, y sólo pueden unirse jugadores que conozcan un identificador y una contraseña específicos). Al pulsar el botón de crear, se crea la partida con un identificador único mediante el cual otros jugadores pueden encontrarla y unirse (útil para jugar con amigos).
+
+<br><b>H4-Escenario 2:</b> Creación fallida de partida por no estar logueado:
+Dado un sistema con un usuario que no está logueado, si el usuario intenta crear una partida, el sistema no llevará a cabo la operación y aparecerá una pantalla de inicio de sesión/registro en forma de pop-up.
+
+<br><b>H4-Escenario 3:</b> Creación fallida de partida por no cumplir requisitos de contraseña de sala:
+Dado un sistema con un usuario registrado y logueado, si el usuario intenta crear una partida privada, la contraseña debe tener entre 3 y 16 caracteres. En caso contrario, se impedirá la creación de partida y se mostrará por pantalla un mensaje indicando esto mismo al jugador.
+
+#### Historia 5
+![Mockup](../img/)
+| H5         | Unión a una partida            |
+|------------|--------------------------------------|
+| Como:      | jugador registrado.                |
+| Quiero:    | Poder unirme a una partida ya existente.               |
+| Para:      | Poder jugar con otros jugadores.|
+| Prioridad: | alta                                 |
+
+<br><b>H5-Escenario 1:</b> Unión correcta a la partida:
+Dado un sistema con un usuario registrado y logueado, si el usuario intenta unirse a una partida (en la que aún quede espacio disponible), este se incorporará y podrá ver al resto de jugadores esperando para comenzar.
+
+
+<br><b>H5-Escenario 2:</b> Unión fallida a la partida por no estar logueado:
+Dado un sistema con un usuario no logueado, si dicho jugador trata de unirse a una partida, el sistema se lo impedirá y se mostrará por pantalla un pop-up para que pueda registrarse o iniciar sesión.
+
+<br><b>H5-Escenario 3:</b> Unión fallida a la partida por límite de jugadores:
+Dado un sistema con un usuario registrado y logueado, si este intenta unirse a una partida en la que se haya alcanzado el límite de jugadores, 5, el sistema se lo impedirá y no se unirá. Se mostrará por pantalla un mensaje informando de que la partida ya dispone del número máximo de jugadores.
+
+#### Historia 6
+![Mockup](../img/)
+| H6         | Expectar una partida           |
+|------------|--------------------------------------|
+| Como:      | Usuario, registrado o no.                |
+| Quiero:    | Poder unirme a una partida existente como espectador.               |
+| Para:      | Poder espectar la partida y observar su desarrollo.|
+| Prioridad: | Media-alta                                 |
+
+<br><b>H6-Escenario 1:</b> Unión como espectador a una partida
+Dado un sistema, si un usuario (con sesión iniciada o sin ella) intenta unirse como espectador a una partida existente, este lo hará y podrá observar el desarrollo de la partida.
+
+
+#### Historia 7
+![Mockup](../img/)
+| H7         | Rotar/Colocar losetas de terreno            |
+|------------|--------------------------------------|
+| Como:      | Usuario registrado registrado.                |
+| Quiero:    | Poder colocar las losetas en el tablero en la orientación que prefiera.               |
+| Para:      | Extender el tablero y poder continuar la partida.|
+| Prioridad: | alta                                 |
+
+<br><b>H7-Escenario 1:</b> Rotar/Colocar fichas de terreno:
+Dada una partida de la que formen parte varios usuarios, si es el turno de alguno
+de extender el tablero y ya ha robado losetas de terreno, debe ser capaz de rotar las losetas de 60º en 60º a la orientación que quiera y colocarla en la posición que prefiera.
+
+#### Historia 8
+![Mockup](../img/)
+| H8         | Movimiento de las fichas           |
+|------------|--------------------------------------|
+| Como:      | Usuario registrado.                |
+| Quiero:    | Poder mover mis fichas en mi turno.               |
+| Para:      | Jugar la partida.|
+| Prioridad: | alta                                 |
+
+
+<br><b>H8-Escenario 1:</b> Movimiento de las fichas:
+Dada una partida de la que formen parte varios usuarios, cuando sea el turno de alguien debe ser capaz de usar los movimientos de los que dispone para desplazar las fichas que le pertenezcan, siendo las mismas afectadas por las losetas sobre las que se muevan. Asimismo, debe poder moverlas con el tipo de movimiento que desee (como se especifica en las reglas, nadar/saltar).
+
+
+<br><b>H8-Escenario 2:</b> Movimiento fallido de una ficha de otro jugador
+Dada una partida de la que formen parte varios usuarios, ningún jugador debe poder mover las fichas que no le pertenezcan.
+
+<br><b>H8-Escenario 3:</b> Movimiento fallido de una ficha sobre un obstáculo del terreno
+Dada una partida de la que formen parte varios jugadores, si un jugador no tiene puntos de movimientos suficientes para hacer que una de sus fichas supere un obstáculo, no se le debe dejar hacer ese movimiento.
+
+
+#### Historia 9
+![Mockup](../img/)
+| H9         | Visualización de usuarios            |
+|------------|--------------------------------------|
+| Como:      | Administrador.                |
+| Quiero:    | Poder ver a todos los usuarios registrados en el sistema.               |
+| Para:      | Gestionar el uso de la web.|
+| Prioridad: | alta                                 |
+
+<br><b>H9-Escenario 1:</b>visualización correcta de usuarios registrados:
+Dado un sistema con un conjunto de usuarios registrados en la base de datos. Cuando un administrador seleccione la opción “Visualizar jugadores”, se mostrará en pantalla una lista con todos los usuarios existentes, incluyendo su nombre, fecha de registro y estado (activo/inactivo/vetado).
+
+<br><b>H9-Escenario 2:</b> falta de usuarios registrados:
+Dado un sistema vacío sin usuarios registrados. Cuando un administrador seleccione la opción “Visualizar jugadores”, se mostrará en pantalla un mensaje de error indicando que no existe contenido para mostrar
+
+#### Historia 10
+![Mockup](../img/)
+| H5         | Vetar usuarios.            |
+|------------|--------------------------------------|
+| Como:      | Administrador.                |
+| Quiero:    | Poder vetar a un jugaros específico.               |
+| Para:      | Gestionar el uso de la web.|
+| Prioridad: | Media                                 |
+
+<br><b>H10-Escenario 1:</b> vetar usuario correctamente:
+Dado un sistema en el que existe un usuario con el nombre “Ansu Fati”. Cuando un administrador acceda a la gestión de usuarios y seleccione la opción “Ban”, se eliminará la cuenta del jugador proporcionado de manera permanente.
+
+<br><b>H10-Escenario 2:</b> error al intentar vetar a un usuario inexistente:
+Dado un sistema en el que no existe un jugador de nombre “Don Emilio”. Cuando un administrador trate de vetar a dicho usuario, se mostrará por pantalla un mensaje indicando que el jugador proporcionado no se encuentra registrado en la base de datos.
+
+
+#### Historia 11
+![Mockup](../img/)
+| H11         | Creación de logros            |
+|------------|--------------------------------------|
+| Como:      | Administrador.                |
+| Quiero:    | Crear nuevos logros para el juego.               |
+| Para:      | Dar contenido a los usuarios.|
+| Prioridad: | Baja                                 |
+
+<br><b>H11-Escenario 1:</b> creación de logro correctamente:
+Dado un sistema en el que un administrador quiera crear un nuevo logro, cuando este acceda a la sección “Achievements”, complete el formulario propuesto y pulse el botón “Save”, se añadirá el nuevo logro a la base de datos de manera que quede disponible para todos los jugadores registrados.
+
+<br><b>H11-Escenario 2:</b> error al crear el logro por datos incompletos:
+Dado un sistema en el que un administrador quiera crear un nuevo logro, cuando este acceda a la sección “Achievements”, si deja campos vacíos al tratar de guardar el formulario propuesto pulsando el botón “Save”, se imprimirá por pantalla el mensaje de error “Debe rellenar todos los campos”.
+
+
+
+<br><b>H11-Escenario 3:</b> error al crear el logro por nombre duplicado:
+Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un administrador quiera crear un nuevo logro, cuando este acceda a la sección “Achievements”, si en el campo nombre vuelve a ingresar el mismo, al tratar de guardar el formulario propuesto pulsando el botón “Save”, se imprimirá por pantalla el mensaje de error “Existe un logro ya creado con el mismo nombre”.
+
+
+#### Historia 12
+![Mockup](../img/)
+| H12         | Edición de logros            |
+|------------|--------------------------------------|
+| Como:      | Administrador.                |
+| Quiero:    | Editar los logros existentes del juego.               |
+| Para:      | Solucionar errores y regular la dificultad.|
+| Prioridad: | Baja                                 |
+
+#### Historia 13
+![Mockup](../img/)
+| H13         | Visualización de logros            |
+|------------|--------------------------------------|
+| Como:      | jugador registrado.                |
+| Quiero:    | Visualizar los logros que he completado.               |
+| Para:      |Consultar mi progreso.|
+| Prioridad: | Baja                                 |
+
+#### Historia 14
+![Mockup](../img/)
+| H14         | Consulta de salmones           |
+|------------|--------------------------------------|
+| Como:      | jugador registrado.                |
+| Quiero:    | Ver el número de salmones vivos de cada jugador de la partida.               |
+| Para:      | Analizar el transcurso de la partida.|
+| Prioridad: | Baja                                 |
+
+#### Historia 15
+![Mockup](../img/)
+| H15         | Abandono de la partida            |
+|------------|--------------------------------------|
+| Como:      | jugador registrado.                |
+| Quiero:    | Poder abandonar una partida en curso.               |
+| Para:      | No molestar al resto de jugadores cuando no puedo jugar.|
+| Prioridad: | Media                                 |
+
+#### Historia 16
+![Mockup](../img/)
+| H16         | Elección de ficha en loseta de garza            |
+|------------|--------------------------------------|
+| Como:      | jugador registrado.                |
+| Quiero:    | Poder elegir de qué ficha se me retira un salmón.               |
+| Para:      | Seguir las reglas del juego.|
+| Prioridad: | alta                                 |
+
+
 
 ## Diagrama conceptual del sistema
 ![uml](../img/uml.png)
 
 ## Reglas de Negocio
-### R-< X > < Nombre Regla de negocio >
-_< Descripción de la restricción a imponer >_
 
-_Ej:_ 
-### R1 – Diagnósticos imposibles
-El diagnóstico debe estar asociado a una enfermedad que es compatible con el tipo de mascota de su visita relacionada. Por ejemplo, no podemos establecer como enfermedad diagnosticada una otitis cuando la visita está asociada a una mascota que es un pez, porque éstos no tienen orejas ni oídos (y por tanto no será uno de los tipos de mascota asociados a la enfermedad otitis en el vademecum).
+<b>RN 1: Jugadores máximos y mínimos</b>
+La partida no puede tener más de 5 jugadores ni menos de 2. Por ejemplo, si un sexto jugador trata de unirse a una partida que ya cuenta con 5 participantes, se rechazará el intento y será redirigido a la página de inicio tras mostrar un mensaje de error.
 
-…
+Ejemplo: Se busca una partida en la que 5 jugadores con nombres “player1”, “player2”, “player3”, “player4”, “player5”, van a jugar en la misma sala. Un usuario con nombre “player6” intenta unirse a la partida. El sistema debe lanzar un mensaje de error indicando que se superó la capacidad máxima. 
 
-_Muchas de las reglas del juego se transformarán en nuestro caso en reglas de negocio, por ejemplo, “la carta X solo podrá jugarse en la ronda Y si en la ronda anterior se jugó la carta Z”, o “en caso de que un jugador quede eliminado el turno cambia de sentido”_
+<b>RN 2: Turnos de movimiento</b>
+Un jugador no puede realizar movimientos fuera de su turno. 
 
+Ejemplo: Si es el turno del jugador “Balón D’Or”, el jugador “eu farei” no puede nadar, saltar ni colocar ficha.
+
+<b>RN 3: Abandono de partida</b>
+Si un jugador abandona una partida en curso, el sistema debe registrar la salida y ajustar el turno o estado de la partida según las reglas del juego.
+
+Ejemplo: Sea una partida de 4 jugadores, el jugador “meVoyTengoPrisa” abandona la partida. Ese jugador quedará automáticamente en última posición. La partida seguiría de manera normal.
+
+<b>RN 4: Visualización de partida</b>
+Un jugador debe poder visualizar el tablero para poder realizar los movimientos que él desee así como ver los movimientos de los demás jugadores.
+
+Ejemplo: Al iniciar la partida, se muestra el tablero con las losetas correspondientes así como las casillas de salmón de cada jugador. La vista se actualizará visualmente con cada cambio tanto en el tablero como en la posición de las fichas de salmón.
+
+<b>RN 5: Partidas concurrentes</b>
+Un jugador no debe poder unirse a 2 partidas al mismo tiempo, en caso de intentar hacerlo se le debe mostrar un mensaje de error negándole la entrada a la partida que solicitó más tarde.
+
+Ejemplo: Un jugador con el nombre “Sans” está jugando una partida. Sin embargo, le da al botón para buscar e iniciar otra partida sin acabar la que ya está jugando. El sistema lanza un mensaje de error diciendo que se debe acabar o abandonar la partida en curso para iniciar una nueva.
+
+<b>RN 6: Abandono en la sala de espera</b>
+Si un jugador abandona una partida antes de ser empezada, su plaza quedará libre y podrá ser ocupada por otro nuevo jugador.
+
+Ejemplo: Un jugador con nombre “PedroSanchez” está en lista de espera para iniciar una partida, en la  que hay 4 jugadores en espera. No obstante, antes de empezar la partida pierde la conexión debido a un apagón eléctrico. Por tanto pasarían a ser 3 jugadores en espera dejando 2 vacantes vacías.
+
+<b>RN 7: Unión a una partida en curso</b>
+En una partida en curso, no pueden entrar nuevos jugadores a la partida.
+
+Ejemplo: Un jugador con nombre de usuario “LlegoTarde” intenta unirse a una partida que ya va por el turno 3. Al intentarlo saldrá un mensaje de error en el que se indica que la partida ya está en curso y que si quiere jugar debe buscar una que aún no empiece. 
+
+<b>RN 8: Avance del tablero</b>
+El sistema debe ser capaz de retirar la última hilera de losetas del tablero (a excepción del primer turno) al final de cada ronda, así como de colocar la casilla del final cuando acaben las losetas del mazo.
+
+Ejemplo: Cuando acaba el turno, el sistema retira la última hilera de losetas de manera automática. A su vez cuando sea el momento de colocar la hilera final, el sistema lo sabrá y lo colocará de manera automática.
+
+<b>RN 9: Eliminación de salmones</b>
+El sistema debe ser capaz de cambiar o eliminar casillas de salmón a los jugadores de manera automática si se dan las condiciones necesarias para ello.
+
+Ejemplo: Si el jugador “Falco” tiene al final de su turno dos fichas de salmón doble en una sola loseta de garza y una ficha de salmón en la última hilera del tablero, una de las fichas que hay en la loseta de garza se convertirá en salmón individual al final de su turno, y se debe eliminar la ficha que queda en la loseta que se retira al final de la ronda.
+
+<b>RN 10: Victoria por eliminación</b>
+Si la partida se queda con un jugador, el sistema debe dar al jugador restante como ganador, así como finalizar la partida.
+
+Ejemplo: Los jugadores “Norris4” y “Verstappen1” están jugando una partida de 2 jugadores. El jugador “Norris4” abandona la partida, por lo que el procedimiento de la partida se aborta, dando a “Verstappen1” como único jugador restante como ganador. 
+
+<b>RN 11: Cálculo de puntuaciones</b>
+El sistema debe ser capaz de calcular la puntuación final de cada jugador al final de la partida, en función de las fichas de salmón que disponga en las casillas finales. La hilera de desove tiene 5 posiciones, siendo la puntuación de cada casilla proporcional al número de profundidad que alcanzó la ficha de salmón. La fórmula del cálculo es:
+
+∑₍ᵢ₌₁₎⁵ (i*numeroSalmonesEnCasilla)
+
+Ejemplo: El jugador que lleva las fichas de salmón verdes finalizó la partida con 1 salmón en la primera casilla de desove, 0 en la segunda, 4 en la tercera, 3 en la cuarta y 0 en la última. La puntuación sería 1*1 + 2*0 + 3*4 + 4*3 + 5*0 = 25 
+
+<b>RN 12: Volteo de losetas de águila</b>
+Cuando un jugador active el efecto del águila y el sistema le retire un salmón, esa loseta debe cambiarse por una de río.
+
+Ejemplo: El jugador que controla las fichas de salmón azules activa el efecto del águila aplicándose, tras hacer su efecto, el sistema cambia la loseta del águila por una loseta vacía.
+
+<b>RN 13: Límite de movimientos</b>
+El sistema debe llevar un conteo de cuántos movimientos le quedan al jugador en su turno, prohibiendole jugadas que excedan los movimientos que le quedan.
+
+Ejemplo: Un jugador ha gastado 4 de sus 5 puntos de movimiento en un turno. El jugador trata de realizar un salto que consume 2 puntos de movimiento. El sistema prohibirá ese movimiento al superar el límite de 5 puntos. 
+
+<b>RN 14: Movimientos ilegales</b>
+El sistema debe prohibir el movimiento a casillas no adyacentes o anteriores a la inicial (por tanto jugadas ilegales)
+
+Ejemplo: Un jugador intenta mover una casilla de salmón hacia atrás para evitar una amenaza posterior. El sistema designará ese movimiento como ilegal y no dejará al usuario ejecutarlo.
+
+<b>RN 15: Control de la prioridad</b>
+El sistema debe saber qué jugador es el que tiene la prioridad (el que empieza jugando y coloca las losetas) así como pasar la prioridad al siguiente jugador al final de cada turno.
+
+Ejemplo: El jugador “player1” tiene la prioridad para el primer turno. Al acabar la ronda se pasará a “player2”, luego a “player3” y así sucesivamente.
+
+<b>RN 16: Eliminación por inactividad</b>
+Si un jugador tarda más de 2 minutos en realizar sus jugadas y pasar el turno, se considerará usuario inactivo y el sistema le expulsará de la partida.
+
+Ejemplo: Al jugador ”La33DelNano” le toca mover sus fichas de salmón al ser su turno. Sin embargo no mueve ninguna de sus fichas en los 2 siguientes minutos de juego. El sistema lo considera inactivo expulsándolo de la partida y cediendo el turno al siguiente jugador.
+
+<b>RN 17: Eliminación de fichas por abandono</b>
+En caso de que un jugador abandone la partida, todas sus casillas de salmón serán retiradas.
+
+Ejemplo: El jugador de fichas rojas abandona la partida. El sistema se encargará de eliminar las fichas de salmón que tuviera presente en el tablero.
+
+<b>RN 18: Turnos de tablero</b>
+Un jugador no podrá colocar losetas en un turno ajeno al suyo.
+
+Ejemplo: El jugador de fichas negras intenta mover una de sus fichas de salmón pese a ser turno del jugador de fichas rojas. El sistema le deniega la acción al jugador negro al no ser su turno.
+
+<b>RN 19: Sorteo de prioridad</b>
+El jugador que empiece con la prioridad será sorteado de manera justa y equitativa al principio de cada partida.
+
+Ejemplo: Al inicio de la partida el sistema sortea entre todos los jugadores el orden de prioridades a lo largo de la partida. La probabilidad de que cada jugador sea el que empiece es de 100/N% siendo N el número de jugadores.
+
+<b>RN 20: Capacidad por loseta</b>
+El sistema debe evitar que las losetas excedan su capacidad máxima, considerándose jugada ilegal. Las losetas tienen una capacidad de N, siendo N el número de jugadores.
+
+Ejemplo: En una partida de 5 jugadores hay una loseta en la que ya hay 5 salmones (que no fichas de salmón). El jugador de fichas verdes tiene a esa loseta de 5 salmones como adyacente y los puntos de movimiento necesarios para desplazar una de sus fichas a esa loseta. Sin embargo el sistema deniega la jugada al sobrepasar la capacidad máxima.
+
+<b>RN 21: Movimiento en casillas de desove</b>
+El sistema debe avanzar cada ficha de salmón que llegue al desove en 1 posición al final de cada turno. Estos movimientos no gastan puntos de movimientos en los turnos de cada jugador.
+Ejemplo: Al finalizar una ronda, el sistema avanza automáticamente las fichas de salmón en una unidad, siendo ajeno al turno de cualquier jugador, formando parte de acciones entre rondas.
+
+ <b>RN 22: Fin de la partida</b>
+El sistema debe finalizar la partida cuando haya alguna ficha de salmón en la última casilla de desove.
+Ejemplo: El jugador de fichas azules consigue llegar al final de una ronda a la última loseta de desove. El sistema lo detecta parando la partida sin llegar a jugar el siguiente turno, pasando al cálculo de puntuaciones
+
+ <b>RN 23: Paso de ronda</b>
+El sistema debe pasar de ronda cuando todos los jugadores hayan jugado su turno.
+Ejemplo: cuando hayan pasado N turnos, siendo N el número de jugadores, el sistema sumará 1 a la ronda tras realizar todos los cambios a la partida independiente a los turnos de los jugadores.
+
+<b>RN 24: Robo del mazo de losetas</b>
+El sistema debe poder robar losetas del montón de losetas al final de cada ronda y mostrarlas al usuario para que posteriormente él pueda colocarlas
+Ejemplo: Al finalizar el turno de cada jugador, el sistema elige 3 losetas de manera aleatoria del montón, y se las muestra al usuario que tenga la prioridad al turno siguiente.
 
