@@ -270,6 +270,11 @@ Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un
 | Para:      | No molestar al resto de jugadores cuando no puedo jugar.|
 | Prioridad: | Media                                 |
 
+<br><b>H15-Escenario 1:</b> Abandono de la partida correcto:
+
+Dada una partida de la que formen parte varios usuarios, si un usuario decide abandonar la partida debe poder hacerlo sin que el resto de jugadores sean afectados, siendo eliminadas todas sus fichas de salmón y pudiéndose jugar el resto de la partida con normalidad.
+
+
 #### Historia 16
 ![Mockup](../img/)
 | H16         | Elección de ficha en loseta de garza            |
@@ -279,6 +284,9 @@ Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un
 | Para:      | Seguir las reglas del juego.|
 | Prioridad: | alta                                 |
 
+<br><b>H16-Escenario 1:</b> Elección de ficha en loseta de garza:
+
+Dada una partida de la que formen parte varios usuarios, si al final del turno de un usuario tiene varias fichas en una sola loseta de garza, debe ser capaz de elegir la ficha de la que perderá un salmón.
 
 
 ## Diagrama conceptual del sistema
