@@ -70,9 +70,16 @@ function AppNavbar() {
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
                 </NavItem>
-                <NavbarText style={{ color: "white" }} className="justify-content-end">{username}</NavbarText>
                 <NavItem className="d-flex">
                     <NavLink style={{ color: "white" }} id="logout" tag={Link} to="/logout">Logout</NavLink>
+                </NavItem>
+                <NavItem className="d-flex">
+                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="">{username}</NavLink>
+                </NavItem>
+                <NavItem className="d-flex">
+                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="">
+                        <img alt="usuario" src="/iconoUsuario.png" style={{ height: 30, width: 30 }} />
+                        </NavLink>
                 </NavItem>
             </>
         )
@@ -83,7 +90,7 @@ function AppNavbar() {
         <div>
             <Navbar expand="md" dark color="dark">
                 <NavbarBrand href="/">
-                    <img alt="logo" src="/logo1-recortado.png" style={{ height: 40, width: 40 }} />
+                    <img alt="logo" src="/logo1-recortado.png" style={{ height: 40, width: 70 }} />
                     Your Game
                 </NavbarBrand>
                 <NavbarToggler onClick={toggleNavbar} className="ms-2" />
