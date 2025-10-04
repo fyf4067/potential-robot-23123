@@ -17,6 +17,18 @@ function AppNavbar() {
             setRoles(jwt_decode(jwt).authorities);
             setUsername(jwt_decode(jwt).sub);
         }
+        const handler = () => {
+            const newJwt = tokenService.getLocalAccessToken();
+            if (newJwt) {
+                setRoles(jwt_decode(newJwt).authorities);
+                setUsername(jwt_decode(newJwt).sub);
+            } else {
+                setRoles([]);
+                setUsername("");
+            }
+        };
+        window.addEventListener('authChanged', handler);
+        return () => window.removeEventListener('authChanged', handler);
     }, [jwt])
 
     let adminLinks = <></>;
