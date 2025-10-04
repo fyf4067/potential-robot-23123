@@ -37,13 +37,15 @@ Por tanto, nuestra aplicación debe ser capaz de dar a los jugadores las funcion
 ## Historias de Usuario
 
 #### Historia 1
-![Mockup registro](../img/Registro.png)
+
 | H1         | Creación de cuenta del usuario.                                       |
 |------------|---------------------------------------------------------------------- |
 | Como:      | Jugador no registrado.                                                                          |
 | Quiero:    | Poder darme de alta en el sistema creando una cuenta nueva.           |
 | Para:      | Que el resto de usuarios puedan verme con un nombre reconocible, jugar partidas y poder acceder a mi cuenta desde otro dispositivo.                         |
 | Prioridad: | Alta                                                                  |
+
+![Mockup registro](../img/Registro.png)
 
 <br><b>H1-Escenario 1:</b> Creación de cuenta correctamente:
 
@@ -58,15 +60,15 @@ Dado un sistema en el que ya existe un usuario registrado llamado “Omori”, c
 Dada una situación en la que un usuario intente registrarse con un nombre válido pero su contraseña no tenga un tamaño comprendido entre 4 y 20 o no tenga al menos una letra minúscula y un número, se lanzará un mensaje de error. En caso de que posteriormente se escriba otra contraseña que sí sea aceptable ocurrirá lo previsto en el H1-E1.
 
 #### Historia 2
-![Mockup](../img/eliminarcuenta.png)
 
 | H2         | Eliminación de la cuenta             |
 |------------|--------------------------------------|
-| Como:      | usuario no registrado                |
+| Como:      | Usuario no registrado.                |
 | Quiero:    | Poder borrar mi cuenta               |
 | Para:      | Eliminar mis credenciales del sistema|
 | Prioridad: | Alta                                 |
 
+![Mockup](../img/eliminarcuenta.png)
 
 <br><b>H2-Escenario 1:</b> Eliminación correcta de la cuenta:
 
@@ -78,13 +80,15 @@ Dado un sistema con un usuario registrado cuyo nombre es ”Sherma”, en caso d
 
 
 #### Historia 3
-![Mockup](../img/edicionusuario.png)
+
 | H3         | Edición de la cuenta de usuario            |
 |------------|--------------------------------------|
-| Como:      | jugador registrado.                |
+| Como:      | Jugador registrado.                |
 | Quiero:    | Poder editar mi perfil               |
 | Para:      | Poder cambiar mis credenciales|
-| Prioridad: | Media alta                                 |
+| Prioridad: | Media-alta                                 |
+
+![Mockup](../img/edicionusuario.png)
 
 <br><b>H3-Escenario 1:</b> Edición correcta de cuenta del usuario:	
 Dado un sistema con un usuario registrado cuyo nombre es “Moscabestia Salvaje”, si el mentado jugador inicia sesión y le da al botón de cuenta, se abre un panel con sus credenciales (nombre de usuario, contraseña, etc.) y un botón de edición al lado de cada una, proporcionando la posibilidad de modificar y guardar sus datos en cualquier momento.
@@ -99,13 +103,15 @@ Dado un sistema en el que el usuario de nombre “Sherma” está logueado e int
 Dado un sistema en el que el usuario está logueado e intenta cambiar su contraseña a otra que no cumple los requisitos mínimos (4-20 caracteres y, al menos una letra minúscula y un número), la acción se bloqueará y no se llevará a cabo la operación.
 
 #### Historia 4
-![Mockup](../img/)
+
 | H4         | Creación de partida            |
 |------------|--------------------------------------|
-| Como:      | jugador registrado.                |
+| Como:      | Jugador registrado.                |
 | Quiero:    | Poder crear una partida.               |
 | Para:      | Otros jugadores puedan unirse y jugar con ellos.|
-| Prioridad: | alta                                 |
+| Prioridad: | Alta                                 |
+
+![Mockup](../img/CreateGame.jpeg)
 
 <br><b>H4-Escenario 1:</b> Creación correcta de partida:
 Dado un sistema con un usuario registrado y logueado, si dicho usuario intenta crear una partida, se abre el panel para configurarla correctamente y se selecciona el número de jugadores (2-5), la modalidad, y la privacidad (una partida privada no sale en el listado de partidas públicas, y sólo pueden unirse jugadores que conozcan un identificador y una contraseña específicos). Al pulsar el botón de crear, se crea la partida con un identificador único mediante el cual otros jugadores pueden encontrarla y unirse (útil para jugar con amigos).
@@ -117,17 +123,18 @@ Dado un sistema con un usuario que no está logueado, si el usuario intenta crea
 Dado un sistema con un usuario registrado y logueado, si el usuario intenta crear una partida privada, la contraseña debe tener entre 3 y 16 caracteres. En caso contrario, se impedirá la creación de partida y se mostrará por pantalla un mensaje indicando esto mismo al jugador.
 
 #### Historia 5
-![Mockup](../img/)
+
 | H5         | Unión a una partida            |
 |------------|--------------------------------------|
-| Como:      | jugador registrado.                |
+| Como:      | Jugador registrado.                |
 | Quiero:    | Poder unirme a una partida ya existente.               |
 | Para:      | Poder jugar con otros jugadores.|
-| Prioridad: | alta                                 |
+| Prioridad: | Alta                                 |
+
+![Mockup](../img/JoinLobby.jpeg)
 
 <br><b>H5-Escenario 1:</b> Unión correcta a la partida:
 Dado un sistema con un usuario registrado y logueado, si el usuario intenta unirse a una partida (en la que aún quede espacio disponible), este se incorporará y podrá ver al resto de jugadores esperando para comenzar.
-
 
 <br><b>H5-Escenario 2:</b> Unión fallida a la partida por no estar logueado:
 Dado un sistema con un usuario no logueado, si dicho jugador trata de unirse a una partida, el sistema se lo impedirá y se mostrará por pantalla un pop-up para que pueda registrarse o iniciar sesión.
@@ -136,40 +143,45 @@ Dado un sistema con un usuario no logueado, si dicho jugador trata de unirse a u
 Dado un sistema con un usuario registrado y logueado, si este intenta unirse a una partida en la que se haya alcanzado el límite de jugadores, 5, el sistema se lo impedirá y no se unirá. Se mostrará por pantalla un mensaje informando de que la partida ya dispone del número máximo de jugadores.
 
 #### Historia 6
-![Mockup](../img/)
-| H6         | Expectar una partida           |
+
+| H6         | Espectar una partida           |
 |------------|--------------------------------------|
 | Como:      | Usuario, registrado o no.                |
 | Quiero:    | Poder unirme a una partida existente como espectador.               |
 | Para:      | Poder espectar la partida y observar su desarrollo.|
 | Prioridad: | Media-alta                                 |
 
-<br><b>H6-Escenario 1:</b> Unión como espectador a una partida
+![Mockup](../img/spectateGame.png)
+
+<br><b>H6-Escenario 1:</b> Unión como espectador a una partida:
 Dado un sistema, si un usuario (con sesión iniciada o sin ella) intenta unirse como espectador a una partida existente, este lo hará y podrá observar el desarrollo de la partida.
 
 
 #### Historia 7
-![Mockup](../img/)
+
 | H7         | Rotar/Colocar losetas de terreno            |
 |------------|--------------------------------------|
-| Como:      | Usuario registrado registrado.                |
+| Como:      | Usuario registrado.                |
 | Quiero:    | Poder colocar las losetas en el tablero en la orientación que prefiera.               |
 | Para:      | Extender el tablero y poder continuar la partida.|
-| Prioridad: | alta                                 |
+| Prioridad: | Alta                                 |
+
+![Mockup](../img/TilePlacement.jpeg)
 
 <br><b>H7-Escenario 1:</b> Rotar/Colocar fichas de terreno:
 Dada una partida de la que formen parte varios usuarios, si es el turno de alguno
 de extender el tablero y ya ha robado losetas de terreno, debe ser capaz de rotar las losetas de 60º en 60º a la orientación que quiera y colocarla en la posición que prefiera.
 
 #### Historia 8
-![Mockup](../img/)
+
 | H8         | Movimiento de las fichas           |
 |------------|--------------------------------------|
 | Como:      | Usuario registrado.                |
 | Quiero:    | Poder mover mis fichas en mi turno.               |
 | Para:      | Jugar la partida.|
-| Prioridad: | alta                                 |
+| Prioridad: | Alta                                 |
 
+![Mockup](../img/UpstreamBoard.jpeg)
 
 <br><b>H8-Escenario 1:</b> Movimiento de las fichas:
 Dada una partida de la que formen parte varios usuarios, cuando sea el turno de alguien debe ser capaz de usar los movimientos de los que dispone para desplazar las fichas que le pertenezcan, siendo las mismas afectadas por las losetas sobre las que se muevan. Asimismo, debe poder moverlas con el tipo de movimiento que desee (como se especifica en las reglas, nadar/saltar).
@@ -183,13 +195,15 @@ Dada una partida de la que formen parte varios jugadores, si un jugador no tiene
 
 
 #### Historia 9
-![Mockup](../img/)
+
 | H9         | Visualización de usuarios            |
 |------------|--------------------------------------|
 | Como:      | Administrador.                |
 | Quiero:    | Poder ver a todos los usuarios registrados en el sistema.               |
 | Para:      | Gestionar el uso de la web.|
-| Prioridad: | alta                                 |
+| Prioridad: | Alta                                 |
+
+![Mockup](../img/UsuariosAdmin.jpeg)
 
 <br><b>H9-Escenario 1:</b>visualización correcta de usuarios registrados:
 Dado un sistema con un conjunto de usuarios registrados en la base de datos. Cuando un administrador seleccione la opción “Visualizar jugadores”, se mostrará en pantalla una lista con todos los usuarios existentes, incluyendo su nombre, fecha de registro y estado (activo/inactivo/vetado).
@@ -198,13 +212,15 @@ Dado un sistema con un conjunto de usuarios registrados en la base de datos. Cua
 Dado un sistema vacío sin usuarios registrados. Cuando un administrador seleccione la opción “Visualizar jugadores”, se mostrará en pantalla un mensaje de error indicando que no existe contenido para mostrar
 
 #### Historia 10
-![Mockup](../img/)
+
 | H5         | Vetar usuarios.            |
 |------------|--------------------------------------|
 | Como:      | Administrador.                |
 | Quiero:    | Poder vetar a un jugaros específico.               |
 | Para:      | Gestionar el uso de la web.|
 | Prioridad: | Media                                 |
+
+![Mockup](../img/UsuariosAdmin.jpeg)
 
 <br><b>H10-Escenario 1:</b> vetar usuario correctamente:
 Dado un sistema en el que existe un usuario con el nombre “Ansu Fati”. Cuando un administrador acceda a la gestión de usuarios y seleccione la opción “Ban”, se eliminará la cuenta del jugador proporcionado de manera permanente.
@@ -214,13 +230,15 @@ Dado un sistema en el que no existe un jugador de nombre “Don Emilio”. Cuand
 
 
 #### Historia 11
-![Mockup](../img/)
+
 | H11         | Creación de logros            |
 |------------|--------------------------------------|
 | Como:      | Administrador.                |
 | Quiero:    | Crear nuevos logros para el juego.               |
 | Para:      | Dar contenido a los usuarios.|
 | Prioridad: | Baja                                 |
+
+![Mockup](../img/CrearLogro.jpeg)
 
 <br><b>H11-Escenario 1:</b> creación de logro correctamente:
 Dado un sistema en el que un administrador quiera crear un nuevo logro, cuando este acceda a la sección “Achievements”, complete el formulario propuesto y pulse el botón “Save”, se añadirá el nuevo logro a la base de datos de manera que quede disponible para todos los jugadores registrados.
@@ -233,13 +251,15 @@ Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un
 
 
 #### Historia 12
-![Mockup](../img/)
+
 | H12         | Edición de logros            |
 |------------|--------------------------------------|
 | Como:      | Administrador.                |
 | Quiero:    | Editar los logros existentes del juego.               |
 | Para:      | Solucionar errores y regular la dificultad.|
 | Prioridad: | Baja                                 |
+
+![Mockup](../img/EditarLogro.jpeg)
 
 <br><b>H12-Escenario 1:</b> edición de logro correcta:
 Dado un sistema en el que un administrador quiera editar un logro existente, cuando este acceda a la sección “Achievements”, complete el formulario propuesto y pulse el botón “Save”, se añadirá el logro editado a la base de datos de manera que quede disponible para todos los jugadores registrados.
@@ -251,13 +271,15 @@ Dado un sistema en el que un administrador quiera editar un logro existente, cua
 Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un administrador quiera editar un logro existente, cuando este acceda a la sección “Achievements”, si en el campo ingresa el nombre “Aguas Biliares”, perteneciente a un logro existente, al tratar de guardar el formulario propuesto pulsando el botón “Save”, se imprimirá por pantalla el mensaje de error “Ya existe un logro con el mismo nombre”.
 
 #### Historia 13
-![Mockup](../img/)
+
 | H13         | Visualización de logros            |
 |------------|--------------------------------------|
-| Como:      | jugador registrado.                |
+| Como:      | Jugador registrado.                |
 | Quiero:    | Visualizar los logros que he completado.               |
 | Para:      |Consultar mi progreso.|
 | Prioridad: | Baja                                 |
+
+![Mockup](../img/AchievementsScreen.jpeg)
 
 <br><b>H13-Escenario 1:</b> visualización de logros correcta::
 Dado un sistema en el que un usuario registrado y logueado quiera visualizar sus logros completados, cuando este clique el botón “Achievements” y acceda a la sección de logros completados, estos se mostrarán por pantalla.
@@ -266,42 +288,45 @@ Dado un sistema en el que un usuario registrado y logueado quiera visualizar sus
 Dado un sistema en el que un usuario registrado y logueado quiera visualizar sus logros completados pero no tenga ninguno, cuando este clique el botón “Achievements” y acceda a la sección de logros completados, se mostrará un mensaje indicando que el jugador aún no ha completado ninguno.
 
 #### Historia 14
-![Mockup](../img/)
+
 | H14         | Consulta de salmones           |
 |------------|--------------------------------------|
-| Como:      | jugador registrado.                |
+| Como:      | Jugador registrado.                |
 | Quiero:    | Ver el número de salmones vivos de cada jugador de la partida.               |
 | Para:      | Analizar el transcurso de la partida.|
 | Prioridad: | Baja                                 |
+
+![Mockup](../img/SalmonQuery.jpeg)
 
 <br><b>H14-Escenario 1:</b> vista de los salmones vivos de cada jugador:
 Dado un sistema en el que varios usuarios logueados están jugando una partida, cualquier jugador o espectador puede consultar los salmones restantes de cada uno de los integrantes al pulsar sobre el botón  “Marcador”, donde salen los salmones de cada jugador.
 
 #### Historia 15
-![Mockup](../img/)
+
 | H15         | Abandono de la partida            |
 |------------|--------------------------------------|
-| Como:      | jugador registrado.                |
+| Como:      | Jugador registrado.                |
 | Quiero:    | Poder abandonar una partida en curso.               |
 | Para:      | No molestar al resto de jugadores cuando no puedo jugar.|
 | Prioridad: | Media                                 |
 
-<br><b>H15-Escenario 1:</b> Abandono de la partida correcto:
+![Mockup](../img/LeaveModal.jpeg)
 
+<br><b>H15-Escenario 1:</b> Abandono de la partida correcto:
 Dada una partida de la que formen parte varios usuarios, si uno de ellos decide abandonar la partida debe poder hacerlo sin que el resto de jugadores sean afectados, siendo eliminadas todas sus fichas de salmón y pudiéndose el continuar con el juego con normalidad.
 
-
 #### Historia 16
-![Mockup](../img/)
+
 | H16         | Elección de ficha en loseta de garza            |
 |------------|--------------------------------------|
-| Como:      | jugador registrado.                |
+| Como:      | Jugador registrado.                |
 | Quiero:    | Poder elegir de qué ficha se me retira un salmón.               |
 | Para:      | Seguir las reglas del juego.|
-| Prioridad: | alta                                 |
+| Prioridad: | Alta                                 |
+
+![Mockup](../img/TokenSelection.jpeg)
 
 <br><b>H16-Escenario 1:</b> Elección de ficha en loseta de garza:
-
 Dada una partida de la que formen parte varios usuarios, si al final del turno de un usuario tiene varias fichas en una sola loseta de garza, debe ser capaz de elegir cual es la que perderá un salmón.
 
 
