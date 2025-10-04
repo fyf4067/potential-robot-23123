@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import "../../static/css/profile/profile.css";
 import jwt_decode from "jwt-decode";
-import  Logout from '../../auth/logout/index';
 import { useNavigate } from 'react-router-dom';
 
 const Profile = () => {
@@ -23,12 +22,12 @@ const handleLogout = () => {
 };
 
 const handleEditProfile = () => {
-    alert('Editar perfil');
+    alert('Edit profile');
 };
 
 const handleDeleteAccount = () => {
-    if (window.confirm('¿Estás seguro de que deseas eliminar tu cuenta?')) {
-        alert('Cuenta eliminada');
+    if (window.confirm('Are you sure you want to delete your account?')) {
+        alert('Account deleted');
     }
 };
 
@@ -47,13 +46,13 @@ return (
             <h2 style={{ margin: 0, color: '#6d28d9', fontWeight: 700 }}>{username}</h2>
         </div>
         <button className='profile-button' onClick={handleEditProfile}>
-            ✏️ Editar Perfil
+            ✏️ Edit Profile
         </button>
         <button className='profile-button-yellow' onClick={handleLogout}>
-            🔒 Cerrar Sesión
+            🔒 Logout
         </button>
         <button className='profile-button-red' onClick={handleDeleteAccount}>
-            🗑️ Eliminar Cuenta
+            🗑️ Delete Account
         </button>
     </div>
 );
