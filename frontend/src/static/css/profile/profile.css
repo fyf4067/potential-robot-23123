@@ -1,11 +1,20 @@
+.profile-background {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #cdf3d9 0%, #1e3a2f 100%);
+}
 .profile-container {
-    max-width: 400px;
-    margin: 40px auto;
-    padding: 30px;
+    width: 75%;
+    padding: 8%;
+    display: flex;
+    justify-content: space-around;
     border-radius: 16px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
-    background: linear-gradient(135deg, #f8fafc 60%, #e0e7ff 100%);
+    background: linear-gradient(135deg, #1e3a2f 60%); 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f5f0dc;
 }
 
 .profile-button {
@@ -14,26 +23,22 @@
     padding: 12px 0;
     border-radius: 8px;
     border: none;
-    background: #818cf8;
-    color: #fff;
+    background: linear-gradient(135deg, #f4d06f, #e29578);
+    color: #f5f0dc;
     font-weight: 600;
     font-size: 16px;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(129, 140, 248, 0.10);
+    box-shadow: 0 2px 8px rgba(76, 122, 91, 0.2);
+    transition: background 0.3s;
 }
 
-.profile-button-yellow {
-    margin-bottom: 12px;
-    width: 100%;
-    padding: 12px 0;
-    border-radius: 8px;
-    border: none;
-    background: #fbbf24;
-    color: #fff;
-    font-weight: 600;
-    font-size: 16px;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.10);
+.profile-button:hover {
+    background: linear-gradient(135deg, #ffd87a, #f6a781);
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 24px;
 }
 
 .profile-button-red {
@@ -41,10 +46,26 @@
     padding: 12px 0;
     border-radius: 8px;
     border: none;
-    background: #ef4444;
+    background: #8b3e2f;
     color: #fff;
     font-weight: 600;
     font-size: 16px;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.10);
+    box-shadow: 0 2px 8px rgba(139, 62, 47, 0.2);
+}
+
+.profile-button-red:hover {
+    background: #a04e3f;
+}
+
+
+.profile-container img {
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(76, 122, 91, 0.4); 
+    margin-bottom: 12px;
+}
+
+
+.profile-stats h1 {
+    align-items: center;
 }
