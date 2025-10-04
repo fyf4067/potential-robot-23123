@@ -26,33 +26,8 @@ const handleEditProfile = () => {
     alert('Edit profile');
 };
 
-const [deleteMessage, setDeleteMessage] = useState("");
-const [deleting, setDeleting] = useState(false);
-
 const handleDeleteAccount = () => {
-    if (!window.confirm('Are you sure you want to delete your account? This action cannot be undone.')) return;
-    setDeleteMessage("");
-    const jwt = tokenService.getLocalAccessToken();
-    const targetUsername = username || "";
-    fetch(`/api/v1/auth/delete/${encodeURIComponent(targetUsername)}`, {
-        method: 'DELETE',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${jwt}`
-        }
-    })
-    .then(async response => {
-        const data = await response.json().catch(() => ({}));
-        if (response.ok) {
-            tokenService.removeUser();
-            window.alert(data.message || 'Account deleted');
-            navigate('/');
-        } else {
-            setDeleteMessage(data.message || 'Failed to delete account');
-        }
-    })
-    .catch(err => setDeleteMessage(err.message || 'Failed to delete account'))
-    .finally(() => setDeleting(false));
+    navigate('/delete');
 };
 
     return (
