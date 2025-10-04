@@ -228,8 +228,6 @@ Dado un sistema en el que un administrador quiera crear un nuevo logro, cuando e
 <br><b>H11-Escenario 2:</b> error al crear el logro por datos incompletos:
 Dado un sistema en el que un administrador quiera crear un nuevo logro, cuando este acceda a la sección “Achievements”, si deja campos vacíos al tratar de guardar el formulario propuesto pulsando el botón “Save”, se imprimirá por pantalla el mensaje de error “Debe rellenar todos los campos”.
 
-
-
 <br><b>H11-Escenario 3:</b> error al crear el logro por nombre duplicado:
 Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un administrador quiera crear un nuevo logro, cuando este acceda a la sección “Achievements”, si en el campo nombre vuelve a ingresar el mismo, al tratar de guardar el formulario propuesto pulsando el botón “Save”, se imprimirá por pantalla el mensaje de error “Existe un logro ya creado con el mismo nombre”.
 
@@ -243,6 +241,15 @@ Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un
 | Para:      | Solucionar errores y regular la dificultad.|
 | Prioridad: | Baja                                 |
 
+<br><b>H12-Escenario 1:</b> edición de logro correcta:
+Dado un sistema en el que un administrador quiera editar un logro existente, cuando este acceda a la sección “Achievements”, complete el formulario propuesto y pulse el botón “Save”, se añadirá el logro editado a la base de datos de manera que quede disponible para todos los jugadores registrados.
+
+<br><b>H12-Escenario 2:</b> error al editar el logro por datos incompletos:
+Dado un sistema en el que un administrador quiera editar un logro existente, cuando este acceda a la sección “Achievements”, si deja campos vacíos al tratar de guardar el formulario propuesto pulsando el botón “Save”, se imprimirá por pantalla el mensaje de error “Debe rellenar todos los campos”.
+
+<br><b>H12-Escenario 3:</b> error al editar el logro por nombre duplicado:
+Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un administrador quiera editar un logro existente, cuando este acceda a la sección “Achievements”, si en el campo ingresa el nombre “Aguas Biliares”, perteneciente a un logro existente, al tratar de guardar el formulario propuesto pulsando el botón “Save”, se imprimirá por pantalla el mensaje de error “Ya existe un logro con el mismo nombre”.
+
 #### Historia 13
 ![Mockup](../img/)
 | H13         | Visualización de logros            |
@@ -252,6 +259,12 @@ Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un
 | Para:      |Consultar mi progreso.|
 | Prioridad: | Baja                                 |
 
+<br><b>H13-Escenario 1:</b> visualización de logros correcta::
+Dado un sistema en el que un usuario registrado y logueado quiera visualizar sus logros completados, cuando este clique el botón “Achievements” y acceda a la sección de logros completados, estos se mostrarán por pantalla.
+
+<br><b>H13-Escenario 2:</b> visualización de logros correcta (lista vacía):
+Dado un sistema en el que un usuario registrado y logueado quiera visualizar sus logros completados pero no tenga ninguno, cuando este clique el botón “Achievements” y acceda a la sección de logros completados, se mostrará un mensaje indicando que el jugador aún no ha completado ninguno.
+
 #### Historia 14
 ![Mockup](../img/)
 | H14         | Consulta de salmones           |
@@ -260,6 +273,9 @@ Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un
 | Quiero:    | Ver el número de salmones vivos de cada jugador de la partida.               |
 | Para:      | Analizar el transcurso de la partida.|
 | Prioridad: | Baja                                 |
+
+<br><b>H14-Escenario 1:</b> vista de los salmones vivos de cada jugador:
+Dado un sistema en el que varios usuarios logueados están jugando una partida, cualquier jugador o espectador puede consultar los salmones restantes de cada uno de los integrantes al pulsar sobre el botón  “Marcador”, donde salen los salmones de cada jugador.
 
 #### Historia 15
 ![Mockup](../img/)
@@ -272,7 +288,7 @@ Dado un sistema en el que el logro “Aguas Biliares” ya existe y en el que un
 
 <br><b>H15-Escenario 1:</b> Abandono de la partida correcto:
 
-Dada una partida de la que formen parte varios usuarios, si un usuario decide abandonar la partida debe poder hacerlo sin que el resto de jugadores sean afectados, siendo eliminadas todas sus fichas de salmón y pudiéndose jugar el resto de la partida con normalidad.
+Dada una partida de la que formen parte varios usuarios, si uno de ellos decide abandonar la partida debe poder hacerlo sin que el resto de jugadores sean afectados, siendo eliminadas todas sus fichas de salmón y pudiéndose el continuar con el juego con normalidad.
 
 
 #### Historia 16
@@ -286,7 +302,7 @@ Dada una partida de la que formen parte varios usuarios, si un usuario decide ab
 
 <br><b>H16-Escenario 1:</b> Elección de ficha en loseta de garza:
 
-Dada una partida de la que formen parte varios usuarios, si al final del turno de un usuario tiene varias fichas en una sola loseta de garza, debe ser capaz de elegir la ficha de la que perderá un salmón.
+Dada una partida de la que formen parte varios usuarios, si al final del turno de un usuario tiene varias fichas en una sola loseta de garza, debe ser capaz de elegir cual es la que perderá un salmón.
 
 
 ## Diagrama conceptual del sistema
@@ -295,120 +311,154 @@ Dada una partida de la que formen parte varios usuarios, si al final del turno d
 ## Reglas de Negocio
 
 <b>RN 1: Jugadores máximos y mínimos</b>
+
 La partida no puede tener más de 5 jugadores ni menos de 2. Por ejemplo, si un sexto jugador trata de unirse a una partida que ya cuenta con 5 participantes, se rechazará el intento y será redirigido a la página de inicio tras mostrar un mensaje de error.
 
-Ejemplo: Se busca una partida en la que 5 jugadores con nombres “player1”, “player2”, “player3”, “player4”, “player5”, van a jugar en la misma sala. Un usuario con nombre “player6” intenta unirse a la partida. El sistema debe lanzar un mensaje de error indicando que se superó la capacidad máxima. 
+Ejemplo: se busca una partida en la que 5 jugadores con nombres “player1”, “player2”, “player3”, “player4”, “player5”, van a jugar en la misma sala. Un usuario con nombre “player6” intenta unirse a la partida. El sistema debe lanzar un mensaje de error indicando que se superó la capacidad máxima. 
 
 <b>RN 2: Turnos de movimiento</b>
+
 Un jugador no puede realizar movimientos fuera de su turno. 
 
-Ejemplo: Si es el turno del jugador “Balón D’Or”, el jugador “eu farei” no puede nadar, saltar ni colocar ficha.
+Ejemplo: si es el turno del jugador “Balón D’Or”, el jugador “eu farei” no puede nadar, saltar ni colocar ficha.
 
 <b>RN 3: Abandono de partida</b>
+
 Si un jugador abandona una partida en curso, el sistema debe registrar la salida y ajustar el turno o estado de la partida según las reglas del juego.
 
-Ejemplo: Sea una partida de 4 jugadores, el jugador “meVoyTengoPrisa” abandona la partida. Ese jugador quedará automáticamente en última posición. La partida seguiría de manera normal.
+Ejemplo: sea una partida de 4 jugadores, el jugador “meVoyTengoPrisa” abandona la partida. Ese jugador quedará automáticamente en última posición. La partida seguiría de manera normal.
 
 <b>RN 4: Visualización de partida</b>
+
 Un jugador debe poder visualizar el tablero para poder realizar los movimientos que él desee así como ver los movimientos de los demás jugadores.
 
-Ejemplo: Al iniciar la partida, se muestra el tablero con las losetas correspondientes así como las casillas de salmón de cada jugador. La vista se actualizará visualmente con cada cambio tanto en el tablero como en la posición de las fichas de salmón.
+Ejemplo: al iniciar la partida, se muestra el tablero con las losetas correspondientes así como las casillas de salmón de cada jugador. La vista se actualizará visualmente con cada cambio tanto en el tablero como en la posición de las fichas de salmón.
 
 <b>RN 5: Partidas concurrentes</b>
+
 Un jugador no debe poder unirse a 2 partidas al mismo tiempo, en caso de intentar hacerlo se le debe mostrar un mensaje de error negándole la entrada a la partida que solicitó más tarde.
 
-Ejemplo: Un jugador con el nombre “Sans” está jugando una partida. Sin embargo, le da al botón para buscar e iniciar otra partida sin acabar la que ya está jugando. El sistema lanza un mensaje de error diciendo que se debe acabar o abandonar la partida en curso para iniciar una nueva.
+Ejemplo: un jugador con el nombre “Sans” está jugando una partida. Sin embargo, le da al botón para buscar e iniciar otra partida sin acabar la que ya está jugando. El sistema lanza un mensaje de error diciendo que se debe acabar o abandonar la partida en curso para iniciar una nueva.
 
 <b>RN 6: Abandono en la sala de espera</b>
+
 Si un jugador abandona una partida antes de ser empezada, su plaza quedará libre y podrá ser ocupada por otro nuevo jugador.
 
-Ejemplo: Un jugador con nombre “PedroSanchez” está en lista de espera para iniciar una partida, en la  que hay 4 jugadores en espera. No obstante, antes de empezar la partida pierde la conexión debido a un apagón eléctrico. Por tanto pasarían a ser 3 jugadores en espera dejando 2 vacantes vacías.
+Ejemplo: un jugador con nombre “PedroSanchez” está en lista de espera para iniciar una partida, en la que hay 4 jugadores en espera. No obstante, antes de empezar la partida pierde la conexión debido a un apagón eléctrico. Por tanto pasarían a ser 3 jugadores en espera dejando 2 vacantes vacías.
 
 <b>RN 7: Unión a una partida en curso</b>
+
 En una partida en curso, no pueden entrar nuevos jugadores a la partida.
 
-Ejemplo: Un jugador con nombre de usuario “LlegoTarde” intenta unirse a una partida que ya va por el turno 3. Al intentarlo saldrá un mensaje de error en el que se indica que la partida ya está en curso y que si quiere jugar debe buscar una que aún no empiece. 
+Ejemplo: un jugador con nombre de usuario “LlegoTarde” intenta unirse a una partida que ya va por el turno 3. Al intentarlo saldrá un mensaje de error en el que se indica que la partida ya está en curso y que si quiere jugar debe buscar una que aún no empiece. 
 
 <b>RN 8: Avance del tablero</b>
+
 El sistema debe ser capaz de retirar la última hilera de losetas del tablero (a excepción del primer turno) al final de cada ronda, así como de colocar la casilla del final cuando acaben las losetas del mazo.
 
-Ejemplo: Cuando acaba el turno, el sistema retira la última hilera de losetas de manera automática. A su vez cuando sea el momento de colocar la hilera final, el sistema lo sabrá y lo colocará de manera automática.
+Ejemplo: cuando acaba el turno, el sistema retira la última hilera de losetas de manera automática. A su vez cuando sea el momento de colocar la hilera final, el sistema lo sabrá y lo colocará de manera automática.
 
 <b>RN 9: Eliminación de salmones</b>
+
 El sistema debe ser capaz de cambiar o eliminar casillas de salmón a los jugadores de manera automática si se dan las condiciones necesarias para ello.
 
-Ejemplo: Si el jugador “Falco” tiene al final de su turno dos fichas de salmón doble en una sola loseta de garza y una ficha de salmón en la última hilera del tablero, una de las fichas que hay en la loseta de garza se convertirá en salmón individual al final de su turno, y se debe eliminar la ficha que queda en la loseta que se retira al final de la ronda.
+Ejemplo: si el jugador “Falco” tiene al final de su turno dos fichas de salmón doble en una sola loseta de garza y una ficha de salmón en la última hilera del tablero, una de las fichas que hay en la loseta de garza se convertirá en salmón individual al final de su turno, y se debe eliminar la ficha que queda en la loseta que se retira al final de la ronda.
 
 <b>RN 10: Victoria por eliminación</b>
+
 Si la partida se queda con un jugador, el sistema debe dar al jugador restante como ganador, así como finalizar la partida.
 
-Ejemplo: Los jugadores “Norris4” y “Verstappen1” están jugando una partida de 2 jugadores. El jugador “Norris4” abandona la partida, por lo que el procedimiento de la partida se aborta, dando a “Verstappen1” como único jugador restante como ganador. 
+Ejemplo: los jugadores “Norris4” y “Verstappen1” están jugando una partida de 2 jugadores. El jugador “Norris4” abandona la partida, por lo que el procedimiento de la partida se aborta, dando a “Verstappen1” como único jugador restante como ganador. 
 
 <b>RN 11: Cálculo de puntuaciones</b>
+
 El sistema debe ser capaz de calcular la puntuación final de cada jugador al final de la partida, en función de las fichas de salmón que disponga en las casillas finales. La hilera de desove tiene 5 posiciones, siendo la puntuación de cada casilla proporcional al número de profundidad que alcanzó la ficha de salmón. La fórmula del cálculo es:
 
 ∑₍ᵢ₌₁₎⁵ (i*numeroSalmonesEnCasilla)
 
-Ejemplo: El jugador que lleva las fichas de salmón verdes finalizó la partida con 1 salmón en la primera casilla de desove, 0 en la segunda, 4 en la tercera, 3 en la cuarta y 0 en la última. La puntuación sería 1*1 + 2*0 + 3*4 + 4*3 + 5*0 = 25 
+Ejemplo: el jugador que lleva las fichas de salmón verdes finalizó la partida con 1 salmón en la primera casilla de desove, 0 en la segunda, 4 en la tercera, 3 en la cuarta y 0 en la última. La puntuación sería 1*1 + 2*0 + 3*4 + 4*3 + 5*0 = 25.
 
 <b>RN 12: Volteo de losetas de águila</b>
+
 Cuando un jugador active el efecto del águila y el sistema le retire un salmón, esa loseta debe cambiarse por una de río.
 
-Ejemplo: El jugador que controla las fichas de salmón azules activa el efecto del águila aplicándose, tras hacer su efecto, el sistema cambia la loseta del águila por una loseta vacía.
+Ejemplo: el jugador que controla las fichas de salmón azules activa el efecto del águila aplicándose, tras hacer su efecto, el sistema cambia la loseta del águila por una loseta vacía.
 
 <b>RN 13: Límite de movimientos</b>
+
 El sistema debe llevar un conteo de cuántos movimientos le quedan al jugador en su turno, prohibiendole jugadas que excedan los movimientos que le quedan.
 
-Ejemplo: Un jugador ha gastado 4 de sus 5 puntos de movimiento en un turno. El jugador trata de realizar un salto que consume 2 puntos de movimiento. El sistema prohibirá ese movimiento al superar el límite de 5 puntos. 
+Ejemplo: un jugador ha gastado 4 de sus 5 puntos de movimiento en un turno. El jugador trata de realizar un salto que consume 2 puntos de movimiento. El sistema prohibirá ese movimiento al superar el límite de 5 puntos. 
 
 <b>RN 14: Movimientos ilegales</b>
-El sistema debe prohibir el movimiento a casillas no adyacentes o anteriores a la inicial (por tanto jugadas ilegales)
 
-Ejemplo: Un jugador intenta mover una casilla de salmón hacia atrás para evitar una amenaza posterior. El sistema designará ese movimiento como ilegal y no dejará al usuario ejecutarlo.
+El sistema debe prohibir el movimiento a casillas no adyacentes o anteriores a la inicial (por tanto jugadas ilegales).
+
+Ejemplo: un jugador intenta mover una casilla de salmón hacia atrás para evitar una amenaza posterior. El sistema designará ese movimiento como ilegal y no dejará al usuario ejecutarlo.
 
 <b>RN 15: Control de la prioridad</b>
+
 El sistema debe saber qué jugador es el que tiene la prioridad (el que empieza jugando y coloca las losetas) así como pasar la prioridad al siguiente jugador al final de cada turno.
 
-Ejemplo: El jugador “player1” tiene la prioridad para el primer turno. Al acabar la ronda se pasará a “player2”, luego a “player3” y así sucesivamente.
+Ejemplo: el jugador “player1” tiene la prioridad para el primer turno. Al acabar la ronda se pasará a “player2”, luego a “player3” y así sucesivamente.
 
 <b>RN 16: Eliminación por inactividad</b>
+
 Si un jugador tarda más de 2 minutos en realizar sus jugadas y pasar el turno, se considerará usuario inactivo y el sistema le expulsará de la partida.
 
-Ejemplo: Al jugador ”La33DelNano” le toca mover sus fichas de salmón al ser su turno. Sin embargo no mueve ninguna de sus fichas en los 2 siguientes minutos de juego. El sistema lo considera inactivo expulsándolo de la partida y cediendo el turno al siguiente jugador.
+Ejemplo: al jugador ”La33DelNano” le toca mover sus fichas de salmón al ser su turno. Sin embargo no mueve ninguna de sus fichas en los 2 siguientes minutos de juego. El sistema lo considera inactivo expulsándolo de la partida y cediendo el turno al siguiente jugador.
 
 <b>RN 17: Eliminación de fichas por abandono</b>
+
 En caso de que un jugador abandone la partida, todas sus casillas de salmón serán retiradas.
 
-Ejemplo: El jugador de fichas rojas abandona la partida. El sistema se encargará de eliminar las fichas de salmón que tuviera presente en el tablero.
+Ejemplo: el jugador de fichas rojas abandona la partida. El sistema se encargará de eliminar las fichas de salmón que tuviera presente en el tablero.
 
 <b>RN 18: Turnos de tablero</b>
+
 Un jugador no podrá colocar losetas en un turno ajeno al suyo.
 
-Ejemplo: El jugador de fichas negras intenta mover una de sus fichas de salmón pese a ser turno del jugador de fichas rojas. El sistema le deniega la acción al jugador negro al no ser su turno.
+Ejemplo: el jugador de fichas negras intenta mover una de sus fichas de salmón pese a ser turno del jugador de fichas rojas. El sistema le deniega la acción al jugador negro al no ser su turno.
 
 <b>RN 19: Sorteo de prioridad</b>
+
 El jugador que empiece con la prioridad será sorteado de manera justa y equitativa al principio de cada partida.
 
-Ejemplo: Al inicio de la partida el sistema sortea entre todos los jugadores el orden de prioridades a lo largo de la partida. La probabilidad de que cada jugador sea el que empiece es de 100/N% siendo N el número de jugadores.
+Ejemplo: al inicio de la partida el sistema sortea entre todos los jugadores el orden de prioridades a lo largo de la partida. La probabilidad de que cada jugador sea el que empiece es de 100/N% siendo N el número de jugadores.
 
 <b>RN 20: Capacidad por loseta</b>
-El sistema debe evitar que las losetas excedan su capacidad máxima, considerándose jugada ilegal. Las losetas tienen una capacidad de N, siendo N el número de jugadores.
 
-Ejemplo: En una partida de 5 jugadores hay una loseta en la que ya hay 5 salmones (que no fichas de salmón). El jugador de fichas verdes tiene a esa loseta de 5 salmones como adyacente y los puntos de movimiento necesarios para desplazar una de sus fichas a esa loseta. Sin embargo el sistema deniega la jugada al sobrepasar la capacidad máxima.
+el sistema debe evitar que las losetas excedan su capacidad máxima, considerándose jugada ilegal. Las losetas tienen una capacidad de N, siendo N el número de jugadores.
+
+Ejemplo: en una partida de 5 jugadores hay una loseta en la que ya hay 5 salmones (que no fichas de salmón). El jugador de fichas verdes tiene a esa loseta de 5 salmones como adyacente y los puntos de movimiento necesarios para desplazar una de sus fichas a esa loseta. Sin embargo el sistema deniega la jugada al sobrepasar la capacidad máxima.
 
 <b>RN 21: Movimiento en casillas de desove</b>
+
 El sistema debe avanzar cada ficha de salmón que llegue al desove en 1 posición al final de cada turno. Estos movimientos no gastan puntos de movimientos en los turnos de cada jugador.
-Ejemplo: Al finalizar una ronda, el sistema avanza automáticamente las fichas de salmón en una unidad, siendo ajeno al turno de cualquier jugador, formando parte de acciones entre rondas.
+
+Ejemplo: al finalizar una ronda, el sistema avanza automáticamente las fichas de salmón en una unidad, siendo ajeno al turno de cualquier jugador, formando parte de acciones entre rondas.
 
  <b>RN 22: Fin de la partida</b>
+
 El sistema debe finalizar la partida cuando haya alguna ficha de salmón en la última casilla de desove.
-Ejemplo: El jugador de fichas azules consigue llegar al final de una ronda a la última loseta de desove. El sistema lo detecta parando la partida sin llegar a jugar el siguiente turno, pasando al cálculo de puntuaciones
+
+Ejemplo: el jugador de fichas azules consigue llegar al final de una ronda a la última loseta de desove. El sistema lo detecta parando la partida sin llegar a jugar el siguiente turno, pasando al cálculo de puntuaciones
 
  <b>RN 23: Paso de ronda</b>
+
 El sistema debe pasar de ronda cuando todos los jugadores hayan jugado su turno.
+
 Ejemplo: cuando hayan pasado N turnos, siendo N el número de jugadores, el sistema sumará 1 a la ronda tras realizar todos los cambios a la partida independiente a los turnos de los jugadores.
 
 <b>RN 24: Robo del mazo de losetas</b>
-El sistema debe poder robar losetas del montón de losetas al final de cada ronda y mostrarlas al usuario para que posteriormente él pueda colocarlas
-Ejemplo: Al finalizar el turno de cada jugador, el sistema elige 3 losetas de manera aleatoria del montón, y se las muestra al usuario que tenga la prioridad al turno siguiente.
+
+El sistema debe poder robar losetas del montón de losetas al final de cada ronda y mostrarlas al usuario para que posteriormente él pueda colocarlas.
+
+Ejemplo: al finalizar el turno de cada jugador, el sistema elige 3 losetas de manera aleatoria del montón, y se las muestra al usuario que tenga la prioridad al turno siguiente.
+
+<b>RN 25: Sorteo de colores al inicio de la partida</b>
+
+El sistema debe asignar aleatoriamente a cada jugador de una partida uno de los siguientes colores "rojo, azul, verde, amarillo y negro" sin poder repetir el mismo entre varios usuarios.
+
+Ejemplo: una partida tiene a los jugadores "Pikachu", "Bulbasaur", "Squirtle", "Charmander" y "Raticate", de manera que, aleatoriamente, dse otorga a cada integrante un color, en este caso, "Pikachu" será el jugador amarillo, "Bulbasaur" el verde, "Squirtle" el azul, "Charmander" el rojo y "Raticate" el negro.
 
