@@ -7,10 +7,8 @@ export default function Home(){
     return(
         <div className="home-page-container">
             <div className="hero-div">
-                <h1>Your game</h1>
-                <h3>---</h3>
-                <img src={logo}/>
-                <h3>Do you want to play?</h3>                
+                <h1>Upstream</h1>
+                <button className="get-started-button">Play</button>                            
             </div>
         </div>
     );
