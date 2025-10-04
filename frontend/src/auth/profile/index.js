@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import "../../static/css/profile/profile.css";
 import jwt_decode from "jwt-decode";
+import { useNavigate } from 'react-router-dom';
+import tokenService from "../../services/token.service";
 
 const Profile = () => {
     const [username, setUsername] = useState("");
+    const navigate = useNavigate();
 
     useEffect(() => {
-        const jwt = localStorage.getItem('jwt');
+        const jwt = tokenService.getLocalAccessToken();
         if (jwt) {
             const decoded = jwt_decode(jwt);
             setUsername(decoded.sub || decoded.username || "Usuario");
@@ -15,19 +18,42 @@ const Profile = () => {
         }
     }, []);
 
-    const handleLogout = () => {
-        alert('Sesión cerrada');
-    };
+const handleLogout = () => {
+    navigate('/logout');
+};
 
-    const handleEditProfile = () => {
-        alert('Editar perfil');
-    };
+const handleEditProfile = () => {
+    alert('Edit profile');
+};
 
-    const handleDeleteAccount = () => {
-        if (window.confirm('¿Estás seguro de que deseas eliminar tu cuenta?')) {
-            alert('Cuenta eliminada');
+const [deleteMessage, setDeleteMessage] = useState("");
+const [deleting, setDeleting] = useState(false);
+
+const handleDeleteAccount = () => {
+    if (!window.confirm('Are you sure you want to delete your account? This action cannot be undone.')) return;
+    setDeleteMessage("");
+    const jwt = tokenService.getLocalAccessToken();
+    const targetUsername = username || "";
+    fetch(`/api/v1/auth/delete/${encodeURIComponent(targetUsername)}`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${jwt}`
         }
-    };
+    })
+    .then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (response.ok) {
+            tokenService.removeUser();
+            window.alert(data.message || 'Account deleted');
+            navigate('/');
+        } else {
+            setDeleteMessage(data.message || 'Failed to delete account');
+        }
+    })
+    .catch(err => setDeleteMessage(err.message || 'Failed to delete account'))
+    .finally(() => setDeleting(false));
+};
 
     return (
         <div className='profile-background'>
@@ -55,7 +81,8 @@ const Profile = () => {
                 </div>
             </div>
         </div>
-    );
+  );
+
 };
 
 export default Profile;

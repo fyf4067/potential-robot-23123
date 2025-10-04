@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Navbar, NavbarBrand, NavLink, NavItem, Nav, NavbarText, NavbarToggler, Collapse } from 'reactstrap';
+import { Navbar, NavbarBrand, NavLink, NavItem, Nav, NavbarToggler, Collapse } from 'reactstrap';
 import { Link } from 'react-router-dom';
 import tokenService from './services/token.service';
 import jwt_decode from "jwt-decode";
@@ -17,6 +17,18 @@ function AppNavbar() {
             setRoles(jwt_decode(jwt).authorities);
             setUsername(jwt_decode(jwt).sub);
         }
+        const handler = () => {
+            const newJwt = tokenService.getLocalAccessToken();
+            if (newJwt) {
+                setRoles(jwt_decode(newJwt).authorities);
+                setUsername(jwt_decode(newJwt).sub);
+            } else {
+                setRoles([]);
+                setUsername("");
+            }
+        };
+        window.addEventListener('authChanged', handler);
+        return () => window.removeEventListener('authChanged', handler);
     }, [jwt])
 
     let adminLinks = <></>;
@@ -69,9 +81,6 @@ function AppNavbar() {
                 </NavItem>
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
-                </NavItem>
-                <NavItem className="d-flex">
-                    <NavLink style={{ color: "white" }} id="logout" tag={Link} to="/logout">Logout</NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
                     <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">{username}</NavLink>

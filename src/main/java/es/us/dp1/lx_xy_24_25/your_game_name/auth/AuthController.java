@@ -19,6 +19,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -27,6 +29,8 @@ import org.springframework.web.bind.annotation.RestController;
 import es.us.dp1.lx_xy_24_25.your_game_name.auth.payload.request.LoginRequest;
 import es.us.dp1.lx_xy_24_25.your_game_name.auth.payload.request.SignupRequest;
 import es.us.dp1.lx_xy_24_25.your_game_name.auth.payload.response.MessageResponse;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
+import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.AccessDeniedException;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import org.springframework.security.authentication.BadCredentialsException;
@@ -52,7 +56,7 @@ public class AuthController {
 	}
 
 	@PostMapping("/signin")
-	public ResponseEntity authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
+	public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
 		try{
 			Authentication authentication = authenticationManager.authenticate(
 				new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword()));
@@ -84,6 +88,18 @@ public class AuthController {
 		}
 		authService.createUser(signUpRequest);
 		return ResponseEntity.ok(new MessageResponse("User registered successfully!"));
+	}
+	
+	@DeleteMapping("/delete/{username}")
+	public ResponseEntity<MessageResponse> deleteUserByUsername(@PathVariable("username") String username) {
+		User current = userService.findCurrentUser();
+		boolean isAdmin = current.getAuthority() != null && "ADMIN".equals(current.getAuthority().getAuthority());
+		if (!isAdmin && !current.getUsername().equals(username)) {
+			throw new AccessDeniedException("You are not allowed to delete this user");
+		}
+		User toDelete = userService.findUser(username);
+		userService.deleteUser(toDelete.getId());
+		return ResponseEntity.ok(new MessageResponse("User account deleted successfully!"));
 	}
 
 }
