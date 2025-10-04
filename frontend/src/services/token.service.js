@@ -16,6 +16,9 @@ class TokenService {
 
     updateLocalAccessToken(token) {
         window.localStorage.setItem("jwt", JSON.stringify(token));
+        try{
+            window.dispatchEvent(new Event('authChanged'));
+        }catch(e){}
     }
 
     // updateLocalAccessToken(token) {
@@ -30,11 +33,17 @@ class TokenService {
 
     setUser(user) {
         window.localStorage.setItem("user", JSON.stringify(user));
+        try{
+            window.dispatchEvent(new Event('authChanged'));
+        }catch(e){}
     }
 
     removeUser() {
         window.localStorage.removeItem("user");
         window.localStorage.removeItem("jwt");
+        try{
+            window.dispatchEvent(new Event('authChanged'));
+        }catch(e){}
     }
 
 }
