@@ -55,36 +55,34 @@ const handleDeleteAccount = () => {
     .finally(() => setDeleting(false));
 };
 
-return (
-    <div className='profile-container'>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 24 }}>
-            <img
-                src={`https://ui-avatars.com/api/?name=${username || "Usuario"}&background=6d28d9&color=fff&size=96`}
-                alt="Avatar"
-                style={{
-                    borderRadius: '50%',
-                    boxShadow: '0 2px 8px rgba(109,40,217,0.15)',
-                    marginBottom: 12
-                }}
-            />
-            <h2 style={{ margin: 0, color: '#6d28d9', fontWeight: 700 }}>{username}</h2>
-        </div>
-        <button className='profile-button' onClick={handleEditProfile}>
-            ✏️ Edit Profile
-        </button>
-        <button className='profile-button-yellow' onClick={handleLogout}>
-            🔒 Logout
-        </button>
-        {deleteMessage && (
-            <div style={{ color: '#721c24', backgroundColor: '#f8d7da', padding: '0.5em', borderRadius: 4, marginBottom: 12 }}>
-                {deleteMessage}
+    return (
+        <div className='profile-background'>
+            <div className='profile-container'>
+                <div className='profile-info'>
+                    <div className='profile-header'>
+                        <img className='avatar'
+                            src={`https://ui-avatars.com/api/?name=${username || "Usuario"}&background=ffd87a&color=fff&size=96`}
+                            alt="Avatar"
+                        />
+                        <h2>{username}</h2>
+                    </div>
+                    <button className='profile-button' onClick={handleEditProfile}>
+                        Editar Perfil
+                    </button>
+                    <button className='profile-button' onClick={handleLogout}>
+                        Cerrar Sesión
+                    </button>
+                    <button className='profile-button-red' onClick={handleDeleteAccount}>
+                        Eliminar Cuenta
+                    </button>
+                </div>
+                <div className='profile-stats'>
+                    <h1>Estadísticas</h1>
+                </div>
             </div>
-        )}
-        <button className='profile-button-red' onClick={handleDeleteAccount} disabled={deleting}>
-            {deleting ? 'Deleting...' : '🗑️ Delete Account'}
-        </button>
-    </div>
-);
+        </div>
+  );
+
 };
 
 export default Profile;
