@@ -41,7 +41,7 @@ Checklist de cumplimiento de uso ético de la IA del sprint X:
 
 - [ ] Toda interacción significativa está en el Registro Detallado con enlace a conversación.
 
-- [ ] No se usó IA para narrativa (o hay autorización documentada).
+- [X] No se usó IA para narrativa (o hay autorización documentada).
 
 - [ ] Toda pieza aceptada fue comprendida y verificada por humanos (tests/revisión).
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { formValidators } from "../../../validators/formValidators";
 
 export const registerFormClinicOwnerInputs = [
@@ -15,7 +16,7 @@ export const registerFormClinicOwnerInputs = [
     type: "password",
     defaultValue: "",
     isRequired: true,
-    validators: [formValidators.notEmptyValidator],
+    validators: [formValidators.notEmptyValidator && formValidators.validPassword],
   },
   {
     tag: "First Name",

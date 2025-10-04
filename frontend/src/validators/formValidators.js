@@ -22,5 +22,11 @@ export const formValidators = {
             return value.trim().length === 9 && /^\d+$/.test(value);
         },
         message: "The phone number must be 9 digits long and contain only numbers"
+    },
+    validPassword: {
+        validate: (value) => {
+            return value.trim().length >= 4 && value.trim().length <= 20 && /^(?=.*[0-9])(?=.*[a-zA-Z]).+$/.test(value);
+        },
+        message: "The password must contain 4-20 characters and a number"
     }
 }
