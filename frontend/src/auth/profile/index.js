@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import "../../static/css/profile/profile.css";
 import jwt_decode from "jwt-decode";
+import  Logout from '../../auth/logout/index';
+import { useNavigate } from 'react-router-dom';
 
 const Profile = () => {
     const [username, setUsername] = useState("");
+    const navigate = useNavigate();
 
     useEffect(() => {
         const jwt = localStorage.getItem('jwt');
@@ -16,7 +19,7 @@ const Profile = () => {
     }, []);
 
 const handleLogout = () => {
-    alert('Sesión cerrada');
+    navigate('/logout');
 };
 
 const handleEditProfile = () => {
