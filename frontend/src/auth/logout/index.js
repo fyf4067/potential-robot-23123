@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import "../../static/css/auth/authButton.css";
 import "../../static/css/auth/authPage.css";
 import tokenService from "../../services/token.service";
+import "../../static/css/options/options-button.css";
 
 const Logout = () => {
   function sendLogoutRequest() {
@@ -16,18 +17,20 @@ const Logout = () => {
   }
 
   return (
-    <div className="auth-page-container">
-      <div className="auth-form-container">
-        <h2 className="text-center text-md">
-          Are you sure you want to log out?
-        </h2>
-        <div className="options-row">
-          <Link className="auth-button" to="/" style={{textDecoration: "none"}}>
-            No
-          </Link>
-          <button className="auth-button" onClick={() => sendLogoutRequest()}>
-            Yes
-          </button>
+    <div className='profile-background'>
+      <div className="profile-container">
+        <div className="auth-form-container">
+          <h2 className="logout-text">
+            Are you sure you want to log out?
+          </h2>
+          <div className="options-row">
+            <button className="logout-btn blue" onClick={() => window.location.href = "/profile"}>
+              No
+            </button>
+            <button className="logout-btn red" onClick={() => sendLogoutRequest()}>
+              Yes
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -1,0 +1,73 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from "react-router-dom";
+import "../../static/css/auth/authButton.css";
+//import "../../static/css/options/options-button.css";
+import "../../static/css/auth/authPage.css";
+import tokenService from "../../services/token.service";
+import { useNavigate } from 'react-router-dom';
+import jwt_decode from "jwt-decode";
+
+
+const Delete = () => {
+    const [username, setUsername] = useState("");
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const jwt = tokenService.getLocalAccessToken();
+        if (jwt) {
+            const decoded = jwt_decode(jwt);
+            setUsername(decoded.sub || decoded.username || "Usuario");
+        } else {
+            setUsername("Usuario");
+        }
+    }, []);
+    const [deleteMessage, setDeleteMessage] = useState("");
+    const [deleting, setDeleting] = useState(false);
+    function sendDeleteRequest() {
+        if (!window.confirm('Are you really sure you want to delete your account? This action cannot be undone.')) return;
+        setDeleteMessage("");
+        const jwt = tokenService.getLocalAccessToken();
+        const targetUsername = username || "";
+        fetch(`/api/v1/auth/delete/${encodeURIComponent(targetUsername)}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${jwt}`
+            }
+        })
+            .then(async response => {
+                const data = await response.json().catch(() => ({}));
+                if (response.ok) {
+                    tokenService.removeUser();
+                    window.alert(data.message || 'Account deleted');
+                    navigate('/');
+                } else {
+                    setDeleteMessage(data.message || 'Failed to delete account');
+                }
+            })
+            .catch(err => setDeleteMessage(err.message || 'Failed to delete account'))
+            .finally(() => setDeleting(false));
+    }
+
+    return (
+        <div className='profile-background'>
+                <div className="profile-container">
+                    <div className="auth-form-container">
+                        <h2 className="logout-text">
+                            Are you sure you want to delete your account?
+                        </h2>
+                        <div className="options-row">
+                            <button className="logout-btn blue" onClick={() => window.location.href = "/profile"}>
+                                No
+                            </button>
+                            <button className="logout-btn red" onClick={() => sendDeleteRequest()}>
+                                Yes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    );
+};
+
+export default Delete;

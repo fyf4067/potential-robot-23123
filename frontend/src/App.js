@@ -14,6 +14,7 @@ import tokenService from "./services/token.service";
 import UserListAdmin from "./admin/users/UserListAdmin";
 import UserEditAdmin from "./admin/users/UserEditAdmin";
 import SwaggerDocs from "./public/swagger";
+import Delete from "./auth/delete";
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -71,6 +72,7 @@ function App() {
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/delete" element={<Delete />} />
       </>
     )
   }
