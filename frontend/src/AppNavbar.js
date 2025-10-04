@@ -74,10 +74,10 @@ function AppNavbar() {
                     <NavLink style={{ color: "white" }} id="logout" tag={Link} to="/logout">Logout</NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
-                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="">{username}</NavLink>
+                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">{username}</NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
-                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="">
+                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">
                         <img alt="usuario" src="/iconoUsuario.png" style={{ height: 30, width: 30 }} />
                         </NavLink>
                 </NavItem>
