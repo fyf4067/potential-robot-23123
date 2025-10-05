@@ -47,15 +47,15 @@ Por tanto, nuestra aplicación debe ser capaz de dar a los jugadores las funcion
 
 ![Mockup registro](../img/Registro.png)
 
-<br><b>H1-Escenario 1:</b> Creación de cuenta correctamente:
+<br><b>H1-Escenario 1:</b> creación de cuenta correctamente:
 
 Dado un sistema en el que no existe un usuario registrado con el nombre “Gaster”. Un jugador que se disponga a crear una cuenta podrá acceder a la sección de registro de la página web, introducir en el campo “Nombre” la palabra “Gaster” y en el campo “Contraseña” deberá escribir un conjunto de caracteres con tamaño comprendido entre 4 y 20, que incluya al menos, una letra en minúscula y un número, por ejemplo “WinDing66”. Como resultado, se añadirá el jugador registrado a la base de datos y se iniciará sesión automáticamente y el usuario adquirirá los privilegios de su nuevo rol.
 
-<br><b>H1-Escenario 2:</b>Error en la creación de cuenta por usuario existente:
+<br><b>H1-Escenario 2:</b> error en la creación de cuenta por usuario existente:
 
 Dado un sistema en el que ya existe un usuario registrado llamado “Omori”, cuando se intente crear una cuenta con dicho nombre se lanzará un mensaje de error por pantalla indicando que este ya está en uso. En caso de que posteriormente se escriba otro nombre que no esté en la base de datos (por ejemplo: “Sunny”, para este caso) ocurrirá lo previsto en el H1-E1.
 
-<br><b>H1-Escenario 3:</b>Error en la creación de cuenta por contraseña inválida:
+<br><b>H1-Escenario 3:</b> error en la creación de cuenta por contraseña inválida:
 
 Dada una situación en la que un usuario intente registrarse con un nombre válido pero su contraseña no tenga un tamaño comprendido entre 4 y 20 o no tenga al menos una letra minúscula y un número, se lanzará un mensaje de error. En caso de que posteriormente se escriba otra contraseña que sí sea aceptable ocurrirá lo previsto en el H1-E1.
 
@@ -70,11 +70,11 @@ Dada una situación en la que un usuario intente registrarse con un nombre váli
 
 ![Mockup](../img/eliminarcuenta.png)
 
-<br><b>H2-Escenario 1:</b> Eliminación correcta de la cuenta:
+<br><b>H2-Escenario 1:</b> eliminación correcta de la cuenta:
 
 Dado un sistema con un usuario registrado cuyo nombre es ”Moscabestia salvaje”, en caso de que este jugador clique el botón de eliminar cuenta y confirme un pop-up afirmando que la acción es irreversible, las credenciales se borran correctamente del sistema, mostrando un mensaje que lo corrobora por pantalla.
 
-<br><b>H2-Escenario 2:</b> Eliminación fallida por no estar logueado:
+<br><b>H2-Escenario 2:</b> eliminación fallida por no estar logueado:
 
 Dado un sistema con un usuario registrado cuyo nombre es ”Sherma”, en caso de que un jugador que no haya iniciado sesión previamente trate de eliminar la cuenta, el sistema fallará en el borrado de las credenciales, imprimiendo un mensaje de error por pantalla.
 
@@ -90,16 +90,16 @@ Dado un sistema con un usuario registrado cuyo nombre es ”Sherma”, en caso d
 
 ![Mockup](../img/edicionusuario.png)
 
-<br><b>H3-Escenario 1:</b> Edición correcta de cuenta del usuario:	
+<br><b>H3-Escenario 1:</b> edición correcta de cuenta del usuario:	
 Dado un sistema con un usuario registrado cuyo nombre es “Moscabestia Salvaje”, si el mentado jugador inicia sesión y le da al botón de cuenta, se abre un panel con sus credenciales (nombre de usuario, contraseña, etc.) y un botón de edición al lado de cada una, proporcionando la posibilidad de modificar y guardar sus datos en cualquier momento.
 
-<br><b>H3-Escenario 2:</b> Edición fallida de cuenta del usuario por no estar logueado:
+<br><b>H3-Escenario 2:</b> edición fallida de cuenta del usuario por no estar logueado:
 Si un usuario intenta acceder al panel de edición de datos de cuenta sin estar logueado en ningún perfil, el sistema abortará continuar la operación y se mostrará un mensaje de error por pantalla.
 
-<br><b>H3-Escenario 3:</b> Edición fallida de cuenta del usuario por usuario existente:
+<br><b>H3-Escenario 3:</b> edición fallida de cuenta del usuario por usuario existente:
 Dado un sistema en el que el usuario de nombre “Sherma” está logueado e intenta cambiar su nombre de usuario a un nombre de usuario ya existente, “Moscabestia Salvaje”, la acción será impedida y no llevará a cabo la operación.
 
-<br><b>H3-Escenario 4:</b> Edición fallida de cuenta del usuario porque la contraseña no cumple los requisitos:
+<br><b>H3-Escenario 4:</b> edición fallida de cuenta del usuario porque la contraseña no cumple los requisitos:
 Dado un sistema en el que el usuario está logueado e intenta cambiar su contraseña a otra que no cumple los requisitos mínimos (4-20 caracteres y, al menos una letra minúscula y un número), la acción se bloqueará y no se llevará a cabo la operación.
 
 #### Historia 4
@@ -113,13 +113,13 @@ Dado un sistema en el que el usuario está logueado e intenta cambiar su contras
 
 ![Mockup](../img/CreateGame.jpeg)
 
-<br><b>H4-Escenario 1:</b> Creación correcta de partida:
+<br><b>H4-Escenario 1:</b> creación correcta de partida:
 Dado un sistema con un usuario registrado y logueado, si dicho usuario intenta crear una partida, se abre el panel para configurarla correctamente y se selecciona el número de jugadores (2-5), la modalidad, y la privacidad (una partida privada no sale en el listado de partidas públicas, y sólo pueden unirse jugadores que conozcan un identificador y una contraseña específicos). Al pulsar el botón de crear, se crea la partida con un identificador único mediante el cual otros jugadores pueden encontrarla y unirse (útil para jugar con amigos).
 
-<br><b>H4-Escenario 2:</b> Creación fallida de partida por no estar logueado:
+<br><b>H4-Escenario 2:</b> creación fallida de partida por no estar logueado:
 Dado un sistema con un usuario que no está logueado, si el usuario intenta crear una partida, el sistema no llevará a cabo la operación y aparecerá una pantalla de inicio de sesión/registro en forma de pop-up.
 
-<br><b>H4-Escenario 3:</b> Creación fallida de partida por no cumplir requisitos de contraseña de sala:
+<br><b>H4-Escenario 3:</b> creación fallida de partida por no cumplir requisitos de contraseña de sala:
 Dado un sistema con un usuario registrado y logueado, si el usuario intenta crear una partida privada, la contraseña debe tener entre 3 y 16 caracteres. En caso contrario, se impedirá la creación de partida y se mostrará por pantalla un mensaje indicando esto mismo al jugador.
 
 #### Historia 5
@@ -133,13 +133,13 @@ Dado un sistema con un usuario registrado y logueado, si el usuario intenta crea
 
 ![Mockup](../img/JoinLobby.jpeg)
 
-<br><b>H5-Escenario 1:</b> Unión correcta a la partida:
+<br><b>H5-Escenario 1:</b> unión correcta a la partida:
 Dado un sistema con un usuario registrado y logueado, si el usuario intenta unirse a una partida (en la que aún quede espacio disponible), este se incorporará y podrá ver al resto de jugadores esperando para comenzar.
 
-<br><b>H5-Escenario 2:</b> Unión fallida a la partida por no estar logueado:
+<br><b>H5-Escenario 2:</b> unión fallida a la partida por no estar logueado:
 Dado un sistema con un usuario no logueado, si dicho jugador trata de unirse a una partida, el sistema se lo impedirá y se mostrará por pantalla un pop-up para que pueda registrarse o iniciar sesión.
 
-<br><b>H5-Escenario 3:</b> Unión fallida a la partida por límite de jugadores:
+<br><b>H5-Escenario 3:</b> unión fallida a la partida por límite de jugadores:
 Dado un sistema con un usuario registrado y logueado, si este intenta unirse a una partida en la que se haya alcanzado el límite de jugadores, 5, el sistema se lo impedirá y no se unirá. Se mostrará por pantalla un mensaje informando de que la partida ya dispone del número máximo de jugadores.
 
 #### Historia 6
@@ -153,7 +153,7 @@ Dado un sistema con un usuario registrado y logueado, si este intenta unirse a u
 
 ![Mockup](../img/spectateGame.png)
 
-<br><b>H6-Escenario 1:</b> Unión como espectador a una partida:
+<br><b>H6-Escenario 1:</b> unión como espectador a una partida:
 Dado un sistema, si un usuario (con sesión iniciada o sin ella) intenta unirse como espectador a una partida existente, este lo hará y podrá observar el desarrollo de la partida.
 
 
@@ -168,7 +168,7 @@ Dado un sistema, si un usuario (con sesión iniciada o sin ella) intenta unirse 
 
 ![Mockup](../img/TilePlacement.jpeg)
 
-<br><b>H7-Escenario 1:</b> Rotar/Colocar fichas de terreno:
+<br><b>H7-Escenario 1:</b> rotar/Colocar fichas de terreno:
 Dada una partida de la que formen parte varios usuarios, si es el turno de alguno
 de extender el tablero y ya ha robado losetas de terreno, debe ser capaz de rotar las losetas de 60º en 60º a la orientación que quiera y colocarla en la posición que prefiera.
 
@@ -183,14 +183,14 @@ de extender el tablero y ya ha robado losetas de terreno, debe ser capaz de rota
 
 ![Mockup](../img/UpstreamBoard.jpeg)
 
-<br><b>H8-Escenario 1:</b> Movimiento de las fichas:
+<br><b>H8-Escenario 1:</b> movimiento de las fichas:
 Dada una partida de la que formen parte varios usuarios, cuando sea el turno de alguien debe ser capaz de usar los movimientos de los que dispone para desplazar las fichas que le pertenezcan, siendo las mismas afectadas por las losetas sobre las que se muevan. Asimismo, debe poder moverlas con el tipo de movimiento que desee (como se especifica en las reglas, nadar/saltar).
 
 
-<br><b>H8-Escenario 2:</b> Movimiento fallido de una ficha de otro jugador
+<br><b>H8-Escenario 2:</b> movimiento fallido de una ficha de otro jugador
 Dada una partida de la que formen parte varios usuarios, ningún jugador debe poder mover las fichas que no le pertenezcan.
 
-<br><b>H8-Escenario 3:</b> Movimiento fallido de una ficha sobre un obstáculo del terreno
+<br><b>H8-Escenario 3:</b> movimiento fallido de una ficha sobre un obstáculo del terreno
 Dada una partida de la que formen parte varios jugadores, si un jugador no tiene puntos de movimientos suficientes para hacer que una de sus fichas supere un obstáculo, no se le debe dejar hacer ese movimiento.
 
 
@@ -487,3 +487,48 @@ El sistema debe asignar aleatoriamente a cada jugador de una partida uno de los 
 
 Ejemplo: una partida tiene a los jugadores "Pikachu", "Bulbasaur", "Squirtle", "Charmander" y "Raticate", de manera que, aleatoriamente, dse otorga a cada integrante un color, en este caso, "Pikachu" será el jugador amarillo, "Bulbasaur" el verde, "Squirtle" el azul, "Charmander" el rojo y "Raticate" el negro.
 
+## Planificación Sprints Posteriores
+
+| Tipo | Elemento | Asignación | Sprint |
+|------|-----------|------------|--------|
+| HU | 1  | - | 1 |
+| HU | 2 | - | 1 |
+| HU | 3  | Mario, George | 2 |
+| HU | 4 | Mario, Carlos R. | 2 |
+| HU | 5 | Carlos V., Daniel | 2 |
+| HU | 6 | Emilio, George | 2 |
+| HU | 7  | Mario, Daniel | 2 |
+| HU | 8  | Carlos R., George | 2 |
+| HU | 9  | Carlos V., Emilio | 2 |
+| HU | 10 | Mario, George | 3 |
+| HU | 11 | Carlos V., Carlos R. | 3 |
+| HU | 12 | Daniel, Emilio | 3 |
+| HU | 13 | Mario, Emilio | 3 |
+| HU | 14 | Carlos R., Daniel | 3 |
+| HU | 15 | Carlos V., George | 3 |
+| HU | 16 | Mario, Daniel | 4 |
+| RN | 1 | Carlos R., George | 4 |
+| RN | 2 | Carlos V., Emilio | 4 |
+| RN | 3 | Mario, Carlos R. | 4 |
+| RN | 4 | Daniel, George | 4 |
+| RN | 5 | Carlos V., Daniel | 4 |
+| RN | 6 | Emilio, George | 4 |
+| RN | 7 | Mario, Emilio | 2 |
+| RN | 8 | Carlos R., Daniel | 2 |
+| RN | 9 | Carlos V., George | 2 |
+| RN | 10 | Mario, Carlos V. | 2 |
+| RN | 11 | Carlos R., Emilio | 2 |
+| RN | 12 | Daniel, George | 2 |
+| RN | 13 | Mario, Carlos R. | 3 |
+| RN | 14 | Carlos V., Daniel | 3 |
+| RN | 15 | Emilio, George | 3 |
+| RN | 16 | Mario, George | 3 |
+| RN | 17 | Carlos V., Carlos R. | 3 |
+| RN | 18 | Daniel, Emilio | 3 |
+| RN | 19 | Mario, Emilio | 4 |
+| RN | 20 | Carlos R., Daniel | 4 |
+| RN | 21 | Carlos V., George | 4 |
+| RN | 22 | Mario, Carlos V. | 4 |
+| RN | 23 | Carlos R., Emilio | 4 |
+| RN | 24 | Daniel, George | 4 |
+| RN | 25 | Mario, Carlos R. | 4 |
