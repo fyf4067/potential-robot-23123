@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
 import "../../static/css/auth/authButton.css";
-//import "../../static/css/options/options-button.css";
+import "../../static/css/options/options-button.css";
 import "../../static/css/auth/authPage.css";
 import tokenService from "../../services/token.service";
 import { useNavigate } from 'react-router-dom';
@@ -26,26 +26,46 @@ const Delete = () => {
     function sendDeleteRequest() {
         if (!window.confirm('Are you really sure you want to delete your account? This action cannot be undone.')) return;
         setDeleteMessage("");
+        setDeleting(true);
         const jwt = tokenService.getLocalAccessToken();
+        const tokenValue = typeof jwt === 'string' ? jwt : (jwt && (jwt.token || jwt.accessToken || jwt.value)) || null;
         const targetUsername = username || "";
+
+        console.log('Deleting account', { targetUsername, tokenValue });
+
         fetch(`/api/v1/auth/delete/${encodeURIComponent(targetUsername)}`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${jwt}`
+                ...(tokenValue ? { 'Authorization': `Bearer ${tokenValue}` } : {}),
             }
         })
             .then(async response => {
-                const data = await response.json().catch(() => ({}));
+                let data = {};
+                try {
+                    data = await response.json();
+                } catch (e) {
+                    try {
+                        data = { message: await response.text() };
+                    } catch (e2) {
+                        data = {};
+                    }
+                }
+
                 if (response.ok) {
                     tokenService.removeUser();
                     window.alert(data.message || 'Account deleted');
                     navigate('/');
                 } else {
-                    setDeleteMessage(data.message || 'Failed to delete account');
+                    const message = data.message || data.error || `Request failed (${response.status} ${response.statusText})`;
+                    setDeleteMessage(message);
+                    console.error('Delete failed', { status: response.status, statusText: response.statusText, data });
                 }
             })
-            .catch(err => setDeleteMessage(err.message || 'Failed to delete account'))
+            .catch(err => {
+                setDeleteMessage(err?.message || 'Failed to delete account');
+                console.error('Delete request error', err);
+            })
             .finally(() => setDeleting(false));
     }
 
