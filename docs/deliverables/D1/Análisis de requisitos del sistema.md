@@ -166,7 +166,7 @@ Dado un sistema, si un usuario (con sesión iniciada o sin ella) intenta unirse 
 | Para:      | Extender el tablero y poder continuar la partida.|
 | Prioridad: | Alta                                 |
 
-![Mockup](../img/TilePlacement.jpeg)
+![Mockup](../img/RotarCasillas.jpeg)
 
 <br><b>H7-Escenario 1:</b> rotar/Colocar fichas de terreno:
 Dada una partida de la que formen parte varios usuarios, si es el turno de alguno
@@ -181,7 +181,7 @@ de extender el tablero y ya ha robado losetas de terreno, debe ser capaz de rota
 | Para:      | Jugar la partida.|
 | Prioridad: | Alta                                 |
 
-![Mockup](../img/UpstreamBoard.jpeg)
+![Mockup](../img/HexBoard.jpeg)
 
 <br><b>H8-Escenario 1:</b> movimiento de las fichas:
 Dada una partida de la que formen parte varios usuarios, cuando sea el turno de alguien debe ser capaz de usar los movimientos de los que dispone para desplazar las fichas que le pertenezcan, siendo las mismas afectadas por las losetas sobre las que se muevan. Asimismo, debe poder moverlas con el tipo de movimiento que desee (como se especifica en las reglas, nadar/saltar).
