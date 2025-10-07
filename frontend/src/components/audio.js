@@ -25,10 +25,20 @@ const AudioPlayer = ({ src, volume }) => {
     return () => window.removeEventListener("click", playAudio);
   }, []);
 
-  return (
-    <audio ref={audioRef} src={src} loop />
-  );
+  return <audio ref={audioRef} src={src} loop />;
 };
 
-export default AudioPlayer;
 
+export const playClickSound = () => {
+  const audio = new Audio("http://localhost:8080/audio/click.mp3");
+  audio.volume = 0.2;
+  audio.muted = false;
+  audio.currentTime = 0;
+  audio.play().catch((err) => {
+    console.warn("No se pudo reproducir el sonido:", err);
+  });
+};
+
+
+
+export { AudioPlayer };

@@ -103,3 +103,10 @@
         font-size: 1.2rem;
     }
 }
+
+.no-select {
+  user-select: none;        /* estándar */
+  -webkit-user-select: none; /* para Chrome/Safari */
+  -moz-user-select: none;    /* para Firefox */
+  -ms-user-select: none;     /* para IE/Edge */
+}

@@ -8,16 +8,17 @@ import PrivateRoute from "./privateRoute";
 import Register from "./auth/register";
 import Login from "./auth/login";
 import Logout from "./auth/logout";
-import Profile from "./auth/profile";
+import Profile from "./auth/profile/profile.js";
 import PlanList from "./public/plan";
 import tokenService from "./services/token.service";
 import UserListAdmin from "./admin/users/UserListAdmin";
 import UserEditAdmin from "./admin/users/UserEditAdmin";
 import SwaggerDocs from "./public/swagger";
 import Delete from "./auth/delete";
-import MainMenu from "./mainMenu";
+import MainMenu from "./mainMenu/mainMenu.js";
 import Ajustes from "./components/ajustes";
-import AudioPlayer from "./components/audio";
+import { AudioPlayer} from "./components/audio";
+
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (

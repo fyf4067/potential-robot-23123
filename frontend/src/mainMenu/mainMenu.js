@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../static/css/mainMenu/mainMenu.css";
 import "../static/css/home/home.css";
-
+import { playClickSound } from "../components/audio";
 const MainMenu = () => {
   const navigate = useNavigate();
 
@@ -13,25 +13,25 @@ const MainMenu = () => {
         <div className="main-menu-options">
           <button
             className="main-menu-btn"
-            onClick={() => navigate("/create-game")}
+            onClick={() => {playClickSound(); navigate("/create-game")}}
           >
             Create Game
           </button>
           <button
             className="main-menu-btn"
-            onClick={() => navigate("/join-game")}
+            onClick={() => {playClickSound(); navigate("/join-game")}}
           >
             Join Game
           </button>
           <button
             className="main-menu-btn"
-            onClick={() => navigate("/spectate-game")}
+            onClick={() => {playClickSound(); navigate("/spectate-game")}}
           >
             Spectate Game
           </button>
           <button
             className="main-menu-btn"
-            onClick={() => navigate("/achievements")}
+            onClick={() => {playClickSound(); navigate("/achievements")}}
           >
             Achievements
           </button>
