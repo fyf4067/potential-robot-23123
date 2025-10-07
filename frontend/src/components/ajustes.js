@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import "../static/css/admin/adminPage.css";
+import { playClickSound } from "../components/audio";
 
 const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
   useEffect(() => {
@@ -55,7 +56,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
           className="custom-slider"
         />
         <button
-          onClick={handleClose}
+          onClick={() => { playClickSound(); handleClose(); }}
           style={{
             marginTop: "2rem",
             padding: "0.5rem 1.5rem",

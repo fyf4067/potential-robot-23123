@@ -3,6 +3,7 @@ import "../../static/css/profile/profile.css";
 import jwt_decode from "jwt-decode";
 import { useNavigate } from 'react-router-dom';
 import tokenService from "../../services/token.service";
+import { playClickSound } from "../../components/audio";
 
 const Profile = () => {
     const [username, setUsername] = useState("");
@@ -41,14 +42,15 @@ const handleDeleteAccount = () => {
                         />
                         <h2>{username}</h2>
                     </div>
-                    <button className='profile-button' onClick={handleEditProfile}>
-                        Edit Profile
+                    <button className='profile-button' onClick={()=>{playClickSound(); handleEditProfile();}}>
+                        Edit profile
                     </button>
-                    <button className='profile-button' onClick={handleLogout}>
-                        Log Out
+                    <button className='profile-button' onClick={()=>{playClickSound();handleLogout();}}>
+                        Logout
                     </button>
-                    <button className='profile-button-red' onClick={handleDeleteAccount}>
-                        Delete Account
+                    <button className='profile-button-red' onClick={()=>{playClickSound();handleDeleteAccount();}}>
+                        Delete account
+
                     </button>
                 </div>
                 <div className='profile-stats'>

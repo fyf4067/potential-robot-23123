@@ -17,7 +17,8 @@ import SwaggerDocs from "./public/swagger";
 import Delete from "./auth/delete";
 import MainMenu from "./mainMenu";
 import Ajustes from "./components/ajustes";
-import AudioPlayer from "./components/audio";
+import { AudioPlayer} from "./components/audio";
+
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
