@@ -61,7 +61,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
             padding: "0.5rem 1.5rem",
             borderRadius: "5px",
             border: "none",
-            background: "#23c483",
+            background: "#488ecbff",
             color: "#fff",
             cursor: "pointer",
           }}

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import tokenService from './services/token.service';
 import jwt_decode from "jwt-decode";
 
-function AppNavbar({onAjustesClick}) {
+function AppNavbar({ onAjustesClick }) {
     const [roles, setRoles] = useState([]);
     const [username, setUsername] = useState("");
     const jwt = tokenService.getLocalAccessToken();
@@ -52,9 +52,11 @@ function AppNavbar({onAjustesClick}) {
     if (!jwt) {
         publicLinks = (
             <>
+                {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="docs" tag={Link} to="/docs">Docs</NavLink>
                 </NavItem>
+                */}
                 {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
@@ -78,9 +80,11 @@ function AppNavbar({onAjustesClick}) {
          ) */
         userLogout = (
             <>
+                {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="docs" tag={Link} to="/docs">Docs</NavLink>
                 </NavItem>
+                */}
                 {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
@@ -95,7 +99,7 @@ function AppNavbar({onAjustesClick}) {
                     </NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
-                    <NavLink style={{ color: "white"  }} id="ajustes" to="#" onClick={e => {e.preventDefault(); onAjustesClick(); }}>
+                    <NavLink style={{ color: "white" }} id="ajustes" to="#" onClick={e => { e.preventDefault(); onAjustesClick(); }}>
                         <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30, cursor: "pointer" }} />
                     </NavLink>
                 </NavItem>
