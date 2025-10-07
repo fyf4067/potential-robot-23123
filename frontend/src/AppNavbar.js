@@ -55,9 +55,11 @@ function AppNavbar() {
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="docs" tag={Link} to="/docs">Docs</NavLink>
                 </NavItem>
+                {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
                 </NavItem>
+                */}
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="register" tag={Link} to="/register">Register</NavLink>
                 </NavItem>
@@ -67,27 +69,34 @@ function AppNavbar() {
             </>
         )
     } else {
-        userLinks = (
+       /* userLinks = (
             <>
                 <NavItem>
                     <NavLink style={{ color: "white" }} tag={Link} to="/dashboard">Dashboard</NavLink>
                 </NavItem>
             </>
-        )
+        ) */
         userLogout = (
             <>
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="docs" tag={Link} to="/docs">Docs</NavLink>
                 </NavItem>
+                {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
                 </NavItem>
+                */}
                 <NavItem className="d-flex">
                     <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">{username}</NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
                     <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">
                         <img alt="usuario" src="/iconoUsuario.png" style={{ height: 30, width: 30 }} />
+                        </NavLink>
+                </NavItem>
+                <NavItem className="d-flex">
+                    <NavLink style={{ color: "white" }} id="settings" tag={Link} to="/settings">
+                        <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30 }} />
                         </NavLink>
                 </NavItem>
             </>
