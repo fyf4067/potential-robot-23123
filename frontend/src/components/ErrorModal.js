@@ -7,7 +7,7 @@ export default function ErrorModal({ isVisible, message, onClose }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container">
-        <h3>{message}</h3>
+        <h3 style={{ color: "black" }}>{message}</h3>
         <button onClick={onClose} className="close-btn">Cerrar</button>
       </div>
     </div>
