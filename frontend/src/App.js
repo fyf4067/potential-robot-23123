@@ -15,6 +15,8 @@ import UserListAdmin from "./admin/users/UserListAdmin";
 import UserEditAdmin from "./admin/users/UserEditAdmin";
 import SwaggerDocs from "./public/swagger";
 import Delete from "./auth/delete";
+import MainMenu from "./mainMenu";
+import Settings from "./settings";
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -63,6 +65,8 @@ function App() {
       <>        
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/mainMenu" element={<MainMenu />} />
+        <Route path="/settings" element={<Settings />} />
       </>
     )
   } else {
@@ -73,6 +77,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/delete" element={<Delete />} />
+        <Route path="/settings" element={<Settings />} />
       </>
     )
   }
