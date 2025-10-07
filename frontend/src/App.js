@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import jwt_decode from "jwt-decode";
 import { ErrorBoundary } from "react-error-boundary";
@@ -16,7 +16,8 @@ import UserEditAdmin from "./admin/users/UserEditAdmin";
 import SwaggerDocs from "./public/swagger";
 import Delete from "./auth/delete";
 import MainMenu from "./mainMenu";
-import Settings from "./settings";
+import Ajustes from "./components/ajustes";
+import AudioPlayer from "./components/audio";
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -29,6 +30,9 @@ function ErrorFallback({ error, resetErrorBoundary }) {
 }
 
 function App() {
+  const [ajustesVisible, setAjustesVisible] = useState(false);
+  const [volume, setVolume] = useState(50);
+
   const jwt = tokenService.getLocalAccessToken();
   let roles = []
   if (jwt) {
@@ -66,7 +70,6 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/mainMenu" element={<MainMenu />} />
-        <Route path="/settings" element={<Settings />} />
       </>
     )
   } else {
@@ -78,7 +81,6 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/delete" element={<Delete />} />
         <Route path="/mainMenu" element={<MainMenu />} />
-        <Route path="/settings" element={<Settings />} />
       </>
     )
   }
@@ -86,7 +88,9 @@ function App() {
   return (
     <div>
       <ErrorBoundary FallbackComponent={ErrorFallback} >
-        <AppNavbar />
+        <AppNavbar onAjustesClick={() => setAjustesVisible(true)}/>
+        <AudioPlayer src={"http://localhost:8080/audio/MainTheme.mp3"} volume={volume} />
+        <Ajustes volume={volume} setVolume={setVolume}  visible={ajustesVisible} setVisible={setAjustesVisible}/>
         <Routes>
           <Route path="/" exact={true} element={<Home />} />
           <Route path="/plans" element={<PlanList />} />

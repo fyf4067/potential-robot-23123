@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import tokenService from './services/token.service';
 import jwt_decode from "jwt-decode";
 
-function AppNavbar() {
+function AppNavbar({onAjustesClick}) {
     const [roles, setRoles] = useState([]);
     const [username, setUsername] = useState("");
     const jwt = tokenService.getLocalAccessToken();
@@ -40,13 +40,13 @@ function AppNavbar() {
     roles.forEach((role) => {
         if (role === "ADMIN") {
             adminLinks = (
-                <>                    
+                <>
                     <NavItem>
                         <NavLink style={{ color: "white" }} tag={Link} to="/users">Users</NavLink>
                     </NavItem>
                 </>
             )
-        }        
+        }
     })
 
     if (!jwt) {
@@ -69,13 +69,13 @@ function AppNavbar() {
             </>
         )
     } else {
-       /* userLinks = (
-            <>
-                <NavItem>
-                    <NavLink style={{ color: "white" }} tag={Link} to="/dashboard">Dashboard</NavLink>
-                </NavItem>
-            </>
-        ) */
+        /* userLinks = (
+             <>
+                 <NavItem>
+                     <NavLink style={{ color: "white" }} tag={Link} to="/dashboard">Dashboard</NavLink>
+                 </NavItem>
+             </>
+         ) */
         userLogout = (
             <>
                 <NavItem>
@@ -92,12 +92,12 @@ function AppNavbar() {
                 <NavItem className="d-flex">
                     <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">
                         <img alt="usuario" src="/iconoUsuario.png" style={{ height: 30, width: 30 }} />
-                        </NavLink>
+                    </NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
-                    <NavLink style={{ color: "white" }} id="settings" tag={Link} to="/settings">
-                        <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30 }} />
-                        </NavLink>
+                    <NavLink style={{ color: "white"  }} id="ajustes" to="#" onClick={e => {e.preventDefault(); onAjustesClick(); }}>
+                        <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30, cursor: "pointer" }} />
+                    </NavLink>
                 </NavItem>
             </>
         )
