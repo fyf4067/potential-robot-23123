@@ -68,6 +68,11 @@ function AppNavbar({ onAjustesClick }) {
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="login" tag={Link} to="/login">Login</NavLink>
                 </NavItem>
+                <NavItem className="d-flex">
+                    <NavLink style={{ color: "white" }} id="ajustes" to="#" onClick={e => { e.preventDefault(); onAjustesClick(); }}>
+                        <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30, cursor: "pointer" }} />
+                    </NavLink>
+                </NavItem>
             </>
         )
     } else {
