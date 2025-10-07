@@ -21,6 +21,9 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.http.MediaType;
+import es.us.dp1.lx_xy_24_25.your_game_name.auth.payload.request.LoginRequest;
+import es.us.dp1.lx_xy_24_25.your_game_name.configuration.jwt.JwtUtils;
+import es.us.dp1.lx_xy_24_25.your_game_name.configuration.services.UserDetailsImpl;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.annotation.web.WebSecurityConfigurer;
@@ -30,13 +33,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import es.us.dp1.lx_xy_24_25.upstream.auth.AuthController;
-import es.us.dp1.lx_xy_24_25.upstream.auth.AuthService;
-import es.us.dp1.lx_xy_24_25.upstream.auth.payload.request.LoginRequest;
-import es.us.dp1.lx_xy_24_25.upstream.auth.payload.request.SignupRequest;
-import es.us.dp1.lx_xy_24_25.upstream.configuration.jwt.JwtUtils;
-import es.us.dp1.lx_xy_24_25.upstream.configuration.services.UserDetailsImpl;
-import es.us.dp1.lx_xy_24_25.upstream.user.UserService;
+import es.us.dp1.lx_xy_24_25.your_game_name.auth.payload.request.SignupRequest;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.UserService;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Owner;
