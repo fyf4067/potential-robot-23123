@@ -6,7 +6,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key === "Escape") {
-        setVisible(true);
+        setVisible((v) => !v);
       }
     };
     document.addEventListener("keydown", handleEsc);
@@ -42,9 +42,9 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
           alignItems: "center",
         }}
       >
-        <h2>Ajustes</h2>
+        <h2>Settings</h2>
         <label htmlFor="volume-slider" style={{ marginBottom: "1rem" }}>
-          Volumen: {volume}
+          Volume: {volume}
         </label>
         <input
           id="volume-slider"
@@ -53,7 +53,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
           max={100}
           value={volume}
           onChange={(e) => setVolume(Number(e.target.value))}
-          style={{ width: "200px" }}
+          className="custom-slider"
         />
         <button
           onClick={() => { playClickSound(); handleClose(); }}
@@ -67,7 +67,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
             cursor: "pointer",
           }}
         >
-          Cerrar
+          Close
         </button>
       </div>
     </div>

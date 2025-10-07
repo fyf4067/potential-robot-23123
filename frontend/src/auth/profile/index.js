@@ -43,17 +43,18 @@ const handleDeleteAccount = () => {
                         <h2>{username}</h2>
                     </div>
                     <button className='profile-button' onClick={()=>{playClickSound(); handleEditProfile();}}>
-                        Editar Perfil
+                        Edit profile
                     </button>
                     <button className='profile-button' onClick={()=>{playClickSound();handleLogout();}}>
-                        Cerrar Sesión
+                        Logout
                     </button>
                     <button className='profile-button-red' onClick={()=>{playClickSound();handleDeleteAccount();}}>
-                        Eliminar Cuenta
+                        Delete account
+
                     </button>
                 </div>
                 <div className='profile-stats'>
-                    <h1>Estadísticas</h1>
+                    <h1>Stats</h1>
                 </div>
             </div>
         </div>
