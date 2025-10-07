@@ -77,6 +77,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/delete" element={<Delete />} />
+        <Route path="/mainMenu" element={<MainMenu />} />
         <Route path="/settings" element={<Settings />} />
       </>
     )
