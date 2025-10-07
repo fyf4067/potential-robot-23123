@@ -41,9 +41,9 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
           alignItems: "center",
         }}
       >
-        <h2>Ajustes</h2>
+        <h2>Settings</h2>
         <label htmlFor="volume-slider" style={{ marginBottom: "1rem" }}>
-          Volumen: {volume}
+          Volume: {volume}
         </label>
         <input
           id="volume-slider"
@@ -66,7 +66,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
             cursor: "pointer",
           }}
         >
-          Cerrar
+          Close
         </button>
       </div>
     </div>

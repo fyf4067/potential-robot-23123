@@ -42,17 +42,17 @@ const handleDeleteAccount = () => {
                         <h2>{username}</h2>
                     </div>
                     <button className='profile-button' onClick={handleEditProfile}>
-                        Editar Perfil
+                        Edit Profile
                     </button>
                     <button className='profile-button' onClick={handleLogout}>
-                        Cerrar Sesión
+                        Log Out
                     </button>
                     <button className='profile-button-red' onClick={handleDeleteAccount}>
-                        Eliminar Cuenta
+                        Delete Account
                     </button>
                 </div>
                 <div className='profile-stats'>
-                    <h1>Estadísticas</h1>
+                    <h1>Stats</h1>
                 </div>
             </div>
         </div>
