@@ -5,7 +5,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key === "Escape") {
-        setVisible(true);
+        setVisible((v) => !v);
       }
     };
     document.addEventListener("keydown", handleEsc);
@@ -52,7 +52,7 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
           max={100}
           value={volume}
           onChange={(e) => setVolume(Number(e.target.value))}
-          style={{ width: "200px" }}
+          className="custom-slider"
         />
         <button
           onClick={handleClose}
