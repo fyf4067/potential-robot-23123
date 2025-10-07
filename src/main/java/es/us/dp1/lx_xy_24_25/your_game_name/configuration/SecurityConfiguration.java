@@ -61,6 +61,8 @@ public class SecurityConfiguration {
             .authorizeHttpRequests(auth -> auth
                 // Recursos estáticos comunes (css, js, images, webjars…) públicos
                 .requestMatchers(PathRequest.toStaticResources().atCommonLocations()).permitAll()
+                // Permitir acceso público a archivos de audio
+                .requestMatchers("/audio/**").permitAll()
                 // H2 Console accesible
                 .requestMatchers(PathRequest.toH2Console()).permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
@@ -86,8 +88,7 @@ public class SecurityConfiguration {
 
                 // El resto denegado
                 .anyRequest().denyAll()
-            )
-
+			)
 
 			.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
 		return http.build();
