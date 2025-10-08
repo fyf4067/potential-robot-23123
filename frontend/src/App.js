@@ -33,6 +33,7 @@ function ErrorFallback({ error, resetErrorBoundary }) {
 function App() {
   const [ajustesVisible, setAjustesVisible] = useState(false);
   const [volume, setVolume] = useState(50);
+  const [volume2, setVolume2] = useState(50);
 
   const jwt = tokenService.getLocalAccessToken();
   let roles = []
@@ -79,7 +80,7 @@ function App() {
         {/* <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} /> */}        
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={<Profile volume2={volume2} />} />
         <Route path="/delete" element={<Delete />} />
         <Route path="/mainMenu" element={<MainMenu />} />
       </>
@@ -91,9 +92,10 @@ function App() {
       <ErrorBoundary FallbackComponent={ErrorFallback} >
         <AppNavbar onAjustesClick={() => setAjustesVisible(true)}/>
         <AudioPlayer src={"http://localhost:8080/audio/MainTheme.mp3"} volume={volume} />
-        <Ajustes volume={volume} setVolume={setVolume}  visible={ajustesVisible} setVisible={setAjustesVisible}/>
+        <Ajustes volume={volume} setVolume={setVolume} volume2={volume2} setVolume2={setVolume2} visible={ajustesVisible} setVisible={setAjustesVisible}/>
         <Routes>
-          <Route path="/" exact={true} element={<Home />} />
+          <Route path="/" element={<Home volume2={volume2} />} />
+          <Route path="/mainMenu" element={<MainMenu volume2={volume2} />} />
           <Route path="/plans" element={<PlanList />} />
           <Route path="/docs" element={<SwaggerDocs />} />
           {publicRoutes}

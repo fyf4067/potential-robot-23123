@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import tokenService from "../../services/token.service";
 import { playClickSound } from "../../components/audio";
 
-const Profile = () => {
+const Profile = ({volume2}) => {
     const [username, setUsername] = useState("");
     const navigate = useNavigate();
 
@@ -40,21 +40,21 @@ const handleDeleteAccount = () => {
                             src={`https://ui-avatars.com/api/?name=${username || "Usuario"}&background=ffd87a&color=fff&size=96`}
                             alt="Avatar"
                         />
-                        <h2>{username}</h2>
+                        <h2 className='no-select'>{username}</h2>
                     </div>
-                    <button className='profile-button' onClick={()=>{playClickSound(); handleEditProfile();}}>
+                    <button className='profile-button no-select' onClick={()=>{playClickSound(volume2 / 100); handleEditProfile();}}>
                         Edit profile
                     </button>
-                    <button className='profile-button' onClick={()=>{playClickSound();handleLogout();}}>
+                    <button className='profile-button no-select' onClick={()=>{playClickSound(volume2 / 100);handleLogout();}}>
                         Logout
                     </button>
-                    <button className='profile-button-red' onClick={()=>{playClickSound();handleDeleteAccount();}}>
+                    <button className='profile-button-red no-select' onClick={()=>{playClickSound(volume2 / 100);handleDeleteAccount();}}>
                         Delete account
 
                     </button>
                 </div>
                 <div className='profile-stats'>
-                    <h1>Stats</h1>
+                    <h1 className='no-select'>Stats</h1>
                 </div>
             </div>
         </div>

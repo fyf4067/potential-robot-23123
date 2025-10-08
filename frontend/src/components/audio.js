@@ -29,15 +29,16 @@ const AudioPlayer = ({ src, volume }) => {
 };
 
 
-export const playClickSound = () => {
+export const playClickSound = (volume = 0.2) => {
   const audio = new Audio("http://localhost:8080/audio/click.mp3");
-  audio.volume = 0.2;
+  audio.volume = Math.min(Math.max(volume, 0), 1);
   audio.muted = false;
   audio.currentTime = 0;
   audio.play().catch((err) => {
     console.warn("No se pudo reproducir el sonido:", err);
   });
 };
+
 
 
 
