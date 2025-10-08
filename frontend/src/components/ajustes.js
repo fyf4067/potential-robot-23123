@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import "../static/css/admin/adminPage.css";
 import { playClickSound } from "../components/audio";
 
-const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
+const Ajustes = ({ volume, setVolume, volume2, setVolume2, visible, setVisible }) => {
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key === "Escape") {
@@ -43,20 +43,39 @@ const Ajustes = ({ volume, setVolume, visible, setVisible }) => {
         }}
       >
         <h2>Settings</h2>
-        <label htmlFor="volume-slider" style={{ marginBottom: "1rem" }}>
-          Volume: {volume}
-        </label>
-        <input
-          id="volume-slider"
-          type="range"
-          min={0}
-          max={100}
-          value={volume}
-          onChange={(e) => setVolume(Number(e.target.value))}
-          className="custom-slider"
-        />
+        <div className="music">
+          <label htmlFor="volume-slider" style={{ marginBottom: "1rem" }}>
+            Music: 
+          </label>
+          <input
+            id="volume-slider"
+            type="range"
+            min={0}
+            max={100}
+            value={volume}
+            onChange={(e) => setVolume(Number(e.target.value))}
+            className="custom-slider"
+          />
+          {volume}
+        </div>
+        <div className="effects">
+          <label htmlFor="volume-slider" style={{ marginBottom: "1rem" }}>
+            Effects: 
+          </label>
+
+          <input
+            id="volume-slider2"
+            type="range"
+            min={0}
+            max={100}
+            value={volume2}
+            onChange={(e) => setVolume2(Number(e.target.value))}
+            className="custom-slider"
+          />
+          {volume2}
+        </div>
         <button
-          onClick={() => { playClickSound(); handleClose(); }}
+          onClick={() => { playClickSound(volume2 / 100); handleClose(); }}
           style={{
             marginTop: "2rem",
             padding: "0.5rem 1.5rem",
