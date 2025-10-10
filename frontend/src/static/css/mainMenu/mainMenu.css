@@ -105,8 +105,8 @@
 }
 
 .no-select {
-  user-select: none;        /* estándar */
-  -webkit-user-select: none; /* para Chrome/Safari */
-  -moz-user-select: none;    /* para Firefox */
-  -ms-user-select: none;     /* para IE/Edge */
+  user-select: none;
+  -webkit-user-select: none; 
+  -moz-user-select: none;
+  -ms-user-select: none;     
 }

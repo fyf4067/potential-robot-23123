@@ -1,15 +1,17 @@
+import "../../static/css/auth/register.css";
+import "../../static/css/auth/authButton.css";
+import "../../static/css/auth/authPage.css";
 import tokenService from "../../services/token.service";
 import FormGenerator from "../../components/formGenerator/formGenerator";
-import { registerFormOwnerInputs } from "./form/registerFormOwnerInputs";
-import { registerFormVetInputs } from "./form/registerFormVetInputs";
-import { registerFormClinicOwnerInputs } from "./form/registerFormClinicOwnerInputs";
+import { formValidators } from "../../validators/formValidators";
 import { useEffect, useRef, useState } from "react";
 import ErrorModal from "../../components/ErrorModal";
-import "frontend/src/static/css/register/register.css";
 
 export default function Register() {
-  let [type, setType] = useState(null);
-  let [authority, setAuthority] = useState(null);
+  // Default to Player registration so we don't ask the user to choose
+  let [type, setType] = useState("Player");
+  // Authority expected by backend/mocks for a player/owner
+  let [authority, setAuthority] = useState("OWNER");
   let [clinics, setClinics] = useState([]);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -71,7 +73,6 @@ export default function Register() {
               setErrorMessage(message || "Error al iniciar sesión");
             });
         } else if (response.status === 400) {
-          // Usuario ya registrado u otro error de registro
           return response.json().then((data) => {
             setError(true);
             setErrorMessage(data.message || "El usuario ya está registrado.");
@@ -84,52 +85,61 @@ export default function Register() {
       });
   }
 
+  // inputs: username, password, firstName and lastName
+  const minimalInputs = [
+    {
+      tag: "Username",
+      name: "username",
+      type: "text",
+      defaultValue: "",
+      isRequired: true,
+      validators: [formValidators.notEmptyValidator],
+    },
+    {
+      tag: "Password",
+      name: "password",
+      type: "password",
+      defaultValue: "",
+      isRequired: true,
+      validators: [formValidators.validPassword],
+    },
+    {
+      tag: "First Name",
+      name: "firstName",
+      type: "text",
+      defaultValue: "",
+      isRequired: true,
+      validators: [formValidators.notEmptyValidator],
+    },
+    {
+      tag: "Last Name",
+      name: "lastName",
+      type: "text",
+      defaultValue: "",
+      isRequired: true,
+      validators: [formValidators.notEmptyValidator],
+    },
+  ];
+
   if (type) {
     return (
-      <div className="auth-page-container">
-        <h1>Register</h1>
-        <ErrorModal isVisible={error} message={errorMessage} onClose={() => setError(false)} />
-        <div className="auth-form-container">
+      <div className="register-page-container">
+        <h1 className="register-title">Register</h1>
+        <ErrorModal
+          isVisible={error}
+          message={errorMessage}
+          onClose={() => setError(false)}
+        />
+        <div className="register-form-container">
           <FormGenerator
             ref={registerFormRef}
-            inputs={
-              type === "Player" ? registerFormOwnerInputs               
-              : registerFormClinicOwnerInputs
-            }
+            inputs={minimalInputs}
             onSubmit={handleSubmit}
             numberOfColumns={1}
             listenEnterKey
             buttonText="Save"
-            buttonClassName="auth-button"
+            buttonClassName="register-button"
           />
-        </div>
-      </div>
-    );
-  } else {
-    return (
-      <div className="auth-page-container">
-        <div className="auth-form-container">
-          <h1>Register</h1>
-          <ErrorModal isVisible={error} message={errorMessage} onClose={() => setError(false)} />
-          <h2 className="text-center text-md">
-            What type of user will you be?
-          </h2>
-          <div className="options-row">
-            <button
-              className="auth-button"
-              value="Owner"
-              onClick={handleButtonClick}
-            >
-              Player
-            </button>
-            <button
-              className="auth-button"
-              value="Vet"
-              onClick={handleButtonClick}
-            >
-              Admin
-            </button>            
-          </div>
         </div>
       </div>
     );
