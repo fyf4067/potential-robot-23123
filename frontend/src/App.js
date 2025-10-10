@@ -18,6 +18,9 @@ import Delete from "./auth/delete";
 import MainMenu from "./mainMenu";
 import Ajustes from "./components/ajustes";
 import { AudioPlayer} from "./components/audio";
+import DeveloperList from "./developers/DeveloperList";
+import AchievementEdit from "./achievements/achievementsEdit";
+import AchievementList from "./achievements/achievementList";
 
 
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -55,7 +58,9 @@ function App() {
       adminRoutes = (
         <>
           <Route path="/users" exact={true} element={<PrivateRoute><UserListAdmin /></PrivateRoute>} />
-          <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />          
+          <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
+          <Route path="/developers" element={<DeveloperList />} />
+          <Route path="/achievements" element={<AchievementEdit />} />                    
         </>)
     }
     if (role === "PLAYER") {
@@ -71,6 +76,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/mainMenu" element={<MainMenu />} />
+        <Route path="/developers" element={<DeveloperList />} />
       </>
     )
   } else {
@@ -82,6 +88,8 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/delete" element={<Delete />} />
         <Route path="/mainMenu" element={<MainMenu />} />
+        <Route path="/developers" element={<DeveloperList />} />
+        <Route path="/achievements" exact={true} element={<PrivateRoute><AchievementList/></PrivateRoute>} />
       </>
     )
   }
