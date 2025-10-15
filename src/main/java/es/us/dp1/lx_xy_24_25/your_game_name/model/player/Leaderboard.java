@@ -1,6 +1,6 @@
 package es.us.dp1.lx_xy_24_25.your_game_name.model.player;
 
-import com.fasterxml.jackson.databind.deser.DataFormatReaders.Match;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.match.Match;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 import jakarta.persistence.Entity;

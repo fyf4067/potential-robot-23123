@@ -2,7 +2,7 @@ package es.us.dp1.lx_xy_24_25.your_game_name.model.player;
 
 import java.util.List;
 
-import com.fasterxml.jackson.databind.deser.DataFormatReaders.Match;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.match.Match;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 import jakarta.persistence.CascadeType;

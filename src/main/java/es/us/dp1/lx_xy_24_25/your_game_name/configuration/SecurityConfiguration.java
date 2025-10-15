@@ -86,6 +86,8 @@ public class SecurityConfiguration {
                 // API restringida para administradores
                 .requestMatchers("/api/v1/users/**").hasAuthority(ADMIN)
 
+                //Player y Admin pueden acceder a su información
+                .requestMatchers("/api/v1/achievements/**").hasAnyAuthority(PLAYER, ADMIN)
                 // El resto denegado
                 .anyRequest().denyAll()
 			)
