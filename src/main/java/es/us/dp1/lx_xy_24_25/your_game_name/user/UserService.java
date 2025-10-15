@@ -21,12 +21,13 @@ import jakarta.validation.Valid;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
 
 @Service
@@ -39,6 +40,8 @@ public class UserService {
 		this.userRepository = userRepository;
 
 	}
+	@Autowired
+    private BCryptPasswordEncoder passwordEncoder;
 
 	@Transactional
 	public User saveUser(User user) throws DataAccessException {
@@ -83,7 +86,11 @@ public class UserService {
 	@Transactional
 	public User updateUser(@Valid User user, Integer idToUpdate) {
 		User toUpdate = findUser(idToUpdate);
-		BeanUtils.copyProperties(user, toUpdate, "id");
+		toUpdate.setUsername(user.getUsername());
+		if (user.getPassword() != null && !user.getPassword().isEmpty()) {
+        toUpdate.setPassword(passwordEncoder.encode(user.getPassword()));
+    }
+    toUpdate.setAuthority(toUpdate.getAuthority());
 		userRepository.save(toUpdate);
 
 		return toUpdate;

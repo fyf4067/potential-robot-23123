@@ -25,7 +25,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/achievements")
 @Tag(name = "Achievements", description = "The Achievements management API")
-//@SecurityRequirement(name = "bearerAuth")
+@SecurityRequirement(name = "bearerAuth")
 public class AchievementRestController {
     
     private final AchievementService achievementService;
