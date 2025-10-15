@@ -1,10 +1,27 @@
-import React from "react";
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import "../static/css/mainMenu/mainMenu.css";
+import CreateGameModal from "../components/createGameModal";
 import "../static/css/home/home.css";
 import { playClickSound } from "../components/audio";
+
 const MainMenu = ({volume2}) => {
   const navigate = useNavigate();
+  const [showCreateGame, setShowCreateGame] = useState(false);
+
+  const handleCreateGameClick = () => {
+    playClickSound(volume2 / 100);
+    setShowCreateGame(true);
+  };
+
+  const handleCloseCreateGameModal = () => {
+    setShowCreateGame(false);
+  };
+
+  const handleStartGame = (settings) => {
+    setShowCreateGame(false);
+    navigate("/gameLobby", { state: { settings } });
+  };
 
   return (
     <div className="main-menu-background">
@@ -13,7 +30,7 @@ const MainMenu = ({volume2}) => {
         <div className="main-menu-options">
           <button
             className="main-menu-btn no-select"
-            onClick={() => {playClickSound(volume2 / 100); navigate("/create-game")}}
+            onClick={handleCreateGameClick}
           >
             Create Game
           </button>
@@ -36,6 +53,13 @@ const MainMenu = ({volume2}) => {
             Achievements
           </button>
         </div>
+        {showCreateGame && (
+          <CreateGameModal
+            onClose={handleCloseCreateGameModal}
+            onStart={handleStartGame}
+            volume={volume2}
+          />
+        )}
       </div>
     </div>
   );
