@@ -4,15 +4,19 @@ import jwt_decode from "jwt-decode";
 import { useNavigate } from 'react-router-dom';
 import tokenService from "../../services/token.service";
 import { playClickSound } from "../../components/audio";
+import getIdFromUrl from "../../util/getIdFromUrl";
 
 const Profile = ({volume2}) => {
     const [username, setUsername] = useState("");
     const navigate = useNavigate();
+    const id = getIdFromUrl(2);
+    console.log(id);
 
     useEffect(() => {
         const jwt = tokenService.getLocalAccessToken();
         if (jwt) {
             const decoded = jwt_decode(jwt);
+            console.log(decoded);
             setUsername(decoded.sub || decoded.username || "Usuario");
         } else {
             setUsername("Usuario");
@@ -24,7 +28,7 @@ const handleLogout = () => {
 };
 
 const handleEditProfile = () => {
-    alert('Edit profile');
+    navigate('/users/edit');
 };
 
 const handleDeleteAccount = () => {
