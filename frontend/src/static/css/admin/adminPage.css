@@ -4,7 +4,7 @@
   -moz-appearance: none;
   width: 200px; 
   height: 6px;
-  margin: 20px 0;
+  margin: 20px;
   border-radius: 3px;
   outline: none;
 }
