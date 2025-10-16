@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import tokenService from './services/token.service';
 import jwt_decode from "jwt-decode";
 import "./static/css/home/home.css";
+
 function AppNavbar({ onAjustesClick }) {
     const [roles, setRoles] = useState([]);
     const [username, setUsername] = useState("");
@@ -42,7 +43,7 @@ function AppNavbar({ onAjustesClick }) {
             adminLinks = (
                 <>
                     <NavItem>
-                        <NavLink className="no-select" style={{ color: "white" }} tag={Link} to="/users">Users</NavLink>
+                        <NavLink  className="d-flex" style={{ color: "white" }} tag={Link} to="/users">Users</NavLink>
                     </NavItem>
                 </>
             )

@@ -21,6 +21,7 @@ import { AudioPlayer} from "./components/audio";
 import DeveloperList from "./developers/DeveloperList";
 import AchievementList from "./achievements/achievementList";
 import AchievementEdit from "./achievements/achievementEdit";
+import UserEdit from "./admin/users/UserEdit";
 
 
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -72,6 +73,7 @@ function App() {
           <Route path="/achievements" element={<AchievementList />} />
           <Route path="/achievements/new" element={<AchievementEdit />} />
           <Route path="/achievements/:id" element={<AchievementEdit />} />
+          <Route path="/users/edit" element={<UserEdit />} />
         </>)
     }    
   })

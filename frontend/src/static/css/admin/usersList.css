@@ -1,0 +1,141 @@
+.user-list-admin {
+  background: linear-gradient(135deg, #455049 0%, #1e3a2f 100%);
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  color: #f5f0dc;
+  font-family: 'Cinzel', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Título */
+.user-list-admin h1 {
+  font-size: 2.2rem;
+  color: #facc15;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+  margin-bottom: 2rem;
+}
+
+/* Botón principal (Add User) */
+.user-list-admin .btn-success {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  border: none;
+  color: #1e1e2f;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.user-list-admin .btn-success:hover {
+  background: linear-gradient(135deg, #ffe478, #facc15);
+  transform: translateY(-1px);
+}
+
+/* Tabla */
+.user-list-admin .table {
+  background: linear-gradient(135deg, #1e3a2f 60%); 
+  border-radius: 12px;
+  overflow: hidden;
+  width: 90%;
+  max-width: 900px;
+  margin-top: 1.5rem;
+  color: #f5f0dc;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  border-collapse: collapse;
+}
+
+/* Encabezados */
+.user-list-admin .table thead {
+  background: rgba(250, 204, 21, 0.15);
+}
+
+.user-list-admin .table th {
+  padding: 0.9rem;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  color: #facc15;
+  border-bottom: 2px solid rgba(250, 204, 21, 0.3);
+}
+
+/* Filas */
+.user-list-admin .table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.user-list-admin .table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Celdas */
+.user-list-admin .table td {
+  padding: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Botones en tabla */
+.user-list-admin .btn {
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: 'Cinzel', serif;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Editar */
+.user-list-admin .btn-primary {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  border: none;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(197, 192, 34, 0.4);
+}
+
+.user-list-admin .btn-primary:hover {
+  background: linear-gradient(135deg, #fff81f, #dada0c);
+  transform: translateY(-1px);
+}
+
+/* Eliminar */
+.user-list-admin .btn-danger {
+  background: linear-gradient(135deg, #dc2626, #7f1d1d);
+  border: none;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(220, 38, 38, 0.4);
+}
+
+.user-list-admin .btn-danger:hover {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  transform: translateY(-1px);
+}
+
+/* Espaciado botones */
+.user-list-admin .btn-group .btn {
+  margin: 0 0.25rem;
+}
+
+/* Alertas */
+.user-list-admin .alert {
+  border-radius: 10px;
+  margin-top: 1rem;
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .user-list-admin .table {
+    font-size: 0.9rem;
+    width: 100%;
+  }
+
+  .user-list-admin h1 {
+    font-size: 1.8rem;
+  }
+
+  .user-list-admin .btn {
+    font-size: 0.9rem;
+  }
+}

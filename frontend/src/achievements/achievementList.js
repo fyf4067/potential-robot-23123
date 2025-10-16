@@ -5,10 +5,12 @@ import deleteFromList from "../util/deleteFromList";
 import { useState } from "react";
 import jwtDecode from "jwt-decode";
 import '../static/css/achievements/achievements.css';
+import { useIsAdmin } from "../hooks/useIsAdmin";
 
 const imgnotfound = "https://cdn-icons-png.flaticon.com/512/5778/5778223.png";
 
 export default function AchievementList() {
+  const isAdmin = useIsAdmin();
   const jwt = tokenService.getLocalAccessToken();
   let isAdmin = false;
 

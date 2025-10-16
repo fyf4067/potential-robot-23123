@@ -84,7 +84,7 @@ public class SecurityConfiguration {
                 .requestMatchers("/api/v1/plan").permitAll()
 
                 // API restringida para administradores
-                .requestMatchers("/api/v1/users/**").hasAuthority(ADMIN)
+                .requestMatchers("/api/v1/users/**").permitAll()
 
                 //Player y Admin pueden acceder a su información
                 .requestMatchers("/api/v1/achievements/**").permitAll()
