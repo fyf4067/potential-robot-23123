@@ -39,7 +39,7 @@ if (jwt) {
         <td className="text-center">{a.description}</td>
         <td className="text-center">
           <img
-            src={a.badgeImage ? a.badgeImage : imgnotfound}
+            src={a.photoUrl ? a.photoUrl : imgnotfound}
             alt={a.name}
             width="50px"
           />
