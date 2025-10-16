@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button, ButtonGroup, Table } from "reactstrap";
 import tokenService from "../../services/token.service";
-import "../../static/css/admin/adminPage.css";
+import "../../static/css/admin/usersList.css";
 import deleteFromList from "../../util/deleteFromList";
 import getErrorModal from "../../util/getErrorModal";
 import useFetchState from "../../util/useFetchState";
@@ -52,17 +52,18 @@ export default function UserListAdmin() {
                 )
               }
             >
-              Delete
+              Ban
             </Button>
           </ButtonGroup>
         </td>
       </tr>
     );
   });
+
   const modal = getErrorModal(setVisible, visible, message);
 
   return (
-    <div className="admin-page-container">
+    <div className="user-list-admin">
       <h1 className="text-center">Users</h1>
       {alerts.map((a) => a.alert)}
       {modal}
@@ -83,4 +84,4 @@ export default function UserListAdmin() {
       </div>
     </div>
   );
-}
+  }
