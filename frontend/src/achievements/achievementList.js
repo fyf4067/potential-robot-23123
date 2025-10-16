@@ -12,7 +12,6 @@ const imgnotfound = "https://cdn-icons-png.flaticon.com/512/5778/5778223.png";
 export default function AchievementList() {
   const isAdmin = useIsAdmin();
   const jwt = tokenService.getLocalAccessToken();
-  let isAdmin = false;
 
   if (jwt) {
     try {
@@ -56,7 +55,7 @@ export default function AchievementList() {
                 <td className="achievement-cell">{a.description}</td>
                 <td className="achievement-cell">
                   <img
-                    src={a.badgeImage || imgnotfound}
+                    src={a.photoUrl || imgnotfound}
                     alt={a.name}
                     width="50px"
                     className="achievement-image"
