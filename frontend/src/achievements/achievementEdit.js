@@ -8,6 +8,8 @@ import getErrorModal from "./../util/getErrorModal";
 import getIdFromUrl from "./../util/getIdFromUrl"; 
 import useFetchState from "./../util/useFetchState"; 
 import { useNavigate } from "react-router-dom"; 
+import '../static/css/achievements/achievements.css';
+
 
 const jwt = tokenService.getLocalAccessToken(); 
 
@@ -75,41 +77,41 @@ export default function AchievementEdit() {
     }
 
     return ( 
-        <div className="auth-page-container"> 
-            <h2 className="text-center"> 
+        <div className="achievement-form-container"> 
+            <h2 className="achievement-title"> 
                 {achievement.id ? "Edit Achievement" : "Add Achievement"} 
             </h2> 
-            <div className="auth-form-container"> 
+            <div className="avhievement-form-content"> 
                 {modal} 
                 <Form onSubmit={handleSubmit}> 
-                    <div className="custom-form-input"> 
-                        <Label for="name" className="custom-form-input-label"> Name </Label> 
-                        <Input type="text" required name="name" id="name" value={achievement.name || ""} onChange={handleChange} className="custom-input" /> 
+                    <div className="achievement-form-group"> 
+                        <Label for="name" className="achievement-form-label"> Name </Label> 
+                        <Input type="text" required name="name" id="name" value={achievement.name || ""} onChange={handleChange} className="achievement-form-input" /> 
                     </div> 
-                    <div className="custom-form-input"> 
-                        <Label for="description" className="custom-form-input-label"> Description </Label> 
-                        <Input type="text" required name="description" id="description" value={achievement.description || ""} onChange={handleChange} className="custom-input" /> 
+                    <div className="achievement-form-group"> 
+                        <Label for="description" className="achievement-form-label"> Description </Label> 
+                        <Input type="text" required name="description" id="description" value={achievement.description || ""} onChange={handleChange} className="achievement-form-input" /> 
                     </div> 
-                    <div className="custom-form-input"> 
-                        <Label for="badgeImage" className="custom-form-input-label"> Badge Image Url: </Label> 
-                        <Input type="text" required name="badgeImage" id="badgeImage" value={achievement.badgeImage || ""} onChange={handleChange} className="custom-input" /> 
+                    <div className="achievement-form-group"> 
+                        <Label for="badgeImage" className="achievement-form-label"> Badge Image Url: </Label> 
+                        <Input type="text" required name="badgeImage" id="badgeImage" value={achievement.badgeImage || ""} onChange={handleChange} className="achievement-form-input" /> 
                     </div> 
-                    <div className="custom-form-input"> 
-                        <Label for="metric" className="custom-form-input-label"> Metric </Label> 
-                        <Input type="select" required name="metric" id="metric" value={achievement.metric || ""} onChange={handleChange} className="custom-input" > 
+                    <div className="achievement-form-group"> 
+                        <Label for="metric" className="achievement-form-label"> Metric </Label> 
+                        <Input type="select" required name="metric" id="metric" value={achievement.metric || ""} onChange={handleChange} className="achievement-form-input" > 
                             <option value="">None</option> 
                             <option value="GAMES_PLAYED">GAMES_PLAYED</option> 
                             <option value="VICTORIES">VICTORIES</option> 
                             <option value="TOTAL_PLAY_TIME">TOTAL_PLAY_TIME</option> 
                         </Input> 
                     </div> 
-                    <div className="custom-form-input"> 
-                        <Label for="theshold" className="custom-form-input-label"> Threshold value: </Label> 
-                        <Input type="number" required name="threshold" id="threshold" value={achievement.threshold || ""} onChange={handleChange} className="custom-input" /> 
+                    <div className="achievement-form-group"> 
+                        <Label for="theshold" className="achievement-form-label"> Threshold value: </Label> 
+                        <Input type="number" required name="threshold" id="threshold" value={achievement.threshold || ""} onChange={handleChange} className="achievement-form-input" /> 
                     </div> 
-                    <div className="custom-button-row"> 
-                        <button className="auth-button">Save</button> 
-                        <Link to={`/achievements`} className="auth-button" style={{ textDecoration: "none" }} > Cancel </Link> 
+                    <div className="achievement-buttons"> 
+                        <button className="button-save">Save</button> 
+                        <Link to={`/achievements`} className="button-cancel" style={{ textDecoration: "none" }} > Cancel </Link> 
                     </div> 
                 </Form> 
             </div> 

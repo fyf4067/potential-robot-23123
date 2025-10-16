@@ -30,6 +30,7 @@
   color: #fff5d7;
   margin-bottom: 1.5rem;
   letter-spacing: 1px;
+  user-select: none;
 }
 
 .register-subtitle {
@@ -58,6 +59,9 @@
   cursor: pointer;
   transition: all 0.25s ease;
   font-family: "Fredoka One", cursive;
+  -webkit-user-drag: none;
+  -moz-user-drag: none;
+  -ms-user-drag: none;
 }
 
 .register-button:hover {
