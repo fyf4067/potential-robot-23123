@@ -21,3 +21,4 @@ INSERT INTO appusers(id, username, password,authority) VALUES (20, 'BPS2302', '$
 INSERT INTO appusers(id, username, password,authority) VALUES (21, 'emimetalv', '$2a$10$DaS6KIEfF5CRTFrxIoGc7emY3BpZZ0.fVjwA3NiJ.BjpGNmocaS3e', 2);
 
 INSERT into achievement(id, name, photo_Url, description, threshold, metric) VALUES (1, 'Salva telalejana', 'https://static.wikia.nocookie.net/hollowknight/images/7/71/Sherma.png', 'Rescata a Sherma de la telaraña', 1, 0);
+INSERT into match(id, name, password, created_at, started_at, finished_at) VALUES (1, 'Partida1', 'pass1', '2024-10-01T10:00:00', '2024-10-01T10:05:00', '2024-10-01T11:00:00');
