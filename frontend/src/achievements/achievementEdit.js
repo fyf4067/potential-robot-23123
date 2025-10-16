@@ -18,7 +18,7 @@ export default function AchievementEdit() {
         id: id==="new"?null:id, 
         name: "", 
         description: "", 
-        badgeImage: "", 
+        photoUrl: "", 
         threshold: 1,
         metric: "GAMES_PLAYED", 
         actualDescription: "" 
@@ -91,8 +91,8 @@ export default function AchievementEdit() {
                         <Input type="text" required name="description" id="description" value={achievement.description || ""} onChange={handleChange} className="custom-input" /> 
                     </div> 
                     <div className="custom-form-input"> 
-                        <Label for="badgeImage" className="custom-form-input-label"> Badge Image Url: </Label> 
-                        <Input type="text" required name="badgeImage" id="badgeImage" value={achievement.badgeImage || ""} onChange={handleChange} className="custom-input" /> 
+                        <Label for="photoUrl" className="custom-form-input-label"> Badge Image Url: </Label> 
+                        <Input type="text" required name="photoUrl" id="photoUrl" value={achievement.photoUrl || ""} onChange={handleChange} className="custom-input" /> 
                     </div> 
                     <div className="custom-form-input"> 
                         <Label for="metric" className="custom-form-input-label"> Metric </Label> 
