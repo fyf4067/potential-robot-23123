@@ -5,7 +5,7 @@
   justify-content: center;
   min-height: 100vh;
   background: linear-gradient(135deg, #a3d5b2, #163b2f);
-  font-family: "Poppins", sans-serif;
+  font-family: 'american-typewriter';
   color: #f5eedc;
 }
 
@@ -30,6 +30,8 @@
   color: #fff5d7;
   margin-bottom: 1.5rem;
   letter-spacing: 1px;
+  cursor: default;
+  user-select: none;
 }
 
 /* Mensaje de error o alerta */
@@ -76,6 +78,9 @@
   cursor: pointer;
   transition: all 0.25s ease;
   font-family: "Fredoka One", cursive;
+  -webkit-user-drag: none;
+  -moz-user-drag: none;
+  -ms-user-drag: none;
 }
 
 .login-button:hover {
@@ -94,6 +99,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

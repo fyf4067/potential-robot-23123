@@ -66,5 +66,7 @@
 }
 
 .navbar-collapse {
-    all: unset;
+  align-items: unset !important;
+  flex-grow: unset !important;
+  
 }
