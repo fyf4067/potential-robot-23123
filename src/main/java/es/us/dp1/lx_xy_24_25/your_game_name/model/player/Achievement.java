@@ -15,7 +15,5 @@ public class Achievement extends BaseEntity {
     private String name;
     private String photoUrl;
     private String description;
-    private Integer threshold;
-    private Metric metric;
     
 }
