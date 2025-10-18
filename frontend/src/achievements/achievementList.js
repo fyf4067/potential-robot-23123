@@ -43,8 +43,6 @@ export default function AchievementList() {
               <th className="achievement-header">Name</th>
               <th className="achievement-header">Description</th>
               <th className="achievement-header">Image</th>
-              <th className="achievement-header">Threshold</th>
-              <th className="achievement-header">Metric</th>
               <th className="achievement-header">Actions</th>
             </tr>
           </thead>
@@ -62,8 +60,6 @@ export default function AchievementList() {
                     draggable="false"
                   />
                 </td>
-                <td className="achievement-cell">{a.threshold}</td>
-                <td className="achievement-cell">{a.metric}</td>
                 <td className="achievement-cell">
                   {isAdmin && (
                     <div className="achievement-action-buttons">
