@@ -4,14 +4,16 @@ import "../static/css/mainMenu/mainMenu.css";
 import CreateGameModal from "../components/createGameModal";
 import "../static/css/home/home.css";
 import { playClickSound } from "../components/audio";
+import { useIsLogin } from "../hooks/useIsLogin";
 
 const MainMenu = ({volume2}) => {
+  const isLogin = useIsLogin();
   const navigate = useNavigate();
   const [showCreateGame, setShowCreateGame] = useState(false);
 
   const handleCreateGameClick = () => {
     playClickSound(volume2 / 100);
-    setShowCreateGame(true);
+    isLogin ? setShowCreateGame(true) : window.alert("You must be logged in to create a game.");
   };
 
   const handleCloseCreateGameModal = () => {
@@ -36,19 +38,19 @@ const MainMenu = ({volume2}) => {
           </button>
           <button
             className="main-menu-btn no-select"
-            onClick={() => {playClickSound(volume2 / 100); navigate("/join-game")}}
+            onClick={() => {playClickSound(volume2 / 100); isLogin ? navigate("/join-game") : window.alert("You must be logged in to join a game.");}}
           >
             Join Game
           </button>
           <button
             className="main-menu-btn no-select"
-            onClick={() => {playClickSound(volume2 / 100); navigate("/spectate-game")}}
+            onClick={() => {playClickSound(volume2 / 100); isLogin ? navigate("/spectate-game") : window.alert("You must be logged in to spectate a game.");}}
           >
             Spectate Game
           </button>
           <button
             className="main-menu-btn no-select"
-            onClick={() => {playClickSound(volume2 / 100); navigate("/achievements")}}
+            onClick={() => {playClickSound(volume2 / 100); isLogin ? navigate("/achievements") : window.alert("You must be logged in to view achievements.");}}
           >
             Achievements
           </button>

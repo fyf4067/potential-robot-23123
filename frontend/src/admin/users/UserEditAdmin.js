@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Form, Input, Label } from "reactstrap";
 import tokenService from "../../services/token.service";
-import "../../static/css/admin/adminPage.css";
+import "../../static/css/admin/userEditAdmin.css"; // 🔹 Nuevo CSS importado
 import getErrorModal from "../../util/getErrorModal";
 import getIdFromUrl from "../../util/getIdFromUrl";
 import useFetchData from "../../util/useFetchData";
@@ -17,6 +17,7 @@ export default function UserEditAdmin() {
     password: "",
     authority: null,
   };
+
   const id = getIdFromUrl(2);
   const [message, setMessage] = useState(null);
   const [visible, setVisible] = useState(false);
@@ -34,10 +35,13 @@ export default function UserEditAdmin() {
     const target = event.target;
     const value = target.value;
     const name = target.name;
+
     if (name === "authority") {
       const auth = auths.find((a) => a.id === Number(value));
       setUser({ ...user, authority: auth });
-    } else setUser({ ...user, [name]: value });
+    } else {
+      setUser({ ...user, [name]: value });
+    }
   }
 
   function handleSubmit(event) {
@@ -57,7 +61,9 @@ export default function UserEditAdmin() {
         if (json.message) {
           setMessage(json.message);
           setVisible(true);
-        } else window.location.href = "/users";
+        } else {
+          window.location.href = "/users";
+        }
       })
       .catch((message) => alert(message));
   }
@@ -70,15 +76,13 @@ export default function UserEditAdmin() {
   ));
 
   return (
-    <div className="auth-page-container">
-      {<h2>{user.id ? "Edit User" : "Add User"}</h2>}
+    <div className="user-edit-page">
+      <h2>{user.id ? "Edit User" : "Add User"}</h2>
       {modal}
-      <div className="auth-form-container">
+      <div className="user-edit-form">
         <Form onSubmit={handleSubmit}>
-          <div className="custom-form-input">
-            <Label for="username" className="custom-form-input-label">
-              Username
-            </Label>
+          <div>
+            <Label for="username">Username</Label>
             <Input
               type="text"
               required
@@ -86,13 +90,11 @@ export default function UserEditAdmin() {
               id="username"
               value={user.username || ""}
               onChange={handleChange}
-              className="custom-input"
             />
           </div>
-          <div className="custom-form-input">
-            <Label for="lastName" className="custom-form-input-label">
-              Password
-            </Label>
+
+          <div>
+            <Label for="password">Password</Label>
             <Input
               type="password"
               required
@@ -100,48 +102,28 @@ export default function UserEditAdmin() {
               id="password"
               value={user.password || ""}
               onChange={handleChange}
-              className="custom-input"
             />
           </div>
-          <Label for="authority" className="custom-form-input-label">
-            Authority
-          </Label>
-          <div className="custom-form-input">
-            {user.id ? (
-              <Input
-                type="select"
-                disabled
-                name="authority"
-                id="authority"
-                value={user.authority?.id || ""}
-                onChange={handleChange}
-                className="custom-input"
-              >
-                <option value="">None</option>
-                {authOptions}
-              </Input>
-            ) : (
-              <Input
-                type="select"
-                required
-                name="authority"
-                id="authority"
-                value={user.authority?.id || ""}
-                onChange={handleChange}
-                className="custom-input"
-              >
-                <option value="">None</option>
-                {authOptions}
-              </Input>
-            )}
-          </div>
-          <div className="custom-button-row">
-            <button className="auth-button">Save</button>
-            <Link
-              to={`/users`}
-              className="auth-button"
-              style={{ textDecoration: "none" }}
+{/*
+          <div>
+            <Label for="authority">Authority</Label>
+            <Input
+              type="select"
+              required={!user.id}
+              disabled={!!user.id}
+              name="authority"
+              id="authority"
+              value={user.authority?.id || ""}
+              onChange={handleChange}
             >
+              <option value="">None</option>
+              {authOptions}
+            </Input>
+          </div>
+*/}
+          <div className="user-edit-buttons">
+            <button className="user-edit-button">Save</button>
+            <Link to={`/users`} className="user-edit-button cancel">
               Cancel
             </Link>
           </div>

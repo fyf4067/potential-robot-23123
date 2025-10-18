@@ -1,6 +1,9 @@
 package es.us.dp1.lx_xy_24_25.your_game_name.model.match;
 
+import java.beans.Transient;
 import java.util.List;
+
+import org.hibernate.annotations.AttributeAccessor;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.board.Tile;
@@ -14,11 +17,29 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
-    @Entity
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Entity @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Board extends BaseEntity {
     private String type;
 
-    @OneToMany(mappedBy = "board", cascade = CascadeType.ALL)
-    private List<Tile> tiles;
+    @OneToMany(mappedBy = "board", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<Tile> tiles;
+
+    public void advanceBoard() {
+        //assuming VERTICAL board with 7 rows and 3 columns
+        //imagine having an actual matrix and shifting it down one space
+        for (Tile t : tiles) {
+            if (t.getCoordinate().getY()==0) tiles.remove(t);
+            else t.getCoordinate().setY(t.getCoordinate().getY()-1);
+        }
+    }
+    //in fact, heres a method for getting the matrix directly for frontend purposes
+    @Transient
+    public Tile[][] getMatrix() {
+        Tile[][] matrix = new Tile[3][7]; // columns x rows
+        for (Tile t : tiles) {
+            if (t.getCoordinate().getX() < 3 && t.getCoordinate().getY() < 7)
+                matrix[t.getCoordinate().getX()][t.getCoordinate().getY()] = t;
+        }
+        return matrix;
+    }
 }
