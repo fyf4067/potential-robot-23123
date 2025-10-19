@@ -3,7 +3,7 @@ package es.us.dp1.lx_xy_24_25.your_game_name.model.board;
 import java.util.List;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
-import es.us.dp1.lx_xy_24_25.your_game_name.model.match.Board;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.board.Board;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.utils.TileType;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Embedded;

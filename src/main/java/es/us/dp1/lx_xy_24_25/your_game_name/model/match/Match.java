@@ -6,11 +6,14 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
-import es.us.dp1.lx_xy_24_25.your_game_name.model.player.Player;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.board.Board;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch.PlayerMatch;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
@@ -24,6 +27,9 @@ import lombok.Setter;
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Match extends BaseEntity {
 
+    private String name;
+    private String password;
+    private String status;
     @Column(unique = true)
     private String name;
     @Column(nullable = true)

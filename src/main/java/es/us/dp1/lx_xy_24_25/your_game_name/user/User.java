@@ -3,6 +3,8 @@ package es.us.dp1.lx_xy_24_25.your_game_name.user;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -10,6 +12,9 @@ import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
 
+import com.fasterxml.jackson.databind.deser.DataFormatReaders.Match;
+
+import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
@@ -49,5 +54,4 @@ public class User extends BaseEntity {
 		}
 		return cond;
 	}
-
 }

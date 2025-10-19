@@ -1,4 +1,4 @@
-package es.us.dp1.lx_xy_24_25.your_game_name.model.match;
+package es.us.dp1.lx_xy_24_25.your_game_name.model.board;
 
 import java.beans.Transient;
 import java.util.List;
