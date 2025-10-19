@@ -23,6 +23,11 @@ public class MatchService {
         return repo.findAll();
     }
 
+    @Transactional(readOnly = true)
+    List<Match> getMatchJoinable(){  
+        return repo.findJoinableMatches();
+    }
+
     @Transactional
     public Match newMatch(@Valid Match newMatch) {
         newMatch.setId(null);
