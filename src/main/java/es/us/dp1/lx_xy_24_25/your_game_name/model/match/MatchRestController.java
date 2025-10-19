@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.BadRequestException;
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.UnauthorizedException;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.board.Board;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.player.Achievement;
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -41,22 +43,14 @@ public class MatchRestController {
     public ResponseEntity<List<Match>> findAll() {
 		return new ResponseEntity<>((List<Match>) matchService.getMatch(), HttpStatus.OK);
 	}
+
     @PostMapping
-    @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Match> createMatch(
-        @RequestBody @Valid Match newMatch,
-        BindingResult br,
-        @AuthenticationPrincipal String username // <-- sin expression
-    ) {
-        if (br.hasErrors()) {
-            throw new BadRequestException(br.getAllErrors());
-        }
-        if (username == null) {
-            throw new UnauthorizedException("Debe estar autenticado para crear una partida");
-        }
-
-        Match created = matchService.createMatchForUser(newMatch, username);
-        return new ResponseEntity<>(created, HttpStatus.CREATED);
-    }
-
+    public ResponseEntity<Match> createAchievement(@RequestBody @Valid Match newMatch, BindingResult br){ 
+		Match result=null;
+		if(!br.hasErrors())
+			result=matchService.newMatch(newMatch);
+		else
+			throw new BadRequestException(br.getAllErrors());
+		return new ResponseEntity<>(result,HttpStatus.CREATED);	
+	}
 }

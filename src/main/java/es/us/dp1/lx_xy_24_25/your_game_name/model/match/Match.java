@@ -27,8 +27,6 @@ import lombok.Setter;
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Match extends BaseEntity {
 
-    private String name;
-    private String password;
     private String status;
     @Column(unique = true)
     private String name;
