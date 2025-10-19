@@ -25,19 +25,19 @@ public class Board extends BaseEntity {
     List<Tile> tiles;
 
     public void advanceBoard() {
-        //assuming VERTICAL board with 7 rows and 3 columns
+        //assuming HORIZONTAL board with 3 rows and 7 columns
         //imagine having an actual matrix and shifting it down one space
         for (Tile t : tiles) {
-            if (t.getCoordinate().getY()==0) tiles.remove(t);
-            else t.getCoordinate().setY(t.getCoordinate().getY()-1);
+            if (t.getCoordinate().getX()==0) tiles.remove(t);
+            else t.getCoordinate().setX(t.getCoordinate().getX()-1);
         }
     }
     //in fact, heres a method for getting the matrix directly for frontend purposes
     @Transient
     public Tile[][] getMatrix() {
-        Tile[][] matrix = new Tile[3][7]; // columns x rows
+        Tile[][] matrix = new Tile[7][7]; // columns x rows
         for (Tile t : tiles) {
-            if (t.getCoordinate().getX() < 3 && t.getCoordinate().getY() < 7)
+            if (t.getCoordinate().getX() < 7 && t.getCoordinate().getY() < 3)
                 matrix[t.getCoordinate().getX()][t.getCoordinate().getY()] = t;
         }
         return matrix;

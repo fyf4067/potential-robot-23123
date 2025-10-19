@@ -21,8 +21,6 @@ export default function AchievementEdit() {
         name: "", 
         description: "", 
         photoUrl: "", 
-        threshold: 1,
-        metric: "GAMES_PLAYED", 
         actualDescription: "" 
     }; 
     
@@ -97,17 +95,6 @@ export default function AchievementEdit() {
                         <Input type="text" required name="photoUrl" id="photoUrl" value={achievement.photoUrl || ""} onChange={handleChange} className="custom-input" /> 
                     </div> 
                     <div className="achievement-form-group"> 
-                        <Label for="metric" className="achievement-form-label"> Metric </Label> 
-                        <Input type="select" required name="metric" id="metric" value={achievement.metric || ""} onChange={handleChange} className="achievement-form-input" > 
-                            <option value="">None</option> 
-                            <option value="GAMES_PLAYED">GAMES_PLAYED</option> 
-                            <option value="VICTORIES">VICTORIES</option> 
-                            <option value="TOTAL_PLAY_TIME">TOTAL_PLAY_TIME</option> 
-                        </Input> 
-                    </div> 
-                    <div className="achievement-form-group"> 
-                        <Label for="theshold" className="achievement-form-label"> Threshold value: </Label> 
-                        <Input type="number" required name="threshold" id="threshold" value={achievement.threshold || ""} onChange={handleChange} className="achievement-form-input" /> 
                     </div> 
                     <div className="achievement-buttons"> 
                         <button className="button-save">Save</button> 
