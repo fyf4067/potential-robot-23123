@@ -19,5 +19,6 @@ INSERT INTO appusers(id,username,password,authority) VALUES (19,'mardomlop11','$
 INSERT INTO appusers(id,username,password,authority) VALUES (15,'BMG7513','$2a$10$DaS6KIEfF5CRTFrxIoGc7emY3BpZZ0.fVjwA3NiJ.BjpGNmocaS3e',2);
 INSERT INTO appusers(id, username, password,authority) VALUES (20, 'BPS2302', '$2a$10$DaS6KIEfF5CRTFrxIoGc7emY3BpZZ0.fVjwA3NiJ.BjpGNmocaS3e', 2);
 INSERT INTO appusers(id, username, password,authority) VALUES (21, 'emimetalv', '$2a$10$DaS6KIEfF5CRTFrxIoGc7emY3BpZZ0.fVjwA3NiJ.BjpGNmocaS3e', 2);
+INSERT INTO appusers(id, username, password,authority) VALUES (22, 'jack_sparrow', 'rum123', 2);
 
 INSERT into achievement(id, name, photo_Url, description) VALUES (1, 'Salva telalejana', 'https://static.wikia.nocookie.net/hollowknight/images/7/71/Sherma.png', 'Rescata a Sherma de la telaraña');

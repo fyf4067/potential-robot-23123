@@ -89,6 +89,7 @@ public class SecurityConfiguration {
                 //Player y Admin pueden acceder a su información
                 .requestMatchers("/api/v1/achievements/**").permitAll()
                 .requestMatchers("/api/v1/achievements").permitAll()
+                .requestMatchers("/api/v1/matches").permitAll()
                 // El resto denegado
                 .anyRequest().denyAll()
 			)

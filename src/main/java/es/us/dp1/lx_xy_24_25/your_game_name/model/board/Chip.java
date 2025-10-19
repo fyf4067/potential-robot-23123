@@ -3,8 +3,8 @@ package es.us.dp1.lx_xy_24_25.your_game_name.model.board;
 import java.util.List;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
-import es.us.dp1.lx_xy_24_25.your_game_name.model.player.Player;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.utils.ChipColor;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -31,7 +31,7 @@ public class Chip extends BaseEntity {
     private Coordinate coordinate;
 
     @ManyToOne
-    private Player player;
+    private User player;
 
     @ManyToOne
     private Tile tile;
