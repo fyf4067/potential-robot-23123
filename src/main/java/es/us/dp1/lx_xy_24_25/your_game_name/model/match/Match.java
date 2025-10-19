@@ -32,6 +32,7 @@ public class Match extends BaseEntity {
     private String name;
     @Column(nullable = true)
     private String password;
+    private Integer maxPlayers;
     private LocalDateTime createdAt;
     private LocalDateTime startedAt;
     private LocalDateTime finishedAt;
