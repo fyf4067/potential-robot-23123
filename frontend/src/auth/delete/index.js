@@ -23,6 +23,7 @@ const Delete = () => {
     }, []);
     const [deleteMessage, setDeleteMessage] = useState("");
     const [deleting, setDeleting] = useState(false);
+
     function sendDeleteRequest() {
         if (!window.confirm('Are you really sure you want to delete your account? This action cannot be undone.')) return;
         setDeleteMessage("");
@@ -56,6 +57,7 @@ const Delete = () => {
                     tokenService.removeUser();
                     window.alert(data.message || 'Account deleted');
                     navigate('/');
+                    window.location.reload();
                 } else {
                     const message = data.message || data.error || `Request failed (${response.status} ${response.statusText})`;
                     setDeleteMessage(message);

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import jwt_decode from "jwt-decode";
 import { ErrorBoundary } from "react-error-boundary";
@@ -16,7 +16,13 @@ import UserEditAdmin from "./admin/users/UserEditAdmin";
 import SwaggerDocs from "./public/swagger";
 import Delete from "./auth/delete";
 import MainMenu from "./mainMenu";
-import Settings from "./settings";
+import Ajustes from "./components/ajustes";
+import { AudioPlayer} from "./components/audio";
+import DeveloperList from "./developers/DeveloperList";
+import AchievementList from "./achievements/achievementList";
+import AchievementEdit from "./achievements/achievementEdit";
+import UserEdit from "./admin/users/UserEdit";
+
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -29,6 +35,10 @@ function ErrorFallback({ error, resetErrorBoundary }) {
 }
 
 function App() {
+  const [ajustesVisible, setAjustesVisible] = useState(false);
+  const [volume, setVolume] = useState(50);
+  const [volume2, setVolume2] = useState(50);
+
   const jwt = tokenService.getLocalAccessToken();
   let roles = []
   if (jwt) {
@@ -50,13 +60,20 @@ function App() {
       adminRoutes = (
         <>
           <Route path="/users" exact={true} element={<PrivateRoute><UserListAdmin /></PrivateRoute>} />
-          <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />          
+          <Route path="/users/:username" exact={true} element={<PrivateRoute><UserEditAdmin /></PrivateRoute>} />
+          <Route path="/developers" element={<DeveloperList />} />
+          <Route path="/achievements" element={<AchievementList />} />
+          <Route path="/achievements/new" element={<AchievementEdit />} />
+          <Route path="/achievements/:id" element={<AchievementEdit />} />                 
         </>)
     }
     if (role === "PLAYER") {
       ownerRoutes = (
         <>
-          
+          <Route path="/achievements" element={<AchievementList />} />
+          <Route path="/achievements/new" element={<AchievementEdit />} />
+          <Route path="/achievements/:id" element={<AchievementEdit />} />
+          <Route path="/users/edit" element={<UserEdit />} />
         </>)
     }    
   })
@@ -66,7 +83,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/mainMenu" element={<MainMenu />} />
-        <Route path="/settings" element={<Settings />} />
+        <Route path="/developers" element={<DeveloperList />} />
       </>
     )
   } else {
@@ -75,10 +92,10 @@ function App() {
         {/* <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} /> */}        
         <Route path="/logout" element={<Logout />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={<Profile volume2={volume2} />} />
         <Route path="/delete" element={<Delete />} />
         <Route path="/mainMenu" element={<MainMenu />} />
-        <Route path="/settings" element={<Settings />} />
+        <Route path="/developers" element={<DeveloperList />} />
       </>
     )
   }
@@ -86,9 +103,12 @@ function App() {
   return (
     <div>
       <ErrorBoundary FallbackComponent={ErrorFallback} >
-        <AppNavbar />
+        <AppNavbar onAjustesClick={() => setAjustesVisible(true)}/>
+        <AudioPlayer src={"http://localhost:8080/audio/MainTheme.mp3"} volume={volume} />
+        <Ajustes volume={volume} setVolume={setVolume} volume2={volume2} setVolume2={setVolume2} visible={ajustesVisible} setVisible={setAjustesVisible}/>
         <Routes>
-          <Route path="/" exact={true} element={<Home />} />
+          <Route path="/" element={<Home volume2={volume2} />} />
+          <Route path="/mainMenu" element={<MainMenu volume2={volume2} />} />
           <Route path="/plans" element={<PlanList />} />
           <Route path="/docs" element={<SwaggerDocs />} />
           {publicRoutes}

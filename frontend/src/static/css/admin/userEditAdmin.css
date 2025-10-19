@@ -1,0 +1,119 @@
+/* ===== userEditAdmin.css ===== */
+
+/* Fondo general del editor de usuarios */
+.user-edit-page {
+  background: linear-gradient(135deg, #cdf3d9 0%, #1e3a2f 100%);
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #f5f0dc;
+  font-family: 'Cinzel', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Título */
+.user-edit-page h2 {
+  font-size: 2.2rem;
+  color: #facc15;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Contenedor del formulario */
+.user-edit-form {
+  background: linear-gradient(135deg, #1e3a2f 60%); 
+  border-radius: 20px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Etiquetas */
+.user-edit-form label {
+  color: #f5f0dc;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+/* Inputs */
+.user-edit-form input,
+.user-edit-form select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid #3f3f54;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.user-edit-form input:focus,
+.user-edit-form select:focus {
+  outline: none;
+  border-color: #facc15;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Botones */
+.user-edit-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.user-edit-button {
+  flex: 1;
+  background: linear-gradient(135deg, #facc15, #eab308);
+  color: #1e1e2f;
+  border: none;
+  border-radius: 12px;
+  padding: 0.7rem 0;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+.user-edit-button:hover {
+  background: linear-gradient(135deg, #ffe478, #facc15);
+  transform: translateY(-1px);
+}
+
+/* Botón cancelar (oscuro) */
+.user-edit-button.cancel {
+  background: transparent;
+  border: 1px solid #888;
+  color: #e5e7eb;
+}
+
+.user-edit-button.cancel:hover {
+  color: #facc15;
+  border-color: #facc15;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .user-edit-form {
+    padding: 1.5rem;
+  }
+  .user-edit-page h2 {
+    font-size: 1.8rem;
+  }
+  .user-edit-button {
+    font-size: 0.9rem;
+  }
+}

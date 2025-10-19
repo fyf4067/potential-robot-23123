@@ -3,8 +3,9 @@ import { Navbar, NavbarBrand, NavLink, NavItem, Nav, NavbarToggler, Collapse } f
 import { Link } from 'react-router-dom';
 import tokenService from './services/token.service';
 import jwt_decode from "jwt-decode";
+import "./static/css/home/home.css";
 
-function AppNavbar() {
+function AppNavbar({ onAjustesClick }) {
     const [roles, setRoles] = useState([]);
     const [username, setUsername] = useState("");
     const jwt = tokenService.getLocalAccessToken();
@@ -40,64 +41,73 @@ function AppNavbar() {
     roles.forEach((role) => {
         if (role === "ADMIN") {
             adminLinks = (
-                <>                    
+                <>
                     <NavItem>
-                        <NavLink style={{ color: "white" }} tag={Link} to="/users">Users</NavLink>
+                        <NavLink  className="d-flex" style={{ color: "white" }} tag={Link} to="/users">Users</NavLink>
                     </NavItem>
                 </>
             )
-        }        
+        }
     })
 
     if (!jwt) {
         publicLinks = (
             <>
+                {
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="docs" tag={Link} to="/docs">Docs</NavLink>
                 </NavItem>
+                }
                 {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
                 </NavItem>
                 */}
                 <NavItem>
-                    <NavLink style={{ color: "white" }} id="register" tag={Link} to="/register">Register</NavLink>
+                    <NavLink className="no-select" style={{ color: "white" }} id="register" tag={Link} to="/register">Register</NavLink>
                 </NavItem>
                 <NavItem>
-                    <NavLink style={{ color: "white" }} id="login" tag={Link} to="/login">Login</NavLink>
+                    <NavLink className="no-select" style={{ color: "white" }} id="login" tag={Link} to="/login">Login</NavLink>
+                </NavItem>
+                <NavItem className="d-flex">
+                    <NavLink style={{ color: "white" }} id="ajustes" to="#" onClick={e => { e.preventDefault(); onAjustesClick(); }}>
+                        <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30, cursor: "pointer" }} />
+                    </NavLink>
                 </NavItem>
             </>
         )
     } else {
-       /* userLinks = (
-            <>
-                <NavItem>
-                    <NavLink style={{ color: "white" }} tag={Link} to="/dashboard">Dashboard</NavLink>
-                </NavItem>
-            </>
-        ) */
+        /* userLinks = (
+             <>
+                 <NavItem>
+                     <NavLink style={{ color: "white" }} tag={Link} to="/dashboard">Dashboard</NavLink>
+                 </NavItem>
+             </>
+         ) */
         userLogout = (
             <>
+                {
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="docs" tag={Link} to="/docs">Docs</NavLink>
                 </NavItem>
+                }
                 {/*
                 <NavItem>
                     <NavLink style={{ color: "white" }} id="plans" tag={Link} to="/plans">Pricing Plans</NavLink>
                 </NavItem>
                 */}
                 <NavItem className="d-flex">
-                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">{username}</NavLink>
+                    <NavLink className="no-select" style={{ color: "white" }} id="profile" tag={Link} to="/profile">{username}</NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
-                    <NavLink style={{ color: "white" }} id="profile" tag={Link} to="/profile">
+                    <NavLink className="no-select" style={{ color: "white" }} id="profile" tag={Link} to="/profile">
                         <img alt="usuario" src="/iconoUsuario.png" style={{ height: 30, width: 30 }} />
-                        </NavLink>
+                    </NavLink>
                 </NavItem>
                 <NavItem className="d-flex">
-                    <NavLink style={{ color: "white" }} id="settings" tag={Link} to="/settings">
-                        <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30 }} />
-                        </NavLink>
+                    <NavLink className="no-select" style={{ color: "white" }} id="ajustes" to="#" onClick={e => { e.preventDefault(); onAjustesClick(); }}>
+                        <img alt="ajustes" src="/ajustesIcono.png" style={{ height: 30, width: 30, cursor: "pointer" }} />
+                    </NavLink>
                 </NavItem>
             </>
         )
@@ -108,8 +118,7 @@ function AppNavbar() {
         <div>
             <Navbar expand="md" dark color="dark">
                 <NavbarBrand href="/">
-                    <img alt="logo" src="/logo1-recortado.png" style={{ height: 40, width: 70 }} />
-                    Home
+                    <img className="no-select" alt="logo" src="/logo1-recortado.png" style={{ height: 40, width: 70 }} />
                 </NavbarBrand>
                 <NavbarToggler onClick={toggleNavbar} className="ms-2" />
                 <Collapse isOpen={!collapsed} navbar>

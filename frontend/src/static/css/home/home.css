@@ -57,3 +57,16 @@
     transform: scale(1.1);
     box-shadow: 0 6px 18px rgba(0,0,0,0.4);
 }
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none; 
+  -moz-user-select: none;
+  -ms-user-select: none;     
+}
+
+.navbar-collapse {
+  align-items: unset !important;
+  flex-grow: unset !important;
+  
+}
