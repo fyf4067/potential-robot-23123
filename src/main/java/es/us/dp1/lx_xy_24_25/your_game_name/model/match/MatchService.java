@@ -25,9 +25,9 @@ public class MatchService {
 
     @Transactional
     public Match newMatch(@Valid Match newMatch) {
-        Match match = new Match();
-        match.setStatus("CREATED");
-        match.setCreatedAt(LocalDateTime.now());
-        return repo.save(match);
+        newMatch.setId(null);
+        newMatch.setStatus("CREATED");
+        newMatch.setCreatedAt(LocalDateTime.now());
+        return repo.save(newMatch);
     }
 }
