@@ -3,11 +3,16 @@ package es.us.dp1.lx_xy_24_25.your_game_name.model.match;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.player.Player;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch.PlayerMatch;
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -19,13 +24,18 @@ import lombok.Setter;
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Match extends BaseEntity {
 
+    @Column(unique = true)
+    private String name;
+    @Column(nullable = true)
+    private String password;
     private LocalDateTime createdAt;
     private LocalDateTime startedAt;
     private LocalDateTime finishedAt;
 
+    @OneToMany(mappedBy = "match", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<PlayerMatch> playerMatches;
+
     @OneToOne(cascade = CascadeType.ALL)
     private Board board;
-
-    @ManyToMany(mappedBy = "matches")
-    private List<Player> players;
 }

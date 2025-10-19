@@ -1,0 +1,63 @@
+package es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/v1/player-matches")
+@Tag(name = "Player Matches", description = "The Player-Match management API")
+@SecurityRequirement(name = "bearerAuth")
+public class PlayerMatchRestController {
+
+    private final PlayerMatchService playerMatchService;
+
+    @Autowired
+    public PlayerMatchRestController(PlayerMatchService playerMatchService) {
+        this.playerMatchService = playerMatchService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PlayerMatch>> findAll() {
+        List<PlayerMatch> allPlayerMatches = playerMatchService.findAll();
+        return new ResponseEntity<>(allPlayerMatches, HttpStatus.OK);
+    }
+
+    @GetMapping("/match/{matchId}")
+    public ResponseEntity<List<PlayerMatch>> findByMatchId(@PathVariable("matchId") int matchId) {
+        List<PlayerMatch> matchPlayers = playerMatchService.findByMatchId(matchId);
+        if (matchPlayers.isEmpty()) {
+            throw new ResourceNotFoundException("No se encontraron jugadores para la partida con id " + matchId);
+        }
+        return new ResponseEntity<>(matchPlayers, HttpStatus.OK);
+    }
+
+    @GetMapping("/wins/{name}")
+    public ResponseEntity<Long> getWinsByPlayer(@PathVariable String name) {
+        Long wins = playerMatchService.countWinsByUsername(name);
+        return ResponseEntity.ok(wins);
+    }
+
+    @GetMapping("/matches/{name}")
+    public ResponseEntity<Long> getMatchesByUsername(@PathVariable String name) {
+        Long matches = playerMatchService.countMatchesByUsername(name);
+        return ResponseEntity.ok(matches);
+    }
+
+    @GetMapping("/score/{name}")
+    public ResponseEntity<Long> sumScoreByUsername(@PathVariable String name) {
+        Long score = playerMatchService.sumScoreByUsername(name);
+        return ResponseEntity.ok(score);
+    }
+}
