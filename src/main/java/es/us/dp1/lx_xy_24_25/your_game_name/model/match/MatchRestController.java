@@ -34,6 +34,11 @@ public class MatchRestController {
 		return new ResponseEntity<>((List<Match>) matchService.getMatch(), HttpStatus.OK);
 	}
 
+  @GetMapping("/joinable")
+    public ResponseEntity<List<Match>> findAllJoinable() {
+		return new ResponseEntity<>((List<Match>) matchService.getMatchJoinable(), HttpStatus.OK);
+	}
+
       @PostMapping
       public ResponseEntity<Match> createMatch(@RequestBody @Valid Match newMatch, BindingResult br){ 
       Match result=null;
