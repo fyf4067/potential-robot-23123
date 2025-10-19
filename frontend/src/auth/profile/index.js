@@ -5,15 +5,16 @@ import { useNavigate } from 'react-router-dom';
 import tokenService from "../../services/token.service";
 import { playClickSound } from "../../components/audio";
 import getIdFromUrl from "../../util/getIdFromUrl";
+import useFetchState from "../../util/useFetchState";
 
 const Profile = ({volume2}) => {
     const [username, setUsername] = useState("");
     const navigate = useNavigate();
     const id = getIdFromUrl(2);
     console.log(id);
+    const jwt = tokenService.getLocalAccessToken();
 
     useEffect(() => {
-        const jwt = tokenService.getLocalAccessToken();
         if (jwt) {
             const decoded = jwt_decode(jwt);
             console.log(decoded);
@@ -21,7 +22,26 @@ const Profile = ({volume2}) => {
         } else {
             setUsername("Usuario");
         }
-    }, []);
+    }, [jwt]);
+
+     const winsEndpoint =
+    username && username !== "Usuario"
+      ? `/api/v1/player-matches/wins/${username}`
+      : null;
+
+    const matchesEndpoint =
+    username && username !== "Usuario"
+      ? `/api/v1/player-matches/matches/${username}`
+      : null;
+    
+    const scoreEndpoint =
+    username && username !== "Usuario"
+      ? `/api/v1/player-matches/score/${username}`
+      : null;
+
+  const [wins] = useFetchState(0, winsEndpoint, jwt);
+  const [matches] = useFetchState(0, matchesEndpoint, jwt);
+  const [score] = useFetchState(0, scoreEndpoint, jwt);
 
 const handleLogout = () => {
     navigate('/logout');
@@ -59,6 +79,10 @@ const handleDeleteAccount = () => {
                 </div>
                 <div className='profile-stats'>
                     <h1 className='no-select'>Stats</h1>
+                    <p className='no-select'>Wins: {wins}</p>
+                    <p className='no-select'>Played matches: {matches}</p>
+                    <p className='no-select'>Win percentage: {wins/matches*100 + "%"}</p>
+                    <p className='no-select'>Historical score: {score}</p>
                 </div>
             </div>
         </div>
