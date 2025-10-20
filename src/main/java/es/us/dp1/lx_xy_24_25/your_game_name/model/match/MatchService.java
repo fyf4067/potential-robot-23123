@@ -43,11 +43,11 @@ public class MatchService {
 	}
 
     @Transactional
-        public Match updateStatus(@Valid Match Match, Integer idToUpdate) {
-        Match toUpdate = findMatch(idToUpdate);
-        toUpdate.setStatus(Match.getStatus());
-        return repo.save(toUpdate);
-    }
+    public Match updateStatus(@Valid Match Match, Integer idToUpdate) {
+    Match toUpdate = findMatch(idToUpdate);
+    toUpdate.setStatus(Match.getStatus());
+    return repo.save(toUpdate);
+}
     @Transactional
         public Match updateFinishDate(Integer idToUpdate) {
         Match toUpdate = findMatch(idToUpdate);

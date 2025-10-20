@@ -65,11 +65,11 @@ public class MatchRestController {
       return new ResponseEntity<>(result,HttpStatus.CREATED);	
     }
   
-    @PutMapping("/status/{id}")
+    @PutMapping("/status/advance/{id}")
     @ResponseStatus(HttpStatus.OK)
-	  public ResponseEntity<Match> updateStatus(@PathVariable("id") Integer id,  @RequestBody @Valid Match match) {
+	  public ResponseEntity<Match> updateStatus(@PathVariable("id") Integer id) {
 		RestPreconditions.checkNotNull(matchService.findMatch(id), "Match", "ID", id);
-		return new ResponseEntity<>(this.matchService.updateStatus(match, id), HttpStatus.OK);
+		return new ResponseEntity<>(this.matchService.updateStatus(id), HttpStatus.OK);
 	}
 
   @PutMapping("/startedAt/{id}")
