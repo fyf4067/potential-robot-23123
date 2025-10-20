@@ -15,6 +15,8 @@ public interface MatchRepository extends CrudRepository<Match, Integer>{
         Optional<Match> findById(Integer id);
 
         public Match findByName(String name);
-        @Query("SELECT m FROM Match m WHERE m.password IS NULL OR m.password = ''")
+
+        
+        @Query("SELECT m FROM Match m WHERE m.status = 'CREATED'")
         public List<Match> findJoinableMatches();
 }
