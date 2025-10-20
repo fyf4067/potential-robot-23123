@@ -37,7 +37,8 @@ public class PlayerMatchService {
     }
 
     public Long sumScoreByUsername(String name) {
-        return playerMatchRepository.sumScoreByUsername(name);
+        Long sum = playerMatchRepository.sumScoreByUsername(name);
+        return sum != null ? sum : 0L;
     }
 
     @Transactional(readOnly = true)
