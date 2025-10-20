@@ -19,6 +19,7 @@ import MainMenu from "./mainMenu";
 import Ajustes from "./components/ajustes";
 import { AudioPlayer} from "./components/audio";
 import DeveloperList from "./developers/DeveloperList";
+import JoinableMatches from "./joinableMatches";
 import AchievementList from "./achievements/achievementList";
 import AchievementEdit from "./achievements/achievementEdit";
 import UserEdit from "./admin/users/UserEdit";
@@ -96,6 +97,7 @@ function App() {
         <Route path="/delete" element={<Delete />} />
         <Route path="/mainMenu" element={<MainMenu />} />
         <Route path="/developers" element={<DeveloperList />} />
+        <Route path="/joinableMatches" element={<JoinableMatches />} />
       </>
     )
   }

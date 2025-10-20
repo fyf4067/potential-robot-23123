@@ -38,7 +38,7 @@ const MainMenu = ({volume2}) => {
           </button>
           <button
             className="main-menu-btn no-select"
-            onClick={() => {playClickSound(volume2 / 100); isLogin ? navigate("/join-game") : window.alert("You must be logged in to join a game.");}}
+            onClick={() => {playClickSound(volume2 / 100); isLogin ? navigate("/joinableMatches") : window.alert("You must be logged in to join a game.");}}
           >
             Join Game
           </button>
