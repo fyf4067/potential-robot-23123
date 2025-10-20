@@ -93,6 +93,8 @@ public class SecurityConfiguration {
                 .requestMatchers("/api/v1/matches/**").permitAll()
                 .requestMatchers("/api/v1/player-matches").permitAll()
                 .requestMatchers("/api/v1/player-matches/**").permitAll()
+                .requestMatchers("/api/v1/user-achievements").permitAll()
+                .requestMatchers("/api/v1/user-achievements/**").permitAll()
                 // El resto denegado
                 .anyRequest().denyAll()
 			)
