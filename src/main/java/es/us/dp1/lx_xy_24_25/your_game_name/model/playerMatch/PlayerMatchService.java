@@ -5,6 +5,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import jakarta.validation.Valid;
+
 @Service
 public class PlayerMatchService {
 
@@ -36,4 +39,26 @@ public class PlayerMatchService {
     public Long sumScoreByUsername(String name) {
         return playerMatchRepository.sumScoreByUsername(name);
     }
+
+    @Transactional(readOnly = true)
+	public PlayerMatch findPlayerMatch(Integer id) {
+		return playerMatchRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User", "id", id));
+	}
+
+    @Transactional
+	public void deletePlayerMatch(Integer id) {
+		PlayerMatch toDelete = findPlayerMatch(id);
+		this.playerMatchRepository.delete(toDelete);
+	}
+
+    @Transactional
+    public PlayerMatch updatePlayerMatch(@Valid PlayerMatch playerMatch, Integer idToUpdate) {
+    PlayerMatch toUpdate = findPlayerMatch(idToUpdate);
+    toUpdate.setIsHisTurn(playerMatch.getIsHisTurn());
+    toUpdate.setIsSpectator(playerMatch.getIsSpectator());
+    toUpdate.setPosition(playerMatch.getPosition());
+    toUpdate.setScore(playerMatch.getScore());
+    return playerMatchRepository.save(toUpdate);
+}
+
 }

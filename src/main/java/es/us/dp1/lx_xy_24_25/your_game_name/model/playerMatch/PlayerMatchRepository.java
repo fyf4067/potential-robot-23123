@@ -1,6 +1,8 @@
 package es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch;
 
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -12,6 +14,8 @@ public interface PlayerMatchRepository extends JpaRepository<PlayerMatch, Intege
     List<PlayerMatch> findByPlayerId(Integer playerId);
 
     List<PlayerMatch> findByMatchId(Integer matchId);
+
+    Optional<PlayerMatch> findById(Integer id);
 
     @Query("SELECT COUNT(pm) FROM PlayerMatch pm WHERE pm.player.username = :username AND pm.position = 1")
     Long countWinsByUsername(@Param("username") String username);

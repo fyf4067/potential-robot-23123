@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import "../static/css/createGameModal/createGameModal.css";
 import { playClickSound } from "./audio";
+import { createGameFormInputs } from "./form/createGameFormInputs";
+import FormGenerator from "./formGenerator/formGenerator";
 
 const CreateGameModal = ({ onClose, onStart, volume }) => {
-  const [roomName, setRoomName] = useState("");
-  const [password, setPassword] = useState("");
-  const [numPlayers, setNumPlayers] = useState(2);
+  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState(null);
 
@@ -65,10 +65,6 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
   }
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <h2 className="modal-title">Create Game</h2>
-
         <div className="modal-field">
           <label htmlFor="roomName">Room Name</label>
           <input
