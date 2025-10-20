@@ -6,7 +6,7 @@ import java.util.List;
 import org.hibernate.annotations.AttributeAccessor;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
-import es.us.dp1.lx_xy_24_25.your_game_name.model.board.Tile;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.utils.TileType;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
@@ -35,11 +35,53 @@ public class Board extends BaseEntity {
     //in fact, heres a method for getting the matrix directly for frontend purposes
     @Transient
     public Tile[][] getMatrix() {
-        Tile[][] matrix = new Tile[7][7]; // columns x rows
+        Tile[][] matrix = new Tile[7][3]; // columns x rows
         for (Tile t : tiles) {
             if (t.getCoordinate().getX() < 7 && t.getCoordinate().getY() < 3)
                 matrix[t.getCoordinate().getX()][t.getCoordinate().getY()] = t;
         }
         return matrix;
+    }
+    public void moveChip(Chip chip, Tile startTile, Tile endTile, Boolean isJump){
+        //CURRENTLY DOESNT KEEP A MOVEMENT COUNT
+        if(tiles.contains(endTile)&&tiles.contains(startTile)
+        &&startTile.getChips().contains(chip)
+        &&endTile.getCapacity()<=endTile.getChips().size()
+        &&endTile.getCoordinate().getX()>=startTile.getCoordinate().getX()){
+            Tile newStartTile = startTile;
+            List<Chip> newStartChips = startTile.getChips();
+            newStartChips.remove(newStartChips.indexOf(chip));
+            newStartTile.setChips(newStartChips);
+            tiles.set(tiles.indexOf(startTile),newStartTile);
+            List<Chip> newEndChips = endTile.getChips();
+            newEndChips.add(chip);
+            Tile newEndTile = endTile;
+            newEndTile.setChips(newEndChips);
+            tiles.set(tiles.indexOf(endTile), newEndTile);
+            if(newEndTile.getType().equals(TileType.EAGLE)){
+                //EAGLE CHECK: if eagle, eat chip and turn the tile into an empty one
+                Integer ind = tiles.indexOf(newEndTile);
+                newEndTile.setType(TileType.EMPTY);
+                tiles.set(ind, newEndTile);
+                eatChip(chip);
+            } else if(newEndTile.getType().equals(TileType.BEAR)){
+                //BEAR CHECK: check if there the movement type is jump, if true, eat chip
+                if(isJump) eatChip(chip);
+            }
+        }
+    }
+    public void eatChip(Chip chip){
+        for(Tile t:tiles){
+            if(t.getChips().contains(chip)){
+                List<Chip> chips = t.getChips();
+                if(chip.getValue()<=1) chips.remove(chips.indexOf(chip));
+                else{
+                    Integer index = chips.indexOf(chip);
+                    chip.setValue(1);
+                    chips.set(index, chip);
+                }
+                t.setChips(chips);
+            }
+        }
     }
 }

@@ -94,6 +94,7 @@ public class BoardRestController {
 			throw new ResourceNotFoundException("Board with id "+id+" not found!");
         Board newBoard = boardToUpdate;
         List<Tile> tiles = newBoard.tiles;
+		for(Tile t:tiles) if(t.getCoordinate().equals(newTile.getCoordinate())) throw new BadRequestException("There is already a tile in those coordinates");
 		tiles.add(newTile);
 		if(tiles.size()>21) 
 			throw new BadRequestException("The board is full and doesn't have space for more tiles.");

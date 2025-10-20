@@ -1,5 +1,6 @@
 package es.us.dp1.lx_xy_24_25.your_game_name.model.board;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
@@ -25,6 +26,10 @@ public class Tile extends BaseEntity {
     private Integer capacity;
     private boolean isStart;
     private boolean isEnd;
+
+    public Tile(Integer capacity, TileType type, Boolean isRock, Board board){
+        this(capacity, false, false, type, 0, null, board, new ArrayList<Chip>(), new ArrayList<Adjacency>());
+    }
 
     @Enumerated(EnumType.STRING)
     private TileType type;
