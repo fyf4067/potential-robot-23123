@@ -84,4 +84,10 @@ public class PlayerMatchRestController {
     public ResponseEntity<PlayerMatch> findById(@PathVariable("id") Integer id) {
 		return new ResponseEntity<>(playerMatchService.findPlayerMatch(id), HttpStatus.OK);
 	}
+
+    @GetMapping("/countMatches/{matchId}")
+    public ResponseEntity<Long> getPlayersByMatch(@PathVariable("matchId") Integer matchId) {
+        Long wins = playerMatchService.countPlayersByMatch(matchId);
+        return ResponseEntity.ok(wins);
+    }
 }
