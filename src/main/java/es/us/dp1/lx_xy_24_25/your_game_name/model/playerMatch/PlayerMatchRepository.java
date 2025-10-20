@@ -26,4 +26,7 @@ public interface PlayerMatchRepository extends JpaRepository<PlayerMatch, Intege
     @Query("SELECT SUM(pm.score) FROM PlayerMatch pm WHERE pm.player.username = :username")
     Long sumScoreByUsername(@Param("username") String username);
 
+    @Query("SELECT COUNT(pm) FROM PlayerMatch pm WHERE pm.match.id = :matchId")
+    Long countPlayersByMatch(@Param("matchId") Integer matchId);
+
 }

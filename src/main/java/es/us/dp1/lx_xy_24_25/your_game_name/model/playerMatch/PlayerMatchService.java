@@ -61,5 +61,9 @@ public class PlayerMatchService {
     toUpdate.setScore(playerMatch.getScore());
     return playerMatchRepository.save(toUpdate);
 }
+    @Transactional(readOnly = true)
+    public Long countPlayersByMatch(Integer matchId) {
+        return playerMatchRepository.countPlayersByMatch(matchId);
+    }   
 
 }
