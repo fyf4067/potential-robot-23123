@@ -42,5 +42,6 @@ public class Match extends BaseEntity {
     private List<PlayerMatch> playerMatches;
 
     @OneToOne(cascade = CascadeType.ALL)
+    @JsonIgnore
     private Board board;
 }
