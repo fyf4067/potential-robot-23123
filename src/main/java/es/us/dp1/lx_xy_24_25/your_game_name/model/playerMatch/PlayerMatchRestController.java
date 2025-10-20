@@ -79,4 +79,9 @@ public class PlayerMatchRestController {
 		RestPreconditions.checkNotNull(playerMatchService.findPlayerMatch(id), "PlayerMatch", "ID", id);
 		return new ResponseEntity<>(this.playerMatchService.updatePlayerMatch(user, id), HttpStatus.OK);
 	}
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PlayerMatch> findById(@PathVariable("id") Integer id) {
+		return new ResponseEntity<>(playerMatchService.findPlayerMatch(id), HttpStatus.OK);
+	}
 }
