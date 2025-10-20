@@ -60,7 +60,7 @@
 .modal-field select {
   padding: 0.55rem 0.75rem;
   border-radius: 10px;
-  border: 1px solid #3f3f54;
+  border: 1px solid #22c55e;
   background: rgba(255, 255, 255, 0.05);
   color: #fff;
   font-size: 0.95rem;
@@ -126,6 +126,23 @@
 .modal-btn.secondary:hover {
   color: #facc15;
   border-color: #facc15;
+}
+
+.green-field select {
+  background: #2b4d3f;
+  border: 1px solid #22c55e;
+  color: #d4a373;
+  transition: all 0.2s ease;
+}
+
+.green-field select:focus {
+  outline: none;
+  border-color: #facc15;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.green-field label {
+  color: #ffffff;
 }
 
 /* Animaciones */
