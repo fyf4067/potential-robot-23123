@@ -2,10 +2,10 @@ import { Link, useNavigate } from "react-router-dom";
 import tokenService from "../services/token.service";
 import useFetchState from "../util/useFetchState";
 import deleteFromList from "../util/deleteFromList";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import CreateGameModal from "../components/createGameModal";
 import jwtDecode from "jwt-decode";
-import '../static/css/achievements/achievements.css';
+import '../static/css/matches/matches.css';
 import { useIsAdmin } from "../hooks/useIsAdmin";
 import { playClickSound } from "../components/audio";
 
@@ -23,7 +23,9 @@ export default function AchievementList() {
   const [visible, setVisible] = useState(false);
   const [showCreateGame, setShowCreateGame] = useState(false);
   const [volume2, setVolume2] = useState(100);
+  const [playerCounts, setPlayerCounts] = useState({});
 
+  // --- Manejo del modal de creación ---
   const handleCreateGameClick = () => {
     playClickSound(volume2 / 100);
     if (isLogin) {
@@ -42,6 +44,34 @@ export default function AchievementList() {
     navigate("/gameLobby", { state: { settings } });
   };
 
+  useEffect(() => {
+    if (matches.length > 0) {
+      const fetchPlayerCounts = async () => {
+        const counts = {};
+        for (const m of matches) {
+          try {
+            const response = await fetch(`/api/v1/player-matches/countMatches/${m.id}`, {
+              headers: {
+                Authorization: `Bearer ${jwt}`,
+              },
+            });
+            if (response.ok) {
+              const count = await response.json();
+              counts[m.id] = count;
+            } else {
+              counts[m.id] = 0;
+            }
+          } catch (error) {
+            console.error(`Error fetching player count for match ${m.id}:`, error);
+            counts[m.id] = 0;
+          }
+        }
+        setPlayerCounts(counts);
+      };
+      fetchPlayerCounts();
+    }
+  }, [matches, jwt]);
+
   return (
     <div className="achievement-page-container">
       <h1 className="achievement-title">Matches</h1>
@@ -55,19 +85,26 @@ export default function AchievementList() {
           <thead>
             <tr>
               <th className="achievement-header">Name</th>
-              <th className="achievement-header">Private</th>
+              <th className="achievement-header">Accessibility</th>
               <th className="achievement-header">Players</th>
+              <th className="achievement-header">Actions</th>
             </tr>
           </thead>
           <tbody className="achievement-row">
-            {/* Ejemplo de renderizado (puedes adaptarlo según tus datos reales) */}
             {matches.map((m) => (
               <tr key={m.id}>
                 <td className="achievement-cell">{m.name}</td>
-                <td className="achievement-cell">{m.password === null ? "Public" : "Private"}</td>
-                <td className="achievement-cell">{m.maxPlayers}</td>
                 <td className="achievement-cell">
-                    <div className="achievement-action-buttons">
+                  {m.password === null ? "Public 😊" : "Private 🔒"}
+                </td>
+                <td className="achievement-cell">
+                  {playerCounts[m.id] !== undefined
+                    ? `${playerCounts[m.id]} / ${m.maxPlayers}`
+                    : `0 / ${m.maxPlayers}`}
+                </td>
+                <td className="achievement-cell">
+                  <div className="achievement-action-buttons">
+                    {m.password === null ? (
                       <button className="button-edit">
                         <Link
                           to={`/gameLobby/${m.id}`}
@@ -76,7 +113,37 @@ export default function AchievementList() {
                           Join
                         </Link>
                       </button>
-                    </div>
+                    ) : (
+                      <button
+                        className="button-edit"
+                        onClick={() => {
+                          const password = prompt("Enter the password for this match:");
+                          if (password) {
+                            fetch(`/api/v1/matches/${m.id}/join`, {
+                              method: "POST",
+                              headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${jwt}`,
+                              },
+                              body: JSON.stringify({ password }),
+                            })
+                              .then((res) => {
+                                if (res.ok) {
+                                  navigate(`/gameLobby/${m.id}`);
+                                } else {
+                                  alert("Incorrect password or access denied.");
+                                }
+                              })
+                              .catch((err) =>
+                                console.error("Error joining private match:", err)
+                              );
+                          }
+                        }}
+                      >
+                        Join with password
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
