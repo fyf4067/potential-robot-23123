@@ -19,6 +19,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch.PlayerMatch;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.userAchievement.UserAchievement;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -41,6 +42,9 @@ public class User extends BaseEntity {
 	@OneToMany(mappedBy = "player", cascade = jakarta.persistence.CascadeType.ALL, orphanRemoval = true)
 	@JsonIgnore
     private List<PlayerMatch> playerMatches;
+
+	@OneToMany(mappedBy = "user", cascade = jakarta.persistence.CascadeType.ALL, orphanRemoval = true)
+    private List<UserAchievement> userAchievements;
 
 	public Boolean hasAuthority(String auth) {
 		return authority.getAuthority().equals(auth);

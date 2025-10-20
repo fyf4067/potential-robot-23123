@@ -99,4 +99,11 @@ class UserRestController {
 			throw new AccessDeniedException("You can't delete yourself!");
 	}
 
+	@GetMapping("id/{username}")
+	public ResponseEntity<Integer> findIdByName(@PathVariable String username) {
+    Integer id = userService.findUser(username).getId();
+    return ResponseEntity.ok(id);
+}
+
+
 }

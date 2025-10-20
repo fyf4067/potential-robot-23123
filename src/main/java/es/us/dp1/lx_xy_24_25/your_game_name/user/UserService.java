@@ -102,5 +102,9 @@ public class UserService {
 		this.userRepository.delete(toDelete);
 	}
 
+	public User findIdByUser(String username) {
+        return findIdByUser(username);
+    }
+
 
 }
