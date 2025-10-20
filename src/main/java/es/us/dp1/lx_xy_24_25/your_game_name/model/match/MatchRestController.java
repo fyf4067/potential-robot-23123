@@ -42,7 +42,6 @@ public class MatchRestController {
 		return new ResponseEntity<>((List<Match>) matchService.getMatch(), HttpStatus.OK);
 	}
 
-
   @GetMapping("/joinable")
     public ResponseEntity<List<Match>> findAllJoinable() {
 		return new ResponseEntity<>(matchService.getMatchJoinable(), HttpStatus.OK);
