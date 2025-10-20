@@ -28,5 +28,17 @@ export const formValidators = {
             return value.trim().length >= 4 && value.trim().length <= 20 && /^(?=.*[0-9])(?=.*[a-zA-Z]).+$/.test(value);
         },
         message: "The password must contain 4-20 characters and a number"
+    },
+    numberInRangeValidator: {
+        validate: (value) => {
+            return value >= 2 && value <= 5;
+        },
+        message: "The number of players must be between 2 and 5"
+    },
+    optionalPasswordValidator: {
+         validate: (value) => {
+            if (!value || value.trim() === "") return true;
+        },
+        message: "Password can be empty or can be 'A'"
     }
 }
