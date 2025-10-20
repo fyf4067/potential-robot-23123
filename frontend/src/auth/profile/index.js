@@ -83,6 +83,7 @@ const handleDeleteAccount = () => {
                     <p className='no-select'>Played matches: {matches}</p>
                     <p className='no-select'>Win percentage: {wins/matches*100 + "%"}</p>
                     <p className='no-select'>Historical score: {score}</p>
+                    <p className='no-select'>Score per match: {score/matches}</p>
                 </div>
             </div>
         </div>
