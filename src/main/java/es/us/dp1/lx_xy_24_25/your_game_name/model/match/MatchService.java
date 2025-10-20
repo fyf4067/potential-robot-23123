@@ -57,15 +57,19 @@ public class MatchService {
     return repo.save(toUpdate);
 }
     @Transactional
-    public Match updateFinishDate(Integer idToUpdate) {
-    Match toUpdate = findMatch(idToUpdate);
-    toUpdate.setFinishedAt(LocalDateTime.now());
-    return repo.save(toUpdate);
-}
+        public Match updateFinishDate(Integer idToUpdate) {
+        Match toUpdate = findMatch(idToUpdate);
+        toUpdate.setFinishedAt(LocalDateTime.now());
+        return repo.save(toUpdate);
+    }
     @Transactional
-    public Match updateStartDate(Integer idToUpdate) {
-    Match toUpdate = findMatch(idToUpdate);
-    toUpdate.setStartedAt(LocalDateTime.now());
-    return repo.save(toUpdate);
-}
+        public Match updateStartDate(Integer idToUpdate) {
+        Match toUpdate = findMatch(idToUpdate);
+        toUpdate.setStartedAt(LocalDateTime.now());
+        return repo.save(toUpdate);
+    }
+    @Transactional
+        public void deleteMatch(Integer id) {
+        repo.deleteById(id);
+    }
 }

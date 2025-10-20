@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +17,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.BadRequestException;
+import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.board.Board;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch.PlayerMatch;
 import es.us.dp1.lx_xy_24_25.your_game_name.util.RestPreconditions;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -41,7 +44,14 @@ public class MatchRestController {
 
   @GetMapping("/joinable")
     public ResponseEntity<List<Match>> findAllJoinable() {
-		return new ResponseEntity<>((List<Match>) matchService.getMatchJoinable(), HttpStatus.OK);
+		return new ResponseEntity<>(matchService.getMatchJoinable(), HttpStatus.OK);
+	}
+  @GetMapping("/{id}")
+	public ResponseEntity<Match> findMatch(@PathVariable("id") int id){
+		Match match=matchService.findMatch(id);
+		if(match==null)
+			throw new ResourceNotFoundException("Match with id "+id+" not found!");
+		return new ResponseEntity<Match>(match, HttpStatus.OK);
 	}
 
       @PostMapping
@@ -74,5 +84,10 @@ public class MatchRestController {
 		RestPreconditions.checkNotNull(matchService.findMatch(id), "Match", "ID", id);
 		return new ResponseEntity<>(this.matchService.updateFinishDate(id), HttpStatus.OK);
 	}
-
+  @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteMatch(@PathVariable("id") Integer id) {
+        findMatch(id);
+        matchService.deleteMatch(id);
+    }
 }
