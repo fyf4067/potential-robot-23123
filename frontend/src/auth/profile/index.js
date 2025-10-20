@@ -27,17 +27,17 @@ const Profile = ({volume2}) => {
      const winsEndpoint =
     username && username !== "Usuario"
       ? `/api/v1/player-matches/wins/${username}`
-      : null;
+      : 0;
 
     const matchesEndpoint =
     username && username !== "Usuario"
       ? `/api/v1/player-matches/matches/${username}`
-      : null;
+      : 0;
     
     const scoreEndpoint =
     username && username !== "Usuario"
       ? `/api/v1/player-matches/score/${username}`
-      : null;
+      : 0;
 
   const [wins] = useFetchState(0, winsEndpoint, jwt);
   const [matches] = useFetchState(0, matchesEndpoint, jwt);
@@ -81,9 +81,9 @@ const handleDeleteAccount = () => {
                     <h1 className='no-select'>Stats</h1>
                     <p className='no-select'>Wins: {wins}</p>
                     <p className='no-select'>Played matches: {matches}</p>
-                    <p className='no-select'>Win percentage: {wins/matches*100 + "%"}</p>
+                    <p className='no-select'>Win percentage: {matches === 0 ? 0 : wins/matches*100 + "%"}</p>
                     <p className='no-select'>Historical score: {score}</p>
-                    <p className='no-select'>Score per match: {score/matches}</p>
+                    <p className='no-select'>Score per match: {matches === 0 ? 0 : score/matches}</p>
                 </div>
             </div>
         </div>
