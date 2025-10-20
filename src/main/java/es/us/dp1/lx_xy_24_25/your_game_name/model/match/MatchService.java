@@ -43,9 +43,17 @@ public class MatchService {
 	}
 
     @Transactional
-    public Match updateStatus(@Valid Match Match, Integer idToUpdate) {
+    public Match updateStatus(Integer idToUpdate) {
     Match toUpdate = findMatch(idToUpdate);
-    toUpdate.setStatus(Match.getStatus());
+    if (toUpdate.getStatus() == null)
+        throw new IllegalArgumentException("Status cannot be null");
+    if (toUpdate.getStatus() == "CREATED") {
+        toUpdate.setStatus("ONGOING");
+    } else if (toUpdate.getStatus() == "ONGOING") {
+        toUpdate.setStatus("FINISHED");
+    } else {
+        throw new IllegalArgumentException("Invalid status transition");
+    }
     return repo.save(toUpdate);
 }
     @Transactional
