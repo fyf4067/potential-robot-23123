@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../static/css/createGameModal/createGameModal.css";
 import { playClickSound } from "./audio";
 
@@ -9,26 +10,26 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
   const [error, setError] = useState("");
   const [message, setMessage] = useState(null);
 
+  const navigate = useNavigate();
+
   async function handleSubmit() {
     playClickSound?.(volume);
 
-    const values = { roomName, password, numPlayers };
-
-    const numPlayersInt = Number(values.numPlayers);
+    const numPlayersInt = Number(numPlayers);
 
     if (Number.isNaN(numPlayersInt) || numPlayersInt < 2 || numPlayersInt > 5) {
       setError("The number of players must be between 2 and 5.");
       return;
     }
 
-    if (!values.roomName?.trim()) {
+    if (!roomName.trim()) {
       setError("Please enter a room name.");
       return;
     }
 
     const reqBody = {
-      name: values.roomName.trim(),
-      password: values.password?.trim() || null,
+      name: roomName.trim(),
+      password: password?.trim() || null,
       maxPlayers: numPlayersInt,
     };
 
@@ -42,13 +43,14 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
         body: JSON.stringify(reqBody),
       });
 
-      if (response.status !== 200 && response.status !== 201) {
+      if (!response.ok) {
         throw new Error("Invalid match creation attempt");
       }
 
       const data = await response.json();
-      console.log("Match creado:", data);
+      console.log("Match created:", data);
 
+      // 🔊 Notifica al componente padre si es necesario
       onStart?.({
         roomName: reqBody.name,
         password: reqBody.password,
@@ -56,8 +58,8 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
         serverData: data,
       });
 
-      // Redirige al listado de partidas
-      window.location.href = "/matches";
+      // ✅ Redirige usando React Router (sin recargar la app)
+      navigate(`/gameLobby/${data.id}`);
     } catch (err) {
       console.error(err);
       setMessage(err.message || "Error creating match");

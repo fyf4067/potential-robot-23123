@@ -72,7 +72,7 @@ export default function AchievementList() {
                         </Link>
                       </button>
                       <button
-                        className="button-delete"
+                        className="button-edit"
                         onClick={() =>
                           deleteFromList(
                             `/api/v1/achievements/${a.id}`,

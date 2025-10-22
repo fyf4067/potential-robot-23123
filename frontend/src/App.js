@@ -23,6 +23,7 @@ import JoinableMatches from "./joinableMatches";
 import AchievementList from "./achievements/achievementList";
 import AchievementEdit from "./achievements/achievementEdit";
 import UserEdit from "./admin/users/UserEdit";
+import GameLobby from "./gameLobby";
 
 
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -98,6 +99,7 @@ function App() {
         <Route path="/mainMenu" element={<MainMenu />} />
         <Route path="/developers" element={<DeveloperList />} />
         <Route path="/joinableMatches" element={<JoinableMatches />} />
+        <Route path="/gameLobby/:id" element={<GameLobby />} />
       </>
     )
   }

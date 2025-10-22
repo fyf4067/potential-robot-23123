@@ -1,9 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import tokenService from "../services/token.service";
 import useFetchState from "../util/useFetchState";
-import deleteFromList from "../util/deleteFromList";
 import { useState, useEffect } from "react";
 import CreateGameModal from "../components/createGameModal";
+import JoinPasswordModal from "../components/joinPasswordModal";
 import jwtDecode from "jwt-decode";
 import '../static/css/matches/matches.css';
 import { useIsAdmin } from "../hooks/useIsAdmin";
@@ -25,7 +25,7 @@ export default function AchievementList() {
   const [volume2, setVolume2] = useState(100);
   const [playerCounts, setPlayerCounts] = useState({});
 
-  // --- Manejo del modal de creación ---
+  // --- Modal de creación de partida ---
   const handleCreateGameClick = () => {
     playClickSound(volume2 / 100);
     if (isLogin) {
@@ -44,6 +44,40 @@ export default function AchievementList() {
     navigate("/gameLobby", { state: { settings } });
   };
 
+  // --- Modal para unirse con contraseña ---
+  const [showJoinModal, setShowJoinModal] = useState(false);
+  const [selectedMatch, setSelectedMatch] = useState(null);
+
+  const handleJoinPrivateClick = (match) => {
+    setSelectedMatch(match);
+    setShowJoinModal(true);
+  };
+
+  const handleConfirmJoin = (password) => {
+    if (!selectedMatch) return;
+    fetch(`/api/v1/matches/${selectedMatch.id}/join`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${jwt}`,
+      },
+      body: JSON.stringify({ password }),
+    })
+      .then((res) => {
+        if (res.ok) {
+          navigate(`/gameLobby/${selectedMatch.id}`);
+        } else {
+          alert("Incorrect password or access denied.");
+        }
+      })
+      .catch((err) => console.error("Error joining private match:", err))
+      .finally(() => {
+        setShowJoinModal(false);
+        setSelectedMatch(null);
+      });
+  };
+
+  // --- Obtener número de jugadores ---
   useEffect(() => {
     if (matches.length > 0) {
       const fetchPlayerCounts = async () => {
@@ -73,75 +107,71 @@ export default function AchievementList() {
   }, [matches, jwt]);
 
   return (
-    <div className="achievement-page-container">
-      <h1 className="achievement-title">Matches</h1>
+    <div className="matches-page-container">
+      <h1 className="matches-title">Matches</h1>
 
       <button className="button-create" onClick={handleCreateGameClick}>
         Create Game
       </button>
 
-      <div className="achievement-table-container">
-        <table className="achievement-table">
+      <div className="matches-table-container">
+        <table className="matches-table">
           <thead>
             <tr>
-              <th className="achievement-header">Name</th>
-              <th className="achievement-header">Accessibility</th>
-              <th className="achievement-header">Players</th>
-              <th className="achievement-header">Actions</th>
+              <th className="matches-header">Name</th>
+              <th className="matches-header">Accessibility</th>
+              <th className="matches-header">Players</th>
+              <th className="matches-header">Actions</th>
             </tr>
           </thead>
-          <tbody className="achievement-row">
+          <tbody className="matches-row">
             {matches.map((m) => (
               <tr key={m.id}>
-                <td className="achievement-cell">{m.name}</td>
-                <td className="achievement-cell">
-                  {m.password === null ? "Public 😊" : "Private 🔒"}
+                <td className="matches-cell">{m.name}</td>
+                <td className="matches-cell">
+                  {m.password === null ? "Public 🌎" : "Private 🔒"}
                 </td>
-                <td className="achievement-cell">
+                <td className="matches-cell">
                   {playerCounts[m.id] !== undefined
                     ? `${playerCounts[m.id]} / ${m.maxPlayers}`
                     : `0 / ${m.maxPlayers}`}
                 </td>
-                <td className="achievement-cell">
-                  <div className="achievement-action-buttons">
+                <td className="matches-cell">
+                  <div className="matches-action-buttons">
                     {m.password === null ? (
-                      <button className="button-edit">
-                        <Link
-                          to={`/gameLobby/${m.id}`}
-                          className="achievement-link"
+                      <>
+                        <button className="button-edit">
+                          <Link
+                            to={`/gameLobby/${m.id}`}
+                            className="matches-link"
+                          >
+                            Join
+                          </Link>
+                        </button>
+                        <button className="button-edit">
+                          <Link
+                            to={`/spectate/${m.id}`}
+                            className="matches-link"
+                          >
+                            Spectate 👀
+                          </Link>
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          className="button-edit"
+                          onClick={() => handleJoinPrivateClick(m)}
                         >
                           Join
-                        </Link>
-                      </button>
-                    ) : (
-                      <button
-                        className="button-edit"
-                        onClick={() => {
-                          const password = prompt("Enter the password for this match:");
-                          if (password) {
-                            fetch(`/api/v1/matches/${m.id}/join`, {
-                              method: "POST",
-                              headers: {
-                                "Content-Type": "application/json",
-                                Authorization: `Bearer ${jwt}`,
-                              },
-                              body: JSON.stringify({ password }),
-                            })
-                              .then((res) => {
-                                if (res.ok) {
-                                  navigate(`/gameLobby/${m.id}`);
-                                } else {
-                                  alert("Incorrect password or access denied.");
-                                }
-                              })
-                              .catch((err) =>
-                                console.error("Error joining private match:", err)
-                              );
-                          }
-                        }}
-                      >
-                        Join with password
-                      </button>
+                        </button>
+                        <button
+                          className="button-edit"
+                          onClick={() => navigate(`/spectate/${m.id}`)}
+                        >
+                          Spectate 👀
+                        </button>
+                      </>
                     )}
                   </div>
                 </td>
@@ -150,6 +180,13 @@ export default function AchievementList() {
           </tbody>
         </table>
       </div>
+
+      {showJoinModal && (
+        <JoinPasswordModal
+          onClose={() => setShowJoinModal(false)}
+          onConfirm={handleConfirmJoin}
+        />
+      )}
 
       {showCreateGame && (
         <CreateGameModal
