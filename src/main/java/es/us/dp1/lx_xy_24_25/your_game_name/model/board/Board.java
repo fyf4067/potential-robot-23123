@@ -1,6 +1,7 @@
 package es.us.dp1.lx_xy_24_25.your_game_name.model.board;
 
 import java.beans.Transient;
+import java.util.Iterator;
 import java.util.List;
 
 import org.hibernate.annotations.AttributeAccessor;
@@ -23,13 +24,20 @@ public class Board extends BaseEntity {
 
     @OneToMany(mappedBy = "board", cascade = CascadeType.ALL, orphanRemoval = true)
     List<Tile> tiles;
-
+    public Board(List<Tile> tiles){
+        this.tiles=tiles;
+    }
     public void advanceBoard() {
         //assuming HORIZONTAL board with 3 rows and 7 columns
         //imagine having an actual matrix and shifting it down one space
-        for (Tile t : tiles) {
-            if (t.getCoordinate().getX()==0) tiles.remove(t);
-            else t.getCoordinate().setX(t.getCoordinate().getX()-1);
+        Iterator<Tile> iterator = tiles.iterator();
+        while (iterator.hasNext()) {
+            Tile tile = iterator.next();
+            if (tile.getCoordinate().getX() == 0) {
+                iterator.remove();
+            } else {
+                tile.getCoordinate().setX(tile.getCoordinate().getX() - 1);
+            }
         }
     }
     //in fact, heres a method for getting the matrix directly for frontend purposes

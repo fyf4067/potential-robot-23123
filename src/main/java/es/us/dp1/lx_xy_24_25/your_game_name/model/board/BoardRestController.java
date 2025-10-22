@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.BadRequestException;
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.board.Tile;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.dto.MoveChipDTO;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
@@ -71,18 +72,15 @@ public class BoardRestController {
 	}
     @PutMapping("/{id}/advance")
 	public ResponseEntity<Void> advanceBoard(BindingResult br,@PathVariable("id") int id) {
-		Board boardToUpdate=this.findBoard(id).getBody();
-        if(boardToUpdate==null)
+		Board board=this.findBoard(id).getBody();
+        if(board==null)
 			throw new ResourceNotFoundException("Board with id "+id+" not found!");
-        Board newBoard = boardToUpdate;
-        newBoard.advanceBoard();
 		if(br.hasErrors())
 			throw new BadRequestException(br.getAllErrors());		
-		else if(newBoard.getId()==null || !newBoard.getId().equals(id))
+		else if(board.getId()==null || !board.getId().equals(id))
 			throw new BadRequestException("Board id is not consistent with resource URL:"+id);
 		else{
-			BeanUtils.copyProperties(newBoard, boardToUpdate, "id");
-			boardService.saveBoard(boardToUpdate);
+			boardService.advanceBoard(id);
 		}			
 		return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 	}
@@ -116,4 +114,16 @@ public class BoardRestController {
 		boardService.deleteBoardById(id);
 		return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 	}
+
+	@PutMapping("/{id}/moveChip")
+	public ResponseEntity<Void> moveChip(@PathVariable("id") Integer id, @RequestBody MoveChipDTO dto){
+		try{
+			boardService.moveChip(id, dto.getChip(), dto.getStartTile(), dto.getEndTile(), dto.getIsJump());
+		}catch(IllegalArgumentException e){
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
+		return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+	}
+
+	//TODO EAT CHIP(and lie)
 }
