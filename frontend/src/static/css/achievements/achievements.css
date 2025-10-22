@@ -86,6 +86,14 @@
     -ms-user-drag: none;
 }
 
+.button-delete:hover
+.button-edit:hover,
+.button-create:hover {
+  background: linear-gradient(90deg, #ffe189, #f89b63) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 12px rgba(247, 207, 109, 0.6), 0 0 20px rgba(215, 130, 84, 0.4) !important;
+}
+
 .button-create{
     margin-top: 20px;
 }

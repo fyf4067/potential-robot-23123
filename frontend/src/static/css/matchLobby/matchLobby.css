@@ -1,0 +1,70 @@
+.lobby-container{
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.lobby-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1rem;
+}
+
+.players-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 1rem 0;
+}
+
+.player-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0.6rem 0.8rem;
+  border-bottom:1px solid #f0f0f0;
+}
+
+.player-ready{
+  background: linear-gradient(90deg, #e6ffef, #f0fff5);
+}
+
+.player-name{
+  font-weight:600;
+}
+
+.player-actions{
+  display:flex;
+  gap:0.6rem;
+  align-items:center;
+}
+
+.player-status{
+  font-size:0.9rem;
+  color:#666;
+}
+
+.small-btn{
+  padding:0.3rem 0.6rem;
+  background:#eee;
+  border-radius:4px;
+  border:1px solid #ddd;
+  cursor:pointer;
+}
+
+.primary-btn{
+  padding:0.6rem 1rem;
+  background:#23c483;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.lobby-footer{
+  display:flex;
+  justify-content:center;
+}
