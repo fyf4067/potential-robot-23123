@@ -1,11 +1,17 @@
 package es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.match.Match;
+import es.us.dp1.lx_xy_24_25.your_game_name.model.match.MatchRepository;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 
 @Service
@@ -22,6 +28,13 @@ public class PlayerMatchService {
     public List<PlayerMatch> findAll() {
         return playerMatchRepository.findAll();
     }
+
+    @Autowired
+    private UserRepository playerRepository;
+
+    @Autowired
+    private MatchRepository matchRepository;
+
 
     @Transactional(readOnly = true)
     public List<PlayerMatch> findByMatchId(Integer matchId) {
@@ -65,5 +78,20 @@ public class PlayerMatchService {
     public Long countPlayersByMatch(Integer matchId) {
         return playerMatchRepository.countPlayersByMatch(matchId);
     }   
+
+    @Transactional
+     public PlayerMatch newPlayerMatch(PlayerMatch playerMatch) {
+        User player = playerRepository.findById(playerMatch.getPlayer().getId())
+            .orElseThrow(() -> new EntityNotFoundException("Player not found"));
+        Match match = matchRepository.findById(playerMatch.getMatch().getId())
+            .orElseThrow(() -> new EntityNotFoundException("Match not found"));
+        playerMatch.setPlayer(player);
+        playerMatch.setMatch(match);
+        playerMatch.setIsHisTurn(false);
+        playerMatch.setIsSpectator(false);
+        playerMatch.setScore(0);
+        playerMatch.setPosition(null);
+        return playerMatchRepository.save(playerMatch);
+    }
 
 }
