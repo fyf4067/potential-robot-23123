@@ -87,8 +87,8 @@ public class PlayerMatchRestController {
 	}
 
     @GetMapping("/countMatches/{matchId}")
-    public ResponseEntity<Long> getPlayersByMatch(@PathVariable("matchId") Integer matchId) {
-        Long wins = playerMatchService.countPlayersByMatch(matchId);
+    public ResponseEntity<Integer> getPlayersByMatch(@PathVariable("matchId") Integer matchId) {
+        Integer wins = playerMatchService.countPlayersByMatch(matchId);
         return ResponseEntity.ok(wins);
     }
 
@@ -117,4 +117,16 @@ public class PlayerMatchRestController {
 	public ResponseEntity<PlayerMatch> changeSpectate(@PathVariable("matchId") Integer matchId, @PathVariable("playerId") Integer playerId) {
 		return new ResponseEntity<>(this.playerMatchService.updateSpectator(playerId, matchId), HttpStatus.OK);
 	}
+
+    @GetMapping("/match/{matchId}/players")
+    public ResponseEntity<List<String>> getNonSpectatorPlayers(@PathVariable("matchId") Integer matchId) {
+    List<String> usernames = playerMatchService.getNonSpectatorUsernamesByMatchId(matchId);
+
+    if (usernames.isEmpty()) {
+        throw new ResourceNotFoundException("No players found for this id: " + matchId);
+    }
+
+    return ResponseEntity.ok(usernames);
+}
+
 }

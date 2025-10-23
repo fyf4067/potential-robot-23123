@@ -78,8 +78,8 @@ public class PlayerMatchService {
     return playerMatchRepository.save(toUpdate);
 }
     @Transactional(readOnly = true)
-    public Long countPlayersByMatch(Integer matchId) {
-        return playerMatchRepository.countPlayersByMatch(matchId);
+    public Integer countPlayersByMatch(Integer matchId) {
+        return playerMatchRepository.findNonSpectatorUsernamesByMatchId(matchId).size();
     }   
 
     @Transactional
@@ -120,6 +120,11 @@ public class PlayerMatchService {
     toUpdate.setIsSpectator(!toUpdate.getIsSpectator());
     return playerMatchRepository.save(toUpdate);
     }
+
+    @Transactional(readOnly = true)
+    public List<String> getNonSpectatorUsernamesByMatchId(Integer matchId) {
+        return playerMatchRepository.findNonSpectatorUsernamesByMatchId(matchId);
+}
 
 
 }
