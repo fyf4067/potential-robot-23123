@@ -105,4 +105,16 @@ public class PlayerMatchRestController {
         playerMatchService.deletePlayerMatch(toDelete.getId());
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/turn/{matchId}/{playerId}")
+	@ResponseStatus(HttpStatus.OK)
+	public ResponseEntity<PlayerMatch> changeTurn(@PathVariable("matchId") Integer matchId, @PathVariable("playerId") Integer playerId) {
+		return new ResponseEntity<>(this.playerMatchService.updateTurn(playerId, matchId), HttpStatus.OK);
+	}
+
+    @PutMapping("/spectate/{matchId}/{playerId}")
+	@ResponseStatus(HttpStatus.OK)
+	public ResponseEntity<PlayerMatch> changeSpectate(@PathVariable("matchId") Integer matchId, @PathVariable("playerId") Integer playerId) {
+		return new ResponseEntity<>(this.playerMatchService.updateSpectator(playerId, matchId), HttpStatus.OK);
+	}
 }
