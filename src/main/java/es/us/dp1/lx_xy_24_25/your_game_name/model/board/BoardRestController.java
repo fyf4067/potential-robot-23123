@@ -70,6 +70,8 @@ public class BoardRestController {
 		}			
 		return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 	}
+
+	//eventually phase it out so that board advances itself and we don't need the api call
     @PutMapping("/{id}/advance")
 	public ResponseEntity<Void> advanceBoard(BindingResult br,@PathVariable("id") int id) {
 		Board board=this.findBoard(id).getBody();
@@ -117,6 +119,10 @@ public class BoardRestController {
 
 	@PutMapping("/{id}/moveChip")
 	public ResponseEntity<Void> moveChip(@PathVariable("id") Integer id, @RequestBody MoveChipDTO dto){
+        /*CONSIDER USING IDS IN PETITION INSTEAD OF CONSTRUCTED ITEMS
+        Chip chip = chipRepository.findById(chipId).orElseThrow(...);
+        Tile startTile = tileRepository.findById(startTileId).orElseThrow(...);
+        Tile endTile = tileRepository.findById(endTileId).orElseThrow(...);*/
 		try{
 			boardService.moveChip(id, dto.getChip(), dto.getStartTile(), dto.getEndTile(), dto.getIsJump());
 		}catch(IllegalArgumentException e){
@@ -124,6 +130,4 @@ public class BoardRestController {
 		}
 		return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 	}
-
-	//TODO EAT CHIP(and lie)
 }

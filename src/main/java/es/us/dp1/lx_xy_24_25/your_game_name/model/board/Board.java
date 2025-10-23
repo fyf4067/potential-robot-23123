@@ -82,6 +82,7 @@ public class Board extends BaseEntity {
         for(Tile t:tiles){
             if(t.getChips().contains(chip)){
                 List<Chip> chips = t.getChips();
+                //PREVENTS NEGATIVE INTEGERS AND SOLVES CHIPS WITH MORE FISH THAN POSSIBLE
                 if(chip.getValue()<=1) chips.remove(chips.indexOf(chip));
                 else{
                     Integer index = chips.indexOf(chip);
