@@ -33,9 +33,6 @@ public class Chip extends BaseEntity {
     @ManyToOne
     private User player;
 
-    @ManyToOne
-    private Tile tile;
-
     @OneToMany(mappedBy = "chip", cascade = CascadeType.ALL)
     private List<Movement> movements;
 }

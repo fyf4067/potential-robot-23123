@@ -9,6 +9,7 @@ import org.hibernate.annotations.AttributeAccessor;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.BaseEntity;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.utils.TileType;
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
@@ -22,10 +23,15 @@ import lombok.Setter;
 public class Board extends BaseEntity {
     private String type;
 
-    @OneToMany(mappedBy = "board", cascade = CascadeType.ALL, orphanRemoval = true)
+    //TODO player list (depending on match), movement count, round and turn control
+    @OneToMany(targetEntity = Tile.class, cascade = CascadeType.ALL, orphanRemoval = true)
     List<Tile> tiles;
+    
+    @ElementCollection
+    List<Tile> deck;
+
     public Board(List<Tile> tiles){
-        this.tiles=tiles;
+        this.deck=tiles;
     }
     public void advanceBoard() {
         //assuming HORIZONTAL board with 3 rows and 7 columns
@@ -50,6 +56,8 @@ public class Board extends BaseEntity {
         }
         return matrix;
     }
+
+    //consider moving these methods to board service
     public void moveChip(Chip chip, Tile startTile, Tile endTile, Boolean isJump){
         //CURRENTLY DOESNT KEEP A MOVEMENT COUNT
         if(tiles.contains(endTile)&&tiles.contains(startTile)

@@ -22,40 +22,40 @@ public class Deck {
         //This means 9 complete board rows plus a final row of 2 to make space for end tiles 
         List<Tile> res = new ArrayList<Tile>();
         //7 basic tiles
-        res.add(new Tile(boardCapacity, TileType.EMPTY, false, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, false, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, false, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, false, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, false, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, false, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, false, board));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, false));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, false));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, false));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, false));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, false));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, false));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, false));
         //3 bear tiles
-        res.add(new Tile(boardCapacity, TileType.BEAR, true, board));
-        res.add(new Tile(boardCapacity, TileType.BEAR, true, board));
-        res.add(new Tile(boardCapacity, TileType.BEAR, true, board));
+        res.add(new Tile(boardCapacity, TileType.BEAR, true));
+        res.add(new Tile(boardCapacity, TileType.BEAR, true));
+        res.add(new Tile(boardCapacity, TileType.BEAR, true));
         //5 eagle tiles
-        res.add(new Tile(boardCapacity, TileType.EAGLE, false, board));
-        res.add(new Tile(boardCapacity, TileType.EAGLE, false, board));
-        res.add(new Tile(boardCapacity, TileType.EAGLE, false, board));
-        res.add(new Tile(boardCapacity, TileType.EAGLE, false, board));
-        res.add(new Tile(boardCapacity, TileType.EAGLE, false, board));
+        res.add(new Tile(boardCapacity, TileType.EAGLE, false));
+        res.add(new Tile(boardCapacity, TileType.EAGLE, false));
+        res.add(new Tile(boardCapacity, TileType.EAGLE, false));
+        res.add(new Tile(boardCapacity, TileType.EAGLE, false));
+        res.add(new Tile(boardCapacity, TileType.EAGLE, false));
         //5 heron tiles
-        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false, board));
-        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false, board));
-        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false, board));
-        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false, board));
-        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false, board));
+        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false));
+        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false));
+        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false));
+        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false));
+        res.add(new Tile(boardCapacity, TileType.BLUEHERON, false));
         //5 rock tiles
-        res.add(new Tile(boardCapacity, TileType.ROCK, false, board));
-        res.add(new Tile(boardCapacity, TileType.ROCK, false, board));
-        res.add(new Tile(boardCapacity, TileType.ROCK, false, board));
-        res.add(new Tile(boardCapacity, TileType.ROCK, false, board));
-        res.add(new Tile(boardCapacity, TileType.ROCK, false, board));
+        res.add(new Tile(boardCapacity, TileType.ROCK, false));
+        res.add(new Tile(boardCapacity, TileType.ROCK, false));
+        res.add(new Tile(boardCapacity, TileType.ROCK, false));
+        res.add(new Tile(boardCapacity, TileType.ROCK, false));
+        res.add(new Tile(boardCapacity, TileType.ROCK, false));
         //4 wall tiles
-        res.add(new Tile(boardCapacity, TileType.EMPTY, true, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, true, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, true, board));
-        res.add(new Tile(boardCapacity, TileType.EMPTY, true, board));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, true));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, true));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, true));
+        res.add(new Tile(boardCapacity, TileType.EMPTY, true));
         Collections.shuffle(res);
         return res;
     }
