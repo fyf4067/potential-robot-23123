@@ -26,10 +26,11 @@ public interface PlayerMatchRepository extends JpaRepository<PlayerMatch, Intege
     @Query("SELECT SUM(pm.score) FROM PlayerMatch pm WHERE pm.player.username = :username")
     Long sumScoreByUsername(@Param("username") String username);
 
-    @Query("SELECT COUNT(pm) FROM PlayerMatch pm WHERE pm.match.id = :matchId")
-    Long countPlayersByMatch(@Param("matchId") Integer matchId);
-
     @Query("SELECT pm FROM PlayerMatch pm WHERE pm.match.id = :matchId AND pm.player.id = :playerId")
     Optional<PlayerMatch> findByMatchIdAndPlayerId(@Param("matchId") Integer matchId, @Param("playerId") Integer playerId);
+
+    @Query("SELECT pm.player.username FROM PlayerMatch pm WHERE pm.match.id = :matchId AND pm.isSpectator = false")
+    List<String> findNonSpectatorUsernamesByMatchId(@Param("matchId") Integer matchId);
+
 
 }
