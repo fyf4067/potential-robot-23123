@@ -140,22 +140,12 @@ export default function AchievementList() {
                   <div className="matches-action-buttons">
                     {m.password === null ? (
                       <>
-                        <button className="button-edit">
-                          <Link
-                            to={`/gameLobby/${m.id}`}
-                            className="matches-link"
-                          >
-                            Join
-                          </Link>
-                        </button>
-                        <button className="button-edit">
-                          <Link
-                            to={`/spectate/${m.id}`}
-                            className="matches-link"
-                          >
-                            Spectate 👀
-                          </Link>
-                        </button>
+                        <Link to={`/gameLobby/${m.id}`} className="button-edit">
+                          Join
+                        </Link>
+                        <Link to={`/spectate/${m.id}`} className="button-edit">
+                          Spectate 👀
+                        </Link>
                       </>
                     ) : (
                       <>
@@ -165,12 +155,9 @@ export default function AchievementList() {
                         >
                           Join
                         </button>
-                        <button
-                          className="button-edit"
-                          onClick={() => navigate(`/spectate/${m.id}`)}
-                        >
+                        <Link to={`/spectate/${m.id}`} className="button-edit">
                           Spectate 👀
-                        </button>
+                        </Link>
                       </>
                     )}
                   </div>

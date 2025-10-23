@@ -82,6 +82,7 @@
   -webkit-user-drag: none;
   -moz-user-drag: none;
   -ms-user-drag: none;
+  text-decoration: none;
 }
 
 .button-create {

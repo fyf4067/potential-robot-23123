@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from "react";
 import '../static/css/matchLobby/matchLobby.css';
 
-// Simple GameLobby component
-// Props (optional):
-// - players: initial array of { id, name, ready }
-// - currentUserId: id of the local user
 
 export default function GameLobby({ players: initialPlayers = null, currentUserId = null }) {
   const [players, setPlayers] = useState(
@@ -15,7 +11,6 @@ export default function GameLobby({ players: initialPlayers = null, currentUserI
     ]
   );
 
-  // If no currentUserId provided, use the first player as current
   const effectiveCurrentUserId = currentUserId ?? players[0]?.id;
 
   useEffect(() => {
