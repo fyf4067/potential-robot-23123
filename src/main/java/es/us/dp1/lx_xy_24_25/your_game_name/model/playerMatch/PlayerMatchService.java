@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import es.us.dp1.lx_xy_24_25.your_game_name.exceptions.ResourceNotFoundException;
 import es.us.dp1.lx_xy_24_25.your_game_name.model.match.Match;
@@ -92,6 +93,12 @@ public class PlayerMatchService {
         playerMatch.setScore(0);
         playerMatch.setPosition(null);
         return playerMatchRepository.save(playerMatch);
+    }
+
+    @Transactional
+    public PlayerMatch findByMatchIdAndPlayerId(Integer matchId, Integer playerId) {
+        return playerMatchRepository.findByMatchIdAndPlayerId(matchId, playerId)
+                .orElseThrow(() -> new ResourceNotFoundException("PlayerMatch", "matchId and playerId", matchId + " and " + playerId));
     }
 
 }

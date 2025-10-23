@@ -29,4 +29,7 @@ public interface PlayerMatchRepository extends JpaRepository<PlayerMatch, Intege
     @Query("SELECT COUNT(pm) FROM PlayerMatch pm WHERE pm.match.id = :matchId")
     Long countPlayersByMatch(@Param("matchId") Integer matchId);
 
+    @Query("SELECT pm FROM PlayerMatch pm WHERE pm.match.id = :matchId AND pm.player.id = :playerId")
+    Optional<PlayerMatch> findByMatchIdAndPlayerId(@Param("matchId") Integer matchId, @Param("playerId") Integer playerId);
+
 }
