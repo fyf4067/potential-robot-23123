@@ -98,4 +98,11 @@ public class PlayerMatchRestController {
 		PlayerMatch savedPlayerMatch = playerMatchService.newPlayerMatch(playerMatch);
 		return new ResponseEntity<>(savedPlayerMatch, HttpStatus.CREATED);
 	}
+
+    @DeleteMapping("/match/{matchId}/player/{playerId}")
+    public ResponseEntity<Void> deleteByMatchIdAndPlayerId(@PathVariable("matchId") Integer matchId, @PathVariable("playerId") Integer playerId) {
+        PlayerMatch toDelete = playerMatchService.findByMatchIdAndPlayerId(matchId, playerId);
+        playerMatchService.deletePlayerMatch(toDelete.getId());
+        return ResponseEntity.noContent().build();
+    }
 }
