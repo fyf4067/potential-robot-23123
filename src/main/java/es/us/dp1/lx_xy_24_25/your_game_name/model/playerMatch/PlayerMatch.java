@@ -8,13 +8,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 @Entity
-@Table(name = "player_match")
+@Table(name = "player_match",
+    uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"match_id", "player_id"})
+    })
 public class PlayerMatch extends BaseEntity {
 
     Boolean isHisTurn;

@@ -2,6 +2,8 @@ package es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -100,5 +102,24 @@ public class PlayerMatchService {
         return playerMatchRepository.findByMatchIdAndPlayerId(matchId, playerId)
                 .orElseThrow(() -> new ResourceNotFoundException("PlayerMatch", "matchId and playerId", matchId + " and " + playerId));
     }
+
+    @Transactional
+    public PlayerMatch updateTurn(Integer playerId, Integer matchId) {
+    PlayerMatch toUpdate = playerMatchRepository.findByMatchIdAndPlayerId(matchId, playerId)
+        .orElseThrow(() -> new ResourceNotFoundException("PlayerMatch", "matchId and playerId", matchId + " and " + playerId));
+
+    toUpdate.setIsHisTurn(!toUpdate.getIsHisTurn());
+    return playerMatchRepository.save(toUpdate);
+    }
+
+    @Transactional
+    public PlayerMatch updateSpectator(Integer playerId, Integer matchId) {
+    PlayerMatch toUpdate = playerMatchRepository.findByMatchIdAndPlayerId(matchId, playerId)
+        .orElseThrow(() -> new ResourceNotFoundException("PlayerMatch", "matchId and playerId", matchId + " and " + playerId));
+
+    toUpdate.setIsSpectator(!toUpdate.getIsSpectator());
+    return playerMatchRepository.save(toUpdate);
+    }
+
 
 }
