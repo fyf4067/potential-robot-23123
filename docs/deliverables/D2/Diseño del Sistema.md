@@ -1,24 +1,51 @@
 # Documento de diseño del sistema
 **Asignatura:** Diseño y Pruebas (Grado en Ingeniería del Software, Universidad de Sevilla)  
-**Curso académico:** <!-- p.ej., 2025/2026 -->  
-**Grupo/Equipo:** <!-- p.ej., L4-03 Equipo 33 -->  
-**Nombre del proyecto:** <!-- p. ej. Petris -->  
-**Repositorio:** <!-- URL del repo -->  
-**Integrantes (máx. 6):** <!-- Nombre Apellidos (US-Id / correo @us.es) -->
-
-_Esta es una plantilla que sirve como guía para realizar este entregable. Por favor, mantén las mismas secciones y los contenidos que se indican para poder hacer su revisión más ágil._ 
+**Curso académico:** 2025/2026
+**Grupo/Equipo:** L8-4  
+**Nombre del proyecto:** Upstream 
+**Repositorio:** https://github.com/gii-is-DP1/dp1-2025-2026-l8-4  
+**Integrantes (máx. 6):** 
+- Mario Domínguez López.
+- George Emanuel Cristodorescu Dumitru.
+- Emilio Metro Álvarez.
+- Carlos Ruiz-Mateos Valdivieso.
+- Daniel Salado Hidalgo.
+- Carlos Vázquez Palomero.
 
 ## Introducción
 
-_En esta sección debes describir de manera general cual es la funcionalidad del proyecto a rasgos generales. ¿Qué valor puede aportar? ¿Qué objetivos pretendemos alcanzar con su implementación? ¿Cuántos jugadores pueden intervenir en una partida como máximo y como mínimo? ¿Cómo se desarrolla normalmente una partida?¿Cuánto suelen durar?¿Cuando termina la partida?¿Cuantos puntos gana cada jugador o cual es el criterio para elegir al vencedor?_
+El proyecto tiene como objetivo la implementación del juego de mesa Upstream, permitiendo a los usuarios disfrutar de todas las funcionalidades del juego original sin necesidad de disponer de una copia física ni de reunirse presencialmente. 
 
-[Enlace al vídeo de explicación de las reglas del juego / partida jugada por el grupo](http://youtube.com)
+El valor principal que aporta este proyecto es la digitalización y accesibilidad del juego Upstream, resolviendo problemas comunes como la dificultad para encontrar o reunir jugadores, la deendencia del material físico y las limitaciones geográficas.
+
+Los objetivos principales son:
+- Permitir a los usuarios crear cuentas y gestionar su perfil.
+- Ofrecer la posibilidad de crear y unirse a partidas multijugador.
+- Implementar todas las mecánicas del juego de mesa original, incluyendo el movimiento de fichas, la colocación y rotación de losetas, y la gestión de amenazas o eventos del tablero.
+- Incorporar un módulo opcional de estadísticas y logros, que permita consultar información sobre las partidas jugadas y los hitos alcanzados por cada jugador.
+
+En cuanto a la jugabilidad, una partida puede ser disputada por un mínimo de 2 jugadores y un máximo de 4.
+
+Durante la partida, cada jugador controla un grupo de salmones que deben remontar un río a contracorriente hasta llegar al desove, sorteando diversos obstáculos como depredadores o barreras naturales. En su turno, los jugadores mueven sus fichas, roban nuevas losetas para expandir el tablero y las colocan estratégicamente para facilitar su avance o entorpecer el de sus oponentes.
+
+La duración media de una partida suele estar comprendida entre 20 y 40 minutos, dependiendo del número de jugadores y de las decisiones estratégicas tomadas durante el juego.
+
+La partida finaliza cuando uno o varios jugadores consiguen llegar al final del desove. Tras esto se realiza un recuento de puntos.
+
+El vencedor será aquel jugador que logre obtener la puntuación más alta al finalizar el juego. La puntuación se calcula en función de la posición de los salmones en la zona de desove. Cada ficha puede representar uno o dos salmones, y la posición que ocupen en el desove (del 1 al 5) determinará su valor en puntos.
+
+Para calcular la puntuación final de un jugador se multiplica el número de salmones de cada ficha por la posición que ocupan en el desove y se suman todos los resultados. De este modo, los salmones situados en posiciones más avanzadas aportan un mayor número de puntos.
+
+La puntuación se calcula en función de la posición de los salmones en la zona de desove. Cada ficha puede representar uno o dos salmones, y la posición que ocupen en el estuario (del 1 al 5) determinará su valor en puntos.
+
+
+[Enlace al vídeo de explicación de las reglas del juego / partida jugada por el grupo](https://youtu.be/JEUx0nvns2o?si=7MEYm94RWjrd0Kvg)
 
 ## Diagrama(s) UML:
 
 ### Diagrama de Dominio/Diseño
 
-_En esta sección debe proporcionar un diagrama UML de clases que describa el modelo de dominio, recuerda que debe estar basado en el diagrama conceptual del documento de análisis de requisitos del sistema pero que debe:_
+<!-- _En esta sección debe proporcionar un diagrama UML de clases que describa el modelo de dominio, recuerda que debe estar basado en el diagrama conceptual del documento de análisis de requisitos del sistema pero que debe:_
 •	_Especificar la direccionalidad de las relaciones (a no ser que sean bidireccionales)_
 •	_Especificar la cardinalidad de las relaciones_
 •	_Especificar el tipo de los atributos_
@@ -26,32 +53,12 @@ _En esta sección debe proporcionar un diagrama UML de clases que describa el mo
 •	_Incluir las clases específicas de la tecnología usada, como por ejemplo BaseEntity, NamedEntity, etc._
 •	_Incluir los validadores específicos creados para las distintas clases de dominio (indicando en su caso una relación de uso con el estereotipo <<validates>>._
 
-_Un ejemplo de diagrama para los ejercicios planteados en los boletines de laboratorio sería (hemos omitido las generalizaciones hacia BaseEntity para simplificar el diagrama):_
+_Un ejemplo de diagrama para los ejercicios planteados en los boletines de laboratorio sería (hemos omitido las generalizaciones hacia BaseEntity para simplificar el diagrama):_ -->
 
 
-_Ej:_
 
-```mermaid
-classDiagram
-    note "From Duck till Zebra"
-    Animal <|-- Duck
-    note for Duck "can fly\ncan swim\ncan dive\ncan help in debugging"
-    Animal <|-- Fish
-    Animal <|-- Zebra
-    Animal : age
-    Animal : gender
-    class Duck{
-        beakColor        
-    }
-    class Fish{
-       sizeInFeet
-    }
-    class Zebra{
-        is_wild
-        
-    }
-```
-_En este caso hemos vuelto a usar mermaid para crear el diagrama de dominio/diseño, pero recuerda que puedes usar cualquier otra herramienta que consideres oportuno para crear tus diagramas e inclurlos en este document como imagen tal y como se explica en [este tutorial](https://www.baeldung.com/ops/github-readme-insert-image)_
+![Mockup registro](../img/diagramaDom.png)
+
 
 ### Diagrama de Capas (incluyendo Controladores, Servicios y Repositorios)
 _En esta sección debe proporcionar un diagrama UML de clases que describa el conjunto de controladores, servicios, y repositorios implementados, incluya la división en capas del sistema como paquetes horizontales tal y como se muestra en el siguiente ejemplo:_
@@ -82,6 +89,9 @@ Por ejemplo, para la pantalla de visualización de métricas del usuario en un h
     - $\color{purple}{\textsf{GamesEvolutionChart – Muestra la tendencia de evolución en ellos últimos 4 meses en cuanto a partida jugadas, ganadas, perdidas y abandonadas.}}$
     - $\color{yellow}{\textsf{PopularCardsChart – Muestra la proporción de las N (parámetro de configuración) cartas más jugadas en el juego por el jugador.}}$
     - $\color{red}{\textsf{FrequentCoPlayersTable – Muestra los jugadores  con los que más se  ha jugado (de M en M donde M es un parámetro definido por la configuración del componente). Concretamente, se mostrarán la el nombre, la fecha de la última partida, la localización del jugador el porcentaje de partidas jugadas por ambos en las que el usuario ha ganado y si el jugador es amigo o no del usuario.}}$
+
+![Mockup registro](../img/rotarCasilla2.png)
+ - App - Componente principal de la aplicación
 
 ## Patrones de diseño y arquitectónicos aplicados
 En esta sección de especificar el conjunto de patrones de diseño y arquitectónicos aplicados durante el proyecto. Para especificar la aplicación de cada patrón puede usar la siguiente plantilla:
