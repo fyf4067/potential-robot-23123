@@ -7,8 +7,8 @@ import lombok.Setter;
 
 @Getter@Setter
 public class MoveChipDTO {
-    private Chip chip;
-    private Tile startTile;
-    private Tile endTile;
+    private Integer chipId;
+    private Integer startTileId;
+    private Integer endTileId;
     private Boolean isJump;
 }

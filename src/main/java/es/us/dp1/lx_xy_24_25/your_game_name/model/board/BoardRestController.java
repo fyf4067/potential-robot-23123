@@ -34,10 +34,12 @@ public class BoardRestController {
     
     private final BoardService boardService;
 	private final TileService tileService;
+	private final ChipService chipService;
     @Autowired
-	public BoardRestController(BoardService service, TileService tileService) {
+	public BoardRestController(BoardService service, TileService tileService, ChipService chipService) {
 		this.boardService = service;
 		this.tileService = tileService;
+		this.chipService = chipService;
 	}
 
 
@@ -111,10 +113,13 @@ public class BoardRestController {
         Chip chip = chipRepository.findById(chipId).orElseThrow(...);
         Tile startTile = tileRepository.findById(startTileId).orElseThrow(...);
         Tile endTile = tileRepository.findById(endTileId).orElseThrow(...);*/
-		Integer capacity = dto.getEndTile().getType().equals(TileType.ROCK)? dto.getEndTile().getCapacity()-1:dto.getEndTile().getCapacity();
-		if(dto.getEndTile().getChips().size()>=capacity) throw new BadRequestException("The end tile is already full.");
+		Tile startTile = tileService.getById(dto.getStartTileId());
+		Tile endTile = tileService.getById(dto.getEndTileId());
+		Chip chip = chipService.getById(dto.getChipId());
+		Integer capacity = endTile.getType().equals(TileType.ROCK)? endTile.getCapacity()-1:endTile.getCapacity();
+		if(endTile.getChips().size()>=capacity) throw new BadRequestException("The end tile is already full.");
 		try{
-			boardService.moveChip(id, dto.getChip(), dto.getStartTile(), dto.getEndTile(), dto.getIsJump());
+			boardService.moveChip(id, chip, startTile, endTile, dto.getIsJump());
 		}catch(IllegalArgumentException e){
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 		}
