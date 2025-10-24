@@ -47,7 +47,7 @@ public class ChipService {
 
     @Transactional
     public Chip setChipSalmons(@Valid Chip chip, Integer x){
-        chip.setValue(x);
+        chip.setNumSalmons(x);
         return repo.save(chip);
     }
 }
