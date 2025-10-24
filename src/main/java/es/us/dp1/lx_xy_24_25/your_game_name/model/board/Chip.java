@@ -25,7 +25,7 @@ public class Chip extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private ChipColor color;
 
-    private Integer value;
+    private Integer numSalmons;
 
     @Embedded
     private Coordinate coordinate;

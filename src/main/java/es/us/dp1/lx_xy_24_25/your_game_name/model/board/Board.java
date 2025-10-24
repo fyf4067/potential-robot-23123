@@ -91,10 +91,10 @@ public class Board extends BaseEntity {
             if(t.getChips().contains(chip)){
                 List<Chip> chips = t.getChips();
                 //PREVENTS NEGATIVE INTEGERS AND SOLVES CHIPS WITH MORE FISH THAN POSSIBLE
-                if(chip.getValue()<=1) chips.remove(chips.indexOf(chip));
+                if(chip.getNumSalmons()<=1) chips.remove(chips.indexOf(chip));
                 else{
                     Integer index = chips.indexOf(chip);
-                    chip.setValue(1);
+                    chip.setNumSalmons(1);
                     chips.set(index, chip);
                 }
                 t.setChips(chips);
