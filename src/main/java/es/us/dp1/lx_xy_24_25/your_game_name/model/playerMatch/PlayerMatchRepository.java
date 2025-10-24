@@ -32,5 +32,14 @@ public interface PlayerMatchRepository extends JpaRepository<PlayerMatch, Intege
     @Query("SELECT pm.player.username FROM PlayerMatch pm WHERE pm.match.id = :matchId AND pm.isSpectator = false")
     List<String> findNonSpectatorUsernamesByMatchId(@Param("matchId") Integer matchId);
 
+    @Query("""
+    SELECT COUNT(pm) > 0
+    FROM PlayerMatch pm
+    WHERE pm.player.id = :playerId
+    AND pm.match.status <> 'FINISHED'
+    """)
+    boolean existsByPlayerInActiveMatch(@Param("playerId") Integer playerId);
+
+
 
 }
