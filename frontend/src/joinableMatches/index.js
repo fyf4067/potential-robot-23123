@@ -4,30 +4,28 @@ import useFetchState from "../util/useFetchState";
 import { useState, useEffect } from "react";
 import CreateGameModal from "../components/createGameModal";
 import JoinPasswordModal from "../components/joinPasswordModal";
-import jwtDecode from "jwt-decode";
-import '../static/css/matches/matches.css';
 import { useIsAdmin } from "../hooks/useIsAdmin";
+import { useUserId } from "../hooks/useGetId";
 import { playClickSound } from "../components/audio";
+import "../static/css/matches/matches.css";
 
-const imgnotfound = "https://cdn-icons-png.flaticon.com/512/5778/5778223.png";
-
-export default function AchievementList() {
+export default function MatchList() {
   const isAdmin = useIsAdmin();
   const navigate = useNavigate();
   const jwt = tokenService.getLocalAccessToken();
   const isLogin = !!jwt;
+  const userId = useUserId();
 
   const [matches, setMatches] = useFetchState([], `/api/v1/matches/joinable`, jwt);
-  const [alerts, setAlerts] = useState([]);
-  const [message, setMessage] = useState(null);
-  const [visible, setVisible] = useState(false);
   const [showCreateGame, setShowCreateGame] = useState(false);
-  const [volume2, setVolume2] = useState(100);
+  const [showJoinModal, setShowJoinModal] = useState(false);
+  const [selectedMatch, setSelectedMatch] = useState(null);
   const [playerCounts, setPlayerCounts] = useState({});
+  const volume = 100;
 
   // --- Modal de creación de partida ---
   const handleCreateGameClick = () => {
-    playClickSound(volume2 / 100);
+    playClickSound(volume / 100);
     if (isLogin) {
       setShowCreateGame(true);
     } else {
@@ -35,9 +33,7 @@ export default function AchievementList() {
     }
   };
 
-  const handleCloseCreateGameModal = () => {
-    setShowCreateGame(false);
-  };
+  const handleCloseCreateGameModal = () => setShowCreateGame(false);
 
   const handleStartGame = (settings) => {
     setShowCreateGame(false);
@@ -45,65 +41,154 @@ export default function AchievementList() {
   };
 
   // --- Modal para unirse con contraseña ---
-  const [showJoinModal, setShowJoinModal] = useState(false);
-  const [selectedMatch, setSelectedMatch] = useState(null);
-
   const handleJoinPrivateClick = (match) => {
+    if (!isLogin) {
+      window.alert("You must be logged in to join a game.");
+      return;
+    }
     setSelectedMatch(match);
     setShowJoinModal(true);
   };
 
-  const handleConfirmJoin = (password) => {
-    if (!selectedMatch) return;
-    fetch(`/api/v1/matches/${selectedMatch.id}/join`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${jwt}`,
-      },
-      body: JSON.stringify({ password }),
-    })
-      .then((res) => {
-        if (res.ok) {
-          navigate(`/gameLobby/${selectedMatch.id}`);
-        } else {
-          alert("Incorrect password or access denied.");
-        }
-      })
-      .catch((err) => console.error("Error joining private match:", err))
-      .finally(() => {
-        setShowJoinModal(false);
-        setSelectedMatch(null);
+  // --- Unirse a partida pública ---
+  const handleJoin = async (match) => {
+    if (!isLogin) {
+      window.alert("You must be logged in to join a game.");
+      return;
+    }
+    if (playerCounts[match.id] >= match.maxPlayers) {
+      window.alert("This match is full. Please join another match.");
+      return;
+    }
+
+    playClickSound(volume / 100);
+
+    try {
+      const response = await fetch("/api/v1/player-matches", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`,
+        },
+        body: JSON.stringify({
+          player: { id: userId },
+          match: { id: match.id },
+          isHisTurn: false,
+          isSpectator: false,
+          position: null,
+          score: 0,
+        }),
       });
+
+      if (response.ok) {
+        const newPlayerMatch = await response.json();
+        console.log("PlayerMatch created:", newPlayerMatch);
+
+        setSelectedMatch(match);
+        navigate(`/gameLobby/${match.id}`);
+      } else {
+        const errorData = await response.text();
+        console.error("Failed to join match:", errorData);
+        window.alert("Error joining match. Please try again.");
+      }
+    } catch (error) {
+      console.error("Network error joining match:", error);
+      window.alert("Network error joining match.");
+    }
+  };
+
+  // --- Confirmar unión a partida privada ---
+  const handleConfirmJoin = async (password) => {
+    if (!selectedMatch) return;
+    
+    // Verificar si hay espacio en la partida
+    if (playerCounts[selectedMatch.id] >= selectedMatch.maxPlayers) {
+      window.alert("This match is full. Please join another match.");
+      setShowJoinModal(false);
+      setSelectedMatch(null);
+      return;
+    }
+
+    try {
+      // 1. Primero obtener los detalles de la partida para verificar la contraseña
+      const matchRes = await fetch(`/api/v1/matches/${selectedMatch.id}`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      });
+
+      if (!matchRes.ok) {
+        throw new Error("Could not verify match password");
+      }
+
+      const matchDetails = await matchRes.json();
+      if (matchDetails.password !== password) {
+        alert("Incorrect password.");
+        return;
+      }
+
+      // 2. Si la contraseña es correcta, crear el PlayerMatch
+      const joinRes = await fetch("/api/v1/player-matches", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`,
+        },
+        body: JSON.stringify({
+          player: { id: userId },
+          match: { id: selectedMatch.id },
+          isHisTurn: false,
+          isSpectator: false,
+          position: null,
+          score: 0,
+        }),
+      });
+
+      if (joinRes.ok) {
+        const newPlayerMatch = await joinRes.json();
+        console.log("PlayerMatch created:", newPlayerMatch);
+        playClickSound(volume / 100);
+        navigate(`/gameLobby/${selectedMatch.id}`);
+      } else {
+        const errorData = await joinRes.text();
+        console.error("Failed to join match:", errorData);
+        window.alert("Error joining match. Please try again.");
+      }
+    } catch (err) {
+      console.error("Error joining private match:", err);
+      window.alert("Error joining match. Please try again.");
+    } finally {
+      setShowJoinModal(false);
+      setSelectedMatch(null);
+    }
   };
 
   // --- Obtener número de jugadores ---
   useEffect(() => {
-    if (matches.length > 0) {
-      const fetchPlayerCounts = async () => {
+    if (!matches.length) return;
+
+    const fetchPlayerCounts = async () => {
+      try {
         const counts = {};
-        for (const m of matches) {
-          try {
-            const response = await fetch(`/api/v1/player-matches/countMatches/${m.id}`, {
-              headers: {
-                Authorization: `Bearer ${jwt}`,
-              },
-            });
-            if (response.ok) {
-              const count = await response.json();
-              counts[m.id] = count;
-            } else {
+        await Promise.all(
+          matches.map(async (m) => {
+            try {
+              const res = await fetch(`/api/v1/player-matches/countMatches/${m.id}`, {
+                headers: { Authorization: `Bearer ${jwt}` },
+              });
+              counts[m.id] = res.ok ? await res.json() : 0;
+            } catch {
               counts[m.id] = 0;
             }
-          } catch (error) {
-            console.error(`Error fetching player count for match ${m.id}:`, error);
-            counts[m.id] = 0;
-          }
-        }
+          })
+        );
         setPlayerCounts(counts);
-      };
-      fetchPlayerCounts();
-    }
+      } catch (err) {
+        console.error("Error fetching player counts:", err);
+      }
+    };
+
+    fetchPlayerCounts();
   }, [matches, jwt]);
 
   return (
@@ -140,9 +225,12 @@ export default function AchievementList() {
                   <div className="matches-action-buttons">
                     {m.password === null ? (
                       <>
-                        <Link to={`/gameLobby/${m.id}`} className="button-edit">
+                        <button
+                          className="button-edit"
+                          onClick={() => handleJoin(m)}
+                        >
                           Join
-                        </Link>
+                        </button>
                         <Link to={`/spectate/${m.id}`} className="button-edit">
                           Spectate 👀
                         </Link>
@@ -179,7 +267,7 @@ export default function AchievementList() {
         <CreateGameModal
           onClose={handleCloseCreateGameModal}
           onStart={handleStartGame}
-          volume={volume2}
+          volume={volume}
         />
       )}
     </div>

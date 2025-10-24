@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Form, Input, Label } from "reactstrap";
 import tokenService from "../../services/token.service";
-import "../../static/css/admin/userEditAdmin.css"; // 🔹 Nuevo CSS importado
+import "../../static/css/admin/userEditAdmin.css";
 import getErrorModal from "../../util/getErrorModal";
 import getIdFromUrl from "../../util/getIdFromUrl";
 import useFetchData from "../../util/useFetchData";
@@ -44,8 +44,19 @@ export default function UserEditAdmin() {
     }
   }
 
+  // Validación de contraseña hecha con IA
+  const isValidPassword = (password) => /^(?=.*\d).{4,20}$/.test(password);
+
   function handleSubmit(event) {
     event.preventDefault();
+
+    if (user.password && !isValidPassword(user.password)) {
+      setMessage(
+        "The password must contain 4–20 characters and at least one number."
+      );
+      setVisible(true);
+      return;
+    }
 
     fetch("/api/v1/users" + (user.id ? "/" + user.id : ""), {
       method: user.id ? "PUT" : "POST",
@@ -69,11 +80,6 @@ export default function UserEditAdmin() {
   }
 
   const modal = getErrorModal(setVisible, visible, message);
-  const authOptions = auths.map((auth) => (
-    <option key={auth.id} value={auth.id}>
-      {auth.authority}
-    </option>
-  ));
 
   return (
     <div className="user-edit-page">
@@ -97,30 +103,20 @@ export default function UserEditAdmin() {
             <Label for="password">Password</Label>
             <Input
               type="password"
-              required
+              required={!user.id}
               name="password"
               id="password"
               value={user.password || ""}
               onChange={handleChange}
             />
+            {user.password &&
+              !isValidPassword(user.password) && (
+                <p className="error-text">
+                  The password must contain 4–20 characters and at least one number.
+                </p>
+              )}
           </div>
-{/*
-          <div>
-            <Label for="authority">Authority</Label>
-            <Input
-              type="select"
-              required={!user.id}
-              disabled={!!user.id}
-              name="authority"
-              id="authority"
-              value={user.authority?.id || ""}
-              onChange={handleChange}
-            >
-              <option value="">None</option>
-              {authOptions}
-            </Input>
-          </div>
-*/}
+
           <div className="user-edit-buttons">
             <button className="user-edit-button">Save</button>
             <Link to={`/users`} className="user-edit-button cancel">
