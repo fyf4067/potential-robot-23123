@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../static/css/createGameModal/createGameModal.css";
 import { playClickSound } from "./audio";
+import { useUserId } from "../hooks/useGetId";
+import tokenService from "../services/token.service";
 
 const CreateGameModal = ({ onClose, onStart, volume }) => {
   const [roomName, setRoomName] = useState("");
@@ -11,6 +13,8 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
   const [message, setMessage] = useState(null);
 
   const navigate = useNavigate();
+  const userId = useUserId();
+  const jwt = tokenService.getLocalAccessToken();
 
   async function handleSubmit() {
     playClickSound?.(volume);
@@ -37,8 +41,12 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
     setMessage(null);
 
     try {
+      // 1. Crear el match
       const response = await fetch("/api/v1/matches", {
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`
+        },
         method: "POST",
         body: JSON.stringify(reqBody),
       });
@@ -50,7 +58,31 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
       const data = await response.json();
       console.log("Match created:", data);
 
-      // 🔊 Notifica al componente padre si es necesario
+      // 2. Crear el PlayerMatch para unirse automáticamente
+      const joinRes = await fetch("/api/v1/player-matches", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`,
+        },
+        body: JSON.stringify({
+          player: { id: userId },
+          match: { id: data.id },
+          isHisTurn: false,
+          isSpectator: false,
+          position: null,
+          score: 0,
+        }),
+      });
+
+      if (!joinRes.ok) {
+        throw new Error("Failed to join the created match");
+      }
+
+      const playerMatch = await joinRes.json();
+      console.log("PlayerMatch created:", playerMatch);
+
+      // 3. Notificar y navegar
       onStart?.({
         roomName: reqBody.name,
         password: reqBody.password,
@@ -58,11 +90,11 @@ const CreateGameModal = ({ onClose, onStart, volume }) => {
         serverData: data,
       });
 
-      // ✅ Redirige usando React Router (sin recargar la app)
+      playClickSound?.(volume);
       navigate(`/gameLobby/${data.id}`);
     } catch (err) {
       console.error(err);
-      setMessage(err.message || "Error creating match");
+      setMessage(err.message || "Error creating or joining match");
     }
   }
 

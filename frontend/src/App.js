@@ -66,7 +66,8 @@ function App() {
           <Route path="/developers" element={<DeveloperList />} />
           <Route path="/achievements" element={<AchievementList />} />
           <Route path="/achievements/new" element={<AchievementEdit />} />
-          <Route path="/achievements/:id" element={<AchievementEdit />} />                 
+          <Route path="/achievements/:id" element={<AchievementEdit />} />
+          <Route path="/users/edit" element={<UserEdit />} />                 
         </>)
     }
     if (role === "PLAYER") {

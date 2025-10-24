@@ -4,16 +4,20 @@ import tokenService from "../services/token.service";
 
 export function useUserId() {
   return useMemo(() => {
-    const jwt = tokenService.getLocalAccessToken();
-    if (!jwt) return null;
-
     try {
+      const storedUser = tokenService.getUser();
+      if (storedUser?.id) {
+        return storedUser.id;
+      }
+      const jwt = tokenService.getLocalAccessToken();
+      if (!jwt) return null;
+
       const decoded = jwtDecode(jwt);
-      const userId = decoded?.userId ?? decoded?.id ?? decoded?.sub ?? null;
+      const userId = decoded?.userId ?? decoded?.id ?? null;
 
       return userId;
     } catch (err) {
-      console.error("Error al decodificar el token JWT:", err);
+      console.error("Error al obtener el ID del usuario:", err);
       return null;
     }
   }, []);

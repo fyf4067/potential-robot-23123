@@ -3,7 +3,7 @@ import { Form, Input, Label } from "reactstrap";
 import { useNavigate } from "react-router-dom";
 import tokenService from "../../services/token.service";
 import jwt_decode from "jwt-decode";
-import "../../static/css/admin/adminPage.css";
+import "../../static/css/admin/userEdit.css";
 import getErrorModal from "../../util/getErrorModal";
 
 export default function UserProfileEdit() {
@@ -55,9 +55,21 @@ export default function UserProfileEdit() {
     setUser((prev) => ({ ...prev, [name]: value }));
   }
 
+  const isValidPassword = (password) => /^(?=.*\d).{4,20}$/.test(password);
+
   function handleSubmit(event) {
     event.preventDefault();
     if (!user.id) return;
+
+    if (user.password && user.password.trim() !== "") {
+      if (!isValidPassword(user.password)) {
+        setMessage(
+          "The password must contain 4–20 characters and at least one number."
+        );
+        setVisible(true);
+        return;
+      }
+    }
 
     const body = {
       username: user.username,
@@ -103,12 +115,12 @@ export default function UserProfileEdit() {
   const modal = getErrorModal(setVisible, visible, message);
 
   return (
-    <div className="auth-page-container">
-      <h2>Edit Profile</h2>
+    <div className="user-edit-page">
+      <h2 className="user-edit-title">Edit Profile</h2>
       {modal}
-      <div className="auth-form-container">
+      <div className="user-edit-form-wrapper">
         <Form onSubmit={handleSubmit}>
-          <div className="custom-form-input">
+          <div className="user-edit-field">
             <Label for="username">Username</Label>
             <Input
               type="text"
@@ -120,7 +132,7 @@ export default function UserProfileEdit() {
             />
           </div>
 
-          <div className="custom-form-input">
+          <div className="user-edit-field">
             <Label for="password">New Password</Label>
             <Input
               type="password"
@@ -130,13 +142,21 @@ export default function UserProfileEdit() {
               onChange={handleChange}
               placeholder="Leave empty to keep current password"
             />
+            {user.password &&
+              !isValidPassword(user.password) && (
+                <p className="user-edit-error">
+                  The password must contain 4–20 characters and at least one number.
+                </p>
+              )}
           </div>
 
-          <div className="custom-button-row">
-            <button className="auth-button">Save</button>
+          <div className="user-edit-buttons">
+            <button type="submit" className="user-edit-btn">
+              Save
+            </button>
             <button
               type="button"
-              className="auth-button"
+              className="user-edit-btn cancel"
               onClick={() => navigate("/profile")}
             >
               Cancel
