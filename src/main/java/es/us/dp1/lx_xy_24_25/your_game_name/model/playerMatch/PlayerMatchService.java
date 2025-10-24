@@ -88,6 +88,10 @@ public class PlayerMatchService {
             .orElseThrow(() -> new EntityNotFoundException("Player not found"));
         Match match = matchRepository.findById(playerMatch.getMatch().getId())
             .orElseThrow(() -> new EntityNotFoundException("Match not found"));
+
+        if (playerMatchRepository.existsByPlayerInActiveMatch(player.getId())) {
+        throw new IllegalStateException("You are already in an active match.");
+        }
         playerMatch.setPlayer(player);
         playerMatch.setMatch(match);
         playerMatch.setIsHisTurn(false);
