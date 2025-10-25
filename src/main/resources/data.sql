@@ -21,12 +21,13 @@ INSERT INTO appusers(id, username, password,authority) VALUES (20, 'BPS2302', '$
 INSERT INTO appusers(id, username, password,authority) VALUES (21, 'emimetalv', '$2a$10$DaS6KIEfF5CRTFrxIoGc7emY3BpZZ0.fVjwA3NiJ.BjpGNmocaS3e', 2);
 INSERT INTO appusers(id, username, password,authority) VALUES (22, 'jack_sparrow', 'rum123', 2);
 
-INSERT INTO achievement(id, name, photo_Url, description) VALUES
-(1, 'Salva telalejana', 'https://static.wikia.nocookie.net/hollowknight/images/7/71/Sherma.png', 'Rescata a Sherma de la telaraña'),
-(2, 'Maestro del salto', 'https://example.com/jump_master.png', 'Salta sobre 100 enemigos sin tocar el suelo'),
-(3, 'Coleccionista de almas', 'https://example.com/soul_collector.png', 'Recolecta 1000 almas en total'),
-(4, 'Explorador valiente', 'https://example.com/brave_explorer.png', 'Descubre todas las áreas secretas'),
-(5, 'Velocidad extrema', 'https://example.com/speed_runner.png', 'Completa un nivel en menos de 2 minutos');
+INSERT INTO achievement(id, name, photo_Url, description, metric, threshold) VALUES
+(1, 'Salva telalejana', 'https://static.wikia.nocookie.net/hollowknight/images/7/71/Sherma.png', 'Rescata a Sherma de la telaraña', 'WINS', 1),
+(2, 'Maestro del salto', 'https://example.com/jump_master.png', 'Salta sobre 100 enemigos sin tocar el suelo', 'POINTS', 100),
+(3, 'Coleccionista de almas', 'https://example.com/soul_collector.png', 'Recolecta 1000 almas en total', 'POINTS', 1000),
+(4, 'Explorador valiente', 'https://example.com/brave_explorer.png', 'Descubre todas las áreas secretas', 'MATCHES_PLAYED', 10),
+(5, 'Velocidad extrema', 'https://example.com/speed_runner.png', 'Completa un nivel en menos de 2 minutos', 'WINS', 1);
+
 
 
 INSERT INTO match (id, name, password, created_at, started_at, finished_at) 

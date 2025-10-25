@@ -7,16 +7,20 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.us.dp1.lx_xy_24_25.your_game_name.model.playerMatch.PlayerMatchRepository;
+import es.us.dp1.lx_xy_24_25.your_game_name.user.User;
 import jakarta.validation.Valid;
 
 @Service
 public class AchievementService {
         
     AchievementRepository repo;
+    private PlayerMatchRepository playerMatchRepository;
 
     @Autowired
-    public AchievementService(AchievementRepository repo){
-        this.repo=repo;
+    public AchievementService(AchievementRepository repo, PlayerMatchRepository playerMatchRepository) {
+        this.repo = repo;
+        this.playerMatchRepository = playerMatchRepository;
     }
 
     @Transactional(readOnly = true)    
@@ -45,5 +49,17 @@ public class AchievementService {
     public Achievement getAchievementByName(String name){
         return repo.findByName(name);
     }
-    
+
+    public boolean isAchievedBy(User player, Achievement achievement) {
+    Long playerValue;
+
+    switch (achievement.getMetric()) {
+        case WINS -> playerValue = playerMatchRepository.countWinsByUsername(player.getUsername());
+        case POINTS -> playerValue = playerMatchRepository.sumScoreByUsername(player.getUsername());
+        case MATCHES_PLAYED -> playerValue = playerMatchRepository.countMatchesByUsername(player.getUsername());
+        default -> throw new IllegalArgumentException("Metric not found: " + achievement.getMetric());
+    }
+
+    return playerValue >= (achievement.getThreshold() != null ? achievement.getThreshold() : 0);
+}
 }
