@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import '../static/css/matchLobby/matchLobby.css';
+import { useParams, useNavigate } from "react-router-dom";
+import "../static/css/matchLobby/matchLobby.css";
 import tokenService from "../services/token.service";
-
+import { useUserId } from "../hooks/useGetId";
 
 export default function GameLobby() {
   const { id: matchId } = useParams();
@@ -10,8 +10,10 @@ export default function GameLobby() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const navigate = useNavigate();
   const currentUser = tokenService.getUser();
   const currentUsername = currentUser?.username ?? null;
+  const currentUserId = useUserId();
 
   useEffect(() => {
     if (!matchId) return;
@@ -25,9 +27,7 @@ export default function GameLobby() {
         const res = await fetch(`/api/v1/player-matches/match/${matchId}/players`, {
           headers: jwt ? { Authorization: `Bearer ${jwt}` } : {},
         });
-        if (!res.ok) {
-          throw new Error(`Failed to load players: ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`Failed to load players: ${res.status}`);
         const names = await res.json();
         if (mounted) setUsernames(Array.isArray(names) ? names : []);
       } catch (err) {
@@ -44,6 +44,33 @@ export default function GameLobby() {
       mounted = false;
     };
   }, [matchId]);
+
+  const handleForfeit = async () => {
+    if (!currentUserId) {
+      alert("No se ha podido identificar al usuario.");
+      return;
+    }
+
+    if (!window.confirm("Do you confirm?")) return;
+
+    try {
+      const jwt = tokenService.getLocalAccessToken();
+      const res = await fetch(`/api/v1/player-matches/forfeit/${matchId}/${currentUserId}`, {
+        method: "DELETE",
+        headers: jwt ? { Authorization: `Bearer ${jwt}` } : {},
+      });
+
+      if (res.ok) {
+        alert("Has abandonado la partida.");
+        navigate("/joinableMatches");
+      } else {
+        alert(`Error al abandonar la partida: ${res.status}`);
+      }
+    } catch (err) {
+      console.error("Error al abandonar:", err);
+      alert("No se pudo abandonar la partida.");
+    }
+  };
 
   return (
     <div className="lobby-container">
@@ -68,7 +95,11 @@ export default function GameLobby() {
           ))}
         </ul>
       )}
-
+      <div className="lobby-actions">
+        <button className="btn-forfeit" onClick={handleForfeit}>
+          Abandonar partida
+        </button>
+      </div>
     </div>
   );
 }

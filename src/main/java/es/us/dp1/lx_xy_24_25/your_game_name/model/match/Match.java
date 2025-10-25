@@ -17,6 +17,8 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -32,7 +34,18 @@ public class Match extends BaseEntity {
     private String name;
     @Column(nullable = true)
     private String password;
+    
+    @Min(2)
+    @Max(5)
     private Integer maxPlayers;
+
+    public void setMaxPlayers(Integer maxPlayers) {
+    if (maxPlayers < 2 || maxPlayers > 5) {
+        throw new IllegalArgumentException("maxPlayers debe estar entre 2 y 5");
+    }
+    this.maxPlayers = maxPlayers;
+    }
+
     private LocalDateTime createdAt;
     private LocalDateTime startedAt;
     private LocalDateTime finishedAt;
