@@ -129,4 +129,10 @@ public class PlayerMatchRestController {
     return ResponseEntity.ok(usernames);
 }
 
+    @DeleteMapping("/forfeit/{matchId}/{playerId}")
+    public ResponseEntity<Void> forfeitMatch(@PathVariable("matchId") Integer matchId, @PathVariable("playerId") Integer playerId) {
+        playerMatchService.forfeitMatchBeforeStart(playerId, matchId);
+        return ResponseEntity.noContent().build();
+    }
+
 }

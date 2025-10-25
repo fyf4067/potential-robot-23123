@@ -130,5 +130,16 @@ public class PlayerMatchService {
         return playerMatchRepository.findNonSpectatorUsernamesByMatchId(matchId);
 }
 
+    @Transactional
+    public void forfeitMatchBeforeStart(Integer playerId, Integer matchId) {
+        PlayerMatch toDelete = playerMatchRepository.findByMatchIdAndPlayerId(matchId, playerId)
+            .orElseThrow(() -> new ResourceNotFoundException("PlayerMatch", "matchId and playerId", matchId + " and " + playerId));
+        if (toDelete.getMatch().getStatus().equals("CREATED")) {
+            this.playerMatchRepository.delete(toDelete);
+            return;
+        }
+        throw new IllegalStateException("Cannot forfeit match that has already started.");
+    }
+
 
 }
